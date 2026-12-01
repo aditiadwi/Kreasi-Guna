@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Akun Saya | KG Smart Drip Coffee</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.0.159">
+    <link rel="stylesheet" href="style.css?v=1.0.160">
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -64,6 +64,7 @@
 <button class="acc-menu-btn active" data-section="orders" onclick="switchAccountSection('orders', this)"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> <span>Pesanan Saya</span></button>
                     <button class="acc-menu-btn" data-section="reviews" onclick="switchAccountSection('reviews', this)"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span> <span>Ulasan Saya</span></button>
                     <button class="acc-menu-btn" data-section="addresses" onclick="switchAccountSection('addresses', this)"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span> <span>Alamat Pengiriman</span></button>
+                    <button class="acc-menu-btn" data-section="profile" onclick="switchAccountSection('profile', this)"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> <span>Profil Saya</span></button>
                     <button class="acc-menu-btn acc-logout" onclick="handleLogout()"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span> <span>Keluar</span></button>
                 </nav>
             </aside>
@@ -190,6 +191,64 @@
                         </div>
                     </form>
                 </section>
+
+                <!-- ============ PROFIL SAYA ============ -->
+                <section id="section-profile" class="acc-section hidden">
+                    <div class="acc-section-head">
+                        <h2><span class="acc-ico acc-ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Profil Saya</h2>
+                        <span class="acc-section-sub">Ubah nama tampilan &amp; foto profilmu.</span>
+                    </div>
+
+                    <div id="prof-unavailable" class="acc-empty hidden">
+                        <div class="acc-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                        <p>Fitur edit profil belum aktif. Jalankan migrasi <code>supabase/profiles.sql</code> di Supabase SQL Editor dulu.</p>
+                    </div>
+
+                    <form id="prof-form" class="acc-prof-form hidden" novalidate onsubmit="return saveProfile(event)">
+                        <div class="acc-prof-top">
+                            <div class="acc-prof-avatar" id="prof-avatar-preview"></div>
+                            <div class="acc-prof-meta">
+                                <span class="acc-prof-badge" id="prof-source-badge">Foto Google</span>
+                                <span class="acc-prof-quota" id="prof-quota">Memuat kuota&hellip;</span>
+                            </div>
+                        </div>
+
+                        <label class="acc-field">
+                            <span>Nama Tampilan <span class="req">*</span></span>
+                            <input type="text" id="prof-name" placeholder="Nama kamu" maxlength="30" autocomplete="name">
+                            <small class="acc-prof-hint" id="prof-name-hint">Maksimal 30 karakter.</small>
+                        </label>
+
+                        <fieldset class="acc-prof-sources">
+                            <legend>Foto Profil</legend>
+                            <label class="acc-prof-source" id="prof-opt-google">
+                                <input type="radio" name="prof-source" value="google" checked onchange="profPickSource('google')">
+                                <span class="acc-prof-src-body">
+                                    <span class="acc-prof-src-thumb" id="prof-google-thumb"></span>
+                                    <span class="acc-prof-src-text">
+                                        <strong>Foto Google</strong>
+                                        <small>Pakai foto dari akun Google kamu.</small>
+                                    </span>
+                                </span>
+                            </label>
+                            <label class="acc-prof-source" id="prof-opt-upload">
+                                <input type="radio" name="prof-source" value="upload" onchange="profPickSource('upload')">
+                                <span class="acc-prof-src-body">
+                                    <span class="acc-prof-src-thumb" id="prof-upload-thumb"></span>
+                                    <span class="acc-prof-src-text">
+                                        <strong>Upload dari Perangkat</strong>
+                                        <small>Gambar JPG/PNG, maksimal 5MB.</small>
+                                    </span>
+                                </span>
+                            </label>
+                        </fieldset>
+                        <input type="file" id="prof-file" accept="image/*" class="hidden" onchange="profFilePicked(this)">
+
+                        <div class="acc-form-actions">
+                            <button type="submit" class="btn-primary" id="prof-save-btn">Simpan Perubahan</button>
+                        </div>
+                    </form>
+                </section>
             </div>
         </div>
     </main>
@@ -300,7 +359,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=1.0.159"></script>
+    <script src="app.js?v=1.0.160"></script>
     <script>
         const CITY_LABELS = {
             'jakarta-pusat': 'Jakarta Pusat', 'jakarta-selatan': 'Jakarta Selatan', 'jakarta-timur': 'Jakarta Timur',
@@ -440,7 +499,7 @@
         }
 
         window.switchAccountSection = function (section, btn) {
-            ['orders', 'reviews', 'addresses'].forEach(s => {
+            ['orders', 'reviews', 'addresses', 'profile'].forEach(s => {
                 document.getElementById('section-' + s).classList.toggle('hidden', s !== section);
             });
             document.querySelectorAll('.acc-menu-btn[data-section]').forEach(b => b.classList.toggle('active', b.dataset.section === section));
@@ -823,17 +882,23 @@
             const bar = document.getElementById('reviews-filter');
             try {
                 const fullName = (accSession.user.user_metadata && accSession.user.user_metadata.full_name) || '';
+                const profName = (typeof activeProfile !== 'undefined' && activeProfile && activeProfile.name) || fullName;
                 const myOrders = accOrders.map(o => o.order_id).filter(Boolean);
 
                 let rows = [];
                 const queries = [];
-                if (fullName) {
+                // Tercatat via user_id (tetap ketemu walau nama sudah diganti)
+                queries.push(supabaseClient.from('feedback').select('*').eq('user_id', accSession.user.id));
+                if (profName) {
+                    queries.push(supabaseClient.from('feedback').select('*').eq('customer_name', profName));
+                }
+                if (profName && fullName && fullName !== profName) {
                     queries.push(supabaseClient.from('feedback').select('*').eq('customer_name', fullName));
                 }
                 if (myOrders.length) {
                     queries.push(supabaseClient.from('feedback').select('*').in('order_id', myOrders));
                 }
-                const results = await Promise.all(queries);
+                const results = await Promise.all(queries.map(q => Promise.resolve(q).catch(() => ({ data: null, error: true }))));
                 const seen = {};
                 results.forEach(r => {
                     (r.data || []).forEach(f => {
@@ -1114,6 +1179,234 @@
             if (typeof initNameAutoCapitalize === 'function') initNameAutoCapitalize(document.getElementById('acc-addr-name'));
         })();
 
+        /* ================= PROFIL SAYA ================= */
+        let profFile = null;          // file upload yang dipilih (preview lokal)
+        let profFileUrl = '';         // foto upload tersimpan / hasil upload terakhir
+        let profLocalPreview = '';    // objectURL preview lokal (belum terkirim)
+        let profGoogleAvatar = '';    // snapshot foto Google
+        let profReady = false;        // tabel profiles tersedia?
+        let profSourcePick = 'google'; // sumber foto yang terkonfirmasi
+
+        /* Hari ini menurut WIB (UTC+7) — sama dengan hitungan server di update_profile. */
+        function jakartaToday() {
+            return new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);
+        }
+
+        function profRemaining(profile) {
+            if (!profile) return 2;
+            if (profile.change_date !== jakartaToday()) return 2;
+            return Math.max(0, 2 - (profile.change_count || 0));
+        }
+
+        function profRenderAvatar(url, name) {
+            const box = document.getElementById('prof-avatar-preview');
+            if (!box) return;
+            if (url) box.innerHTML = `<img src="${esc(url)}" alt="${esc(name || 'Foto profil')}">`;
+            else box.textContent = (name || 'P').charAt(0).toUpperCase();
+        }
+
+        function profApplySource(src) {
+            profSourcePick = src;
+            document.getElementById('prof-opt-google').classList.toggle('active', src === 'google');
+            document.getElementById('prof-opt-upload').classList.toggle('active', src === 'upload');
+            const badge = document.getElementById('prof-source-badge');
+            badge.textContent = src === 'google' ? 'Foto Google' : 'Foto Sendiri';
+            const name = document.getElementById('prof-name').value;
+            const url = src === 'google' ? profGoogleAvatar : (profLocalPreview || profFileUrl || '');
+            profRenderAvatar(url, name);
+        }
+
+        function profPickSource(src) {
+            const fileInput = document.getElementById('prof-file');
+            if (src === 'upload' && !profFileUrl && !profFile) {
+                // Minta file dulu; kalau batal, kembali ke sumber sebelumnya.
+                const prev = profSourcePick;
+                fileInput.oncancel = () => {
+                    document.querySelector('input[name="prof-source"][value="' + prev + '"]').checked = true;
+                    profApplySource(prev);
+                };
+                fileInput.click();
+                return;
+            }
+            document.querySelector('input[name="prof-source"][value="' + src + '"]').checked = true;
+            profApplySource(src);
+        }
+
+        window.profPickSource = profPickSource;
+
+        window.profFilePicked = function (input) {
+            const f = (input.files && input.files[0]) || null;
+            input.value = '';
+            if (!f) return;
+            if (!/^image\//.test(f.type)) return showAlertModal('File harus berupa gambar: ' + f.name);
+            if (f.size > 5 * 1024 * 1024) return showAlertModal('Ukuran foto maksimal 5MB: ' + f.name);
+            if (profLocalPreview) URL.revokeObjectURL(profLocalPreview);
+            profFile = f;
+            profFileUrl = '';
+            profLocalPreview = URL.createObjectURL(f);
+            document.getElementById('prof-upload-thumb').innerHTML = `<img src="${profLocalPreview}" alt="Preview">`;
+            profApplySource('upload');
+        };
+
+        /* Render data profil ke form. Dipanggil saat init & setelah save. */
+        function profRender() {
+            const meta = (accSession && accSession.user && accSession.user.user_metadata) || {};
+            const prof = (typeof activeProfile !== 'undefined' && activeProfile && activeProfile.profile) || null;
+            const name = (typeof activeProfile !== 'undefined' && activeProfile && activeProfile.name) || meta.full_name || '';
+            profGoogleAvatar = (prof && prof.google_avatar_url) || meta.avatar_url || '';
+
+            const nameInput = document.getElementById('prof-name');
+            if (nameInput && document.activeElement !== nameInput) nameInput.value = name;
+
+            const source = (prof && prof.avatar_source) || 'google';
+            const uploadUrl = (prof && prof.avatar_url) || '';
+            // Foto upload tersimpan di DB hanya relevan kalau sumbernya upload
+            profFileUrl = (source === 'upload' && uploadUrl) ? uploadUrl : '';
+            if (profFileUrl) {
+                document.getElementById('prof-upload-thumb').innerHTML = `<img src="${esc(profFileUrl)}" alt="Foto kamu">`;
+            }
+            document.getElementById('prof-google-thumb').innerHTML = profGoogleAvatar
+                ? `<img src="${esc(profGoogleAvatar)}" alt="Foto Google">`
+                : '<span class="acc-prof-src-noimg">?</span>';
+            profApplySource(source);
+
+            const rem = profRemaining(prof);
+            const quota = document.getElementById('prof-quota');
+            const saveBtn = document.getElementById('prof-save-btn');
+            if (rem > 0) {
+                quota.textContent = `Sisa ${rem} perubahan hari ini`;
+                quota.classList.remove('is-empty');
+                saveBtn.disabled = false;
+            } else {
+                quota.textContent = 'Kuota habis — kembali besok';
+                quota.classList.add('is-empty');
+                saveBtn.disabled = true;
+            }
+        }
+
+        /* Simpan perubahan nama/foto (1 aksi = 1 kuota, dicek server). */
+        window.saveProfile = async function (e) {
+            if (e) e.preventDefault();
+            if (!profReady || !accSession) return false;
+            const saveBtn = document.getElementById('prof-save-btn');
+            if (saveBtn.disabled) {
+                return showAlertModal('Kuota perubahan hari ini sudah habis. Kembali besok ya!');
+            }
+
+            const nameInput = document.getElementById('prof-name');
+            const nameErr = FORM_VALIDATORS.name(nameInput.value);
+            if (nameErr) {
+                showAlertModal(nameErr);
+                nameInput.focus();
+                return false;
+            }
+            const source = document.querySelector('input[name="prof-source"]:checked').value;
+            if (source === 'upload' && !profFileUrl) {
+                if (!profFile) return showAlertModal('Pilih dulu foto yang mau diupload.');
+            }
+
+            saveBtn.disabled = true;
+            const oldText = saveBtn.textContent;
+            saveBtn.textContent = 'Menyimpan…';
+            try {
+                let avatarUrl = '';
+                if (source === 'upload') {
+                    if (profFile) {
+                        avatarUrl = await rateUploadToCloudinary(profFile);
+                        if (!avatarUrl) throw new Error('Upload foto gagal.');
+                        profFileUrl = avatarUrl;
+                        profFile = null;
+                    } else {
+                        avatarUrl = profFileUrl;
+                    }
+                } else {
+                    avatarUrl = profGoogleAvatar || '';
+                    // Pindah ke foto Google: file upload yang belum terkirim tidak jadi dipakai
+                    profFile = null;
+                    profFileUrl = '';
+                }
+
+                // Nama sama dengan nama Google -> kirim null (bukan nama custom),
+                // supaya tidak dihitung sebagai perubahan & nama tetap segar dari Google.
+                const googleName = ((accSession.user.user_metadata || {}).full_name || '').trim();
+                const typedName = nameInput.value.trim();
+                const pName = (googleName && typedName === googleName) ? null : typedName;
+
+                const { data, error } = await supabaseClient.rpc('update_profile', {
+                    p_display_name: pName,
+                    p_avatar_url: avatarUrl,
+                    p_avatar_source: source
+                });
+                if (error) throw error;
+                if (!data || data.ok !== true) {
+                    const code = data && data.error;
+                    if (code === 'limit') return showAlertModal('Kuota perubahan hari ini sudah habis. Kembali besok ya!');
+                    if (code === 'not_authenticated') return showAlertModal('Sesi kamu berakhir. Login ulang dulu.');
+                    throw new Error((data && data.error) || 'Gagal menyimpan.');
+                }
+
+                if (profLocalPreview) {
+                    URL.revokeObjectURL(profLocalPreview);
+                    profLocalPreview = '';
+                }
+                invalidateProfileCache();
+                activeProfile = await getActiveProfile(accSession);
+                profRender();
+                refreshAccountSidebar();
+                if (typeof updateAuthUI === 'function') updateAuthUI(); // nav kanan atas ikut segar
+
+                if (data.error === 'no_change') {
+                    showAlertModal('Tidak ada perubahan untuk disimpan.', { tone: 'info' });
+                } else {
+                    showAlertModal(`Profil tersimpan! Sisa ${data.remaining} perubahan hari ini.`, { tone: 'success' });
+                }
+            } catch (err) {
+                console.error('Gagal simpan profil:', err);
+                showAlertModal('Gagal menyimpan profil. Coba lagi sebentar.', { tone: 'danger' });
+            } finally {
+                saveBtn.disabled = profRemaining((activeProfile && activeProfile.profile) || null) <= 0;
+                saveBtn.textContent = oldText;
+            }
+            return false;
+        };
+
+        /* Sinkronkan snapshot Google + muat profil saat section dibuka / halaman init. */
+        async function initProfSection() {
+            if (!accSession || !supabaseClient) return;
+            try {
+                const meta = accSession.user.user_metadata || {};
+                const { error } = await supabaseClient.rpc('sync_profile', {
+                    p_google_name: meta.full_name || '',
+                    p_google_avatar: meta.avatar_url || ''
+                });
+                if (error && !/function|does not exist|schema/i.test(error.message || '')) throw error;
+                profReady = !error;
+            } catch (e) {
+                console.warn('sync_profile tidak tersedia (migrasi belum jalan?):', e.message);
+                profReady = false;
+            }
+
+            document.getElementById('prof-form').classList.toggle('hidden', !profReady);
+            document.getElementById('prof-unavailable').classList.toggle('hidden', profReady);
+            if (!profReady) return;
+
+            invalidateProfileCache();
+            activeProfile = await getActiveProfile(accSession);
+            profRender();
+        }
+
+        /* Sidebar ikut menampilkan nama/foto terbaru. */
+        function refreshAccountSidebar() {
+            const p = (typeof activeProfile !== 'undefined' && activeProfile) || null;
+            const meta = (accSession && accSession.user && accSession.user.user_metadata) || {};
+            const name = (p && p.name) || meta.full_name || 'Pengguna';
+            const avatar = (p && p.avatar) || '';
+            document.getElementById('acc-name').textContent = name;
+            const av = document.getElementById('acc-avatar');
+            if (avatar) av.innerHTML = `<img src="${esc(avatar)}" alt="${esc(name)}">`;
+            else av.textContent = name.charAt(0).toUpperCase();
+        }
+
         /* ================= INIT ================= */
         document.addEventListener('DOMContentLoaded', async () => {
             try {
@@ -1145,6 +1438,7 @@
                 renderAccAddresses();
                 await loadOrders();
                 loadReviews();
+                initProfSection().then(refreshAccountSidebar);
             } catch (e) {
                 console.error('Gagal inisialisasi halaman akun:', e);
                 document.getElementById('account-gate').classList.remove('hidden');

@@ -4099,6 +4099,64 @@ a:active {
 .acc-form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .acc-form-actions .btn-primary { padding: 11px 26px; border-radius: 12px; }
 
+/* ===== Section Profil Saya ===== */
+.acc-prof-form { display: flex; flex-direction: column; gap: 18px; max-width: 520px; }
+.acc-prof-top { display: flex; align-items: center; gap: 16px; }
+.acc-prof-avatar {
+    width: 84px; height: 84px; flex-shrink: 0;
+    border-radius: 50%; overflow: hidden;
+    background: var(--gold-premium); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; font-weight: 800;
+    border: 3px solid #fffbf2;
+    box-shadow: 0 4px 14px rgba(44, 30, 18, 0.14);
+}
+.acc-prof-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.acc-prof-meta { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+.acc-prof-badge {
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px;
+    padding: 5px 11px; border-radius: 999px;
+    background: #fffbf2; color: var(--gold-premium);
+    border: 1px solid #f0e2c6;
+}
+.acc-prof-quota { font-size: 0.8rem; color: var(--text-muted); }
+.acc-prof-quota.is-empty { color: #c0392b; font-weight: 700; }
+.acc-prof-hint { font-size: 0.72rem; color: var(--text-muted); }
+
+.acc-prof-sources { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.acc-prof-sources legend {
+    font-size: 0.78rem; font-weight: 700; color: var(--wood-warm);
+    padding: 0; margin-bottom: 8px;
+}
+.acc-prof-source { display: block; cursor: pointer; }
+.acc-prof-source input { position: absolute; opacity: 0; pointer-events: none; }
+.acc-prof-src-body {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 13px;
+    border: 1px solid #e0e0e0; border-radius: 12px;
+    background: #fff;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+.acc-prof-source:hover .acc-prof-src-body { border-color: #cfc4b2; }
+.acc-prof-source.active .acc-prof-src-body,
+.acc-prof-source input:checked + .acc-prof-src-body {
+    border-color: var(--gold-premium);
+    background: #fffbf2;
+}
+.acc-prof-src-thumb {
+    width: 46px; height: 46px; flex-shrink: 0;
+    border-radius: 50%; overflow: hidden;
+    background: #f1ece3; color: #9c8f7d;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.95rem; font-weight: 800;
+}
+.acc-prof-src-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.acc-prof-src-noimg { font-size: 1.1rem; }
+.acc-prof-src-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.acc-prof-src-text strong { font-size: 0.88rem; color: var(--coffee-dark); }
+.acc-prof-src-text small { font-size: 0.74rem; color: var(--text-muted); }
+#prof-save-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
 @media (max-width: 868px) {
     .acc-layout { grid-template-columns: 1fr; }
     .acc-sidebar { position: static; padding: 18px 14px; }
@@ -4108,6 +4166,8 @@ a:active {
     .acc-menu-btn { width: 100%; justify-content: flex-start; padding: 12px 14px; background: #fafafa; border-color: var(--border-light); }
     .acc-menu-btn.acc-logout { margin-top: 4px; }
     .acc-form-row { grid-template-columns: 1fr; }
+    .acc-prof-form { max-width: none; }
+    .acc-prof-top { flex-direction: column; align-items: flex-start; }
     .acc-timeline { gap: 2px; padding: 12px 5px; }
     .acc-step { flex: 1 1 0; }
 }

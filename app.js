@@ -74,7 +74,7 @@ function loadUserSpecificState(session) {
         const nameEl = document.getElementById('customer-name');
         const emailEl = document.getElementById('customer-email');
         if (session && session.user) {
-            if (nameEl) nameEl.value = session.user.user_metadata.full_name || '';
+            if (nameEl) nameEl.value = (activeProfile && activeProfile.name) || session.user.user_metadata.full_name || '';
             if (emailEl) emailEl.value = session.user.email || '';
         } else {
             if (nameEl) nameEl.value = '';
@@ -136,6 +136,10 @@ async function updateAuthUI() {
         
         if (currentUserId !== oldUserId || isFirstAuthCheck) {
             isFirstAuthCheck = false;
+            if (currentUserId !== oldUserId) invalidateProfileCache();
+            // Ambil profil (nama/foto hasil edit) lebih dulu — loadUserSpecificState
+            // sync dan memakai activeProfile untuk autofill checkout.
+            activeProfile = session && session.user ? await getActiveProfile(session) : null;
             loadUserSpecificState(session);
         }
 
@@ -145,8 +149,9 @@ async function updateAuthUI() {
 
         if (session && session.user) {
             const user = session.user;
-            const name = user.user_metadata.full_name || user.email;
-            const avatar = user.user_metadata.avatar_url;
+            if (!activeProfile) activeProfile = await getActiveProfile(session);
+            const name = (activeProfile && activeProfile.name) || user.user_metadata.full_name || user.email;
+            const avatar = (activeProfile && activeProfile.avatar) || user.user_metadata.avatar_url;
             const initial = name.charAt(0).toUpperCase();
 
             const avatarInner = avatar ? `<img src="${avatar}" alt="${name}">` : initial;
@@ -187,7 +192,7 @@ async function updateAuthUI() {
             if (page === 'checkout') {
                 const nameEl = document.getElementById('customer-name');
                 const emailEl = document.getElementById('customer-email');
-                if (nameEl) nameEl.value = user.user_metadata.full_name || '';
+                if (nameEl) nameEl.value = (activeProfile && activeProfile.name) || user.user_metadata.full_name || '';
                 if (emailEl) emailEl.value = user.email || '';
             }
         } else {
@@ -1902,18 +1907,21 @@ window.submitRateModal = async function () {
     rateShowView('loading');
 
     try {
-        let sessionName = '', sessionAvatar = '';
+        let sessionName = '', sessionAvatar = '', sessionUserId = null;
         try {
             const { data: { session } } = await supabaseClient.auth.getSession();
             if (session && session.user) {
-                sessionName = session.user.user_metadata.full_name || session.user.email || '';
-                sessionAvatar = session.user.user_metadata.avatar_url || '';
+                const prof = await getActiveProfile(session);
+                sessionName = (prof && prof.name) || session.user.user_metadata.full_name || session.user.email || '';
+                sessionAvatar = (prof && prof.avatar) || session.user.user_metadata.avatar_url || '';
+                sessionUserId = session.user.id;
             }
         } catch (e) {}
         if (!sessionName && typeof accSession !== 'undefined' && accSession && accSession.user) {
             const md = accSession.user.user_metadata || {};
             sessionName = md.full_name || accSession.user.email || '';
             sessionAvatar = md.avatar_url || sessionAvatar;
+            if (!sessionUserId) sessionUserId = accSession.user.id;
         }
         if (!sessionName) {
             const el = document.getElementById('res-name');
@@ -1939,8 +1947,14 @@ window.submitRateModal = async function () {
         if (anonEl && anonEl.checked) row.is_anonymous = true;
         if (photoUrls.length) row.photos = photoUrls.join(',');
         if (sessionAvatar && /^https?:\/\//i.test(sessionAvatar)) row.avatar_url = sessionAvatar;
+        if (sessionUserId) row.user_id = sessionUserId;
 
         let { error } = await supabaseClient.from('feedback').insert([row]);
+        if (error && /user_id/i.test(error.message || '')) {
+            // Kolom user_id belum ada di DB: ulangi tanpa pengait akun
+            delete row.user_id;
+            ({ error } = await supabaseClient.from('feedback').insert([row]));
+        }
         if (error && /is_anonymous/i.test(error.message || '')) {
             // Kolom is_anonymous belum ada di DB: ulangi tanpa flag anonim
             delete row.is_anonymous;
@@ -2411,12 +2425,14 @@ window.submitDirectReview = async () => {
     if (!supabaseClient) return showAlertModal("Layanan database tidak tersedia. Coba lagi sebentar.", { tone: "danger" });
 
     // Ambil identitas sesi login (kalau ada) untuk nama + foto profil
-    let sessionName = '', sessionAvatar = '';
+    let sessionName = '', sessionAvatar = '', sessionUserId = null;
     try {
         const { data: { session } } = await supabaseClient.auth.getSession();
         if (session && session.user) {
-            sessionName = session.user.user_metadata.full_name || session.user.email || '';
-            sessionAvatar = session.user.user_metadata.avatar_url || '';
+            const prof = await getActiveProfile(session);
+            sessionName = (prof && prof.name) || session.user.user_metadata.full_name || session.user.email || '';
+            sessionAvatar = (prof && prof.avatar) || session.user.user_metadata.avatar_url || '';
+            sessionUserId = session.user.id;
         }
     } catch (e) { /* guest: lanjut tanpa sesi */ }
 
@@ -2426,9 +2442,15 @@ window.submitDirectReview = async () => {
         message: text
     };
     if (sessionAvatar && /^https?:\/\//i.test(sessionAvatar)) row.avatar_url = sessionAvatar;
+    if (sessionUserId) row.user_id = sessionUserId;
 
     try {
         let { error } = await supabaseClient.from('feedback').insert([row]);
+        // Kolom user_id belum ada di DB? kirim ulang tanpa pengait akun
+        if (error && /user_id/i.test(error.message || '')) {
+            delete row.user_id;
+            ({ error } = await supabaseClient.from('feedback').insert([row]));
+        }
         // Kolom avatar_url belum ada di DB? kirim ulang tanpa foto (tampilan tetap jalan)
         if (error && /avatar_url|column/i.test(error.message || '')) {
             delete row.avatar_url;
@@ -2986,7 +3008,53 @@ function displayNews(articles) {
 async function renderFeaturedProducts() {
     const grid = document.getElementById('featured-grid');
     if (!grid) return;
-    initSupabase();
+initSupabase();
+
+/* ===== PROFIL AKTIF (nama & foto dari tabel profiles, fallback user_metadata) =====
+   Tabel profiles belum dimigrasi? -> getActiveProfile() return null dan semua
+   titik baca memakai user_metadata seperti biasa (perilaku lama, tanpa error). */
+let _profileCache = { userId: null, data: null, fetchedAt: 0 };
+let activeProfile = null; // { name, avatar, profile } — dipakai konteks sync (loadUserSpecificState)
+
+/** Ambil profil tampilan user (cached 30 detik). Invalidate pakai invalidateProfileCache(). */
+async function getActiveProfile(session) {
+    const user = session && session.user;
+    if (!user || !supabaseClient) return null;
+    const now = Date.now();
+    if (_profileCache.userId === user.id && _profileCache.data !== undefined && now - _profileCache.fetchedAt < 30000) {
+        return _profileCache.data;
+    }
+    const meta = user.user_metadata || {};
+    const fallback = {
+        name: meta.full_name || user.email || 'Pengguna',
+        avatar: meta.avatar_url || '',
+        profile: null
+    };
+    let result = fallback;
+    try {
+        const { data, error } = await supabaseClient.from('profiles').select('*').eq('user_id', user.id).maybeSingle();
+        if (!error && data) {
+            const googleAvatar = data.google_avatar_url || meta.avatar_url || '';
+            const avatar = data.avatar_url || (data.avatar_source === 'google' ? googleAvatar : '') || googleAvatar;
+            result = {
+                name: data.display_name || meta.full_name || user.email || 'Pengguna',
+                avatar: avatar,
+                profile: data
+            };
+        } else if (error && !/relation|does not exist|schema/i.test(error.message || '')) {
+            console.warn('Gagal membaca profiles:', error.message);
+        }
+    } catch (e) {
+        console.warn('Gagal membaca profiles:', e);
+    }
+    _profileCache = { userId: user.id, data: result, fetchedAt: now };
+    return result;
+}
+
+function invalidateProfileCache() {
+    _profileCache = { userId: _profileCache.userId, data: undefined, fetchedAt: 0 };
+    activeProfile = null;
+}
     const products = await fetchProducts();
     if (!products || products.length === 0) {
         grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">Tidak ada produk unggulan saat ini.</p>';
