@@ -17,6 +17,7 @@ let cart = {};
 const FORM_FIELDS = ['customer-name', 'customer-phone', 'customer-email', 'shipping-city', 'customer-province', 'customer-postal-code', 'delivery-service', 'customer-address'];
 
 let currentUserId = null;
+let activeProfile = null; // { name, avatar, profile } — dipakai konteks sync (loadUserSpecificState)
 window._selectedBookIdx = -1;
 let isFirstAuthCheck = true;
 
@@ -3025,7 +3026,6 @@ initSupabase();
    Tabel profiles belum dimigrasi? -> getActiveProfile() return null dan semua
    titik baca memakai user_metadata seperti biasa (perilaku lama, tanpa error). */
 let _profileCache = { userId: null, data: null, fetchedAt: 0 };
-let activeProfile = null; // { name, avatar, profile } — dipakai konteks sync (loadUserSpecificState)
 
 /** Ambil profil tampilan user (cached 30 detik). Invalidate pakai invalidateProfileCache(). */
 async function getActiveProfile(session) {
