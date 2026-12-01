@@ -12,6 +12,51 @@ function initSupabase() {
 }
 initSupabase();
 
+/* ===== PROFIL AKTIF (nama & foto dari tabel profiles, fallback user_metadata) =====
+   Tabel profiles belum dimigrasi? -> getActiveProfile() return null dan semua
+   titik baca memakai user_metadata seperti biasa (perilaku lama, tanpa error). */
+let _profileCache = { userId: null, data: null, fetchedAt: 0 };
+
+/** Ambil profil tampilan user (cached 30 detik). Invalidate pakai invalidateProfileCache(). */
+async function getActiveProfile(session) {
+    const user = session && session.user;
+    if (!user || !supabaseClient) return null;
+    const now = Date.now();
+    if (_profileCache.userId === user.id && _profileCache.data !== undefined && now - _profileCache.fetchedAt < 30000) {
+        return _profileCache.data;
+    }
+    const meta = user.user_metadata || {};
+    const fallback = {
+        name: meta.full_name || user.email || 'Pengguna',
+        avatar: meta.avatar_url || '',
+        profile: null
+    };
+    let result = fallback;
+    try {
+        const { data, error } = await supabaseClient.from('profiles').select('*').eq('user_id', user.id).maybeSingle();
+        if (!error && data) {
+            const googleAvatar = data.google_avatar_url || meta.avatar_url || '';
+            const avatar = data.avatar_url || (data.avatar_source === 'google' ? googleAvatar : '') || googleAvatar;
+            result = {
+                name: data.display_name || meta.full_name || user.email || 'Pengguna',
+                avatar: avatar,
+                profile: data
+            };
+        } else if (error && !/relation|does not exist|schema/i.test(error.message || '')) {
+            console.warn('Gagal membaca profiles:', error.message);
+        }
+    } catch (e) {
+        console.warn('Gagal membaca profiles:', e);
+    }
+    _profileCache = { userId: user.id, data: result, fetchedAt: now };
+    return result;
+}
+
+function invalidateProfileCache() {
+    _profileCache = { userId: _profileCache.userId, data: undefined, fetchedAt: 0 };
+    activeProfile = null;
+}
+
 // USER SESSION & CART STATES (DYNAMIC PER USER ID)
 let cart = {};
 const FORM_FIELDS = ['customer-name', 'customer-phone', 'customer-email', 'shipping-city', 'customer-province', 'customer-postal-code', 'delivery-service', 'customer-address'];
@@ -3022,51 +3067,6 @@ async function renderFeaturedProducts() {
     const grid = document.getElementById('featured-grid');
     if (!grid) return;
 initSupabase();
-
-/* ===== PROFIL AKTIF (nama & foto dari tabel profiles, fallback user_metadata) =====
-   Tabel profiles belum dimigrasi? -> getActiveProfile() return null dan semua
-   titik baca memakai user_metadata seperti biasa (perilaku lama, tanpa error). */
-let _profileCache = { userId: null, data: null, fetchedAt: 0 };
-
-/** Ambil profil tampilan user (cached 30 detik). Invalidate pakai invalidateProfileCache(). */
-async function getActiveProfile(session) {
-    const user = session && session.user;
-    if (!user || !supabaseClient) return null;
-    const now = Date.now();
-    if (_profileCache.userId === user.id && _profileCache.data !== undefined && now - _profileCache.fetchedAt < 30000) {
-        return _profileCache.data;
-    }
-    const meta = user.user_metadata || {};
-    const fallback = {
-        name: meta.full_name || user.email || 'Pengguna',
-        avatar: meta.avatar_url || '',
-        profile: null
-    };
-    let result = fallback;
-    try {
-        const { data, error } = await supabaseClient.from('profiles').select('*').eq('user_id', user.id).maybeSingle();
-        if (!error && data) {
-            const googleAvatar = data.google_avatar_url || meta.avatar_url || '';
-            const avatar = data.avatar_url || (data.avatar_source === 'google' ? googleAvatar : '') || googleAvatar;
-            result = {
-                name: data.display_name || meta.full_name || user.email || 'Pengguna',
-                avatar: avatar,
-                profile: data
-            };
-        } else if (error && !/relation|does not exist|schema/i.test(error.message || '')) {
-            console.warn('Gagal membaca profiles:', error.message);
-        }
-    } catch (e) {
-        console.warn('Gagal membaca profiles:', e);
-    }
-    _profileCache = { userId: user.id, data: result, fetchedAt: now };
-    return result;
-}
-
-function invalidateProfileCache() {
-    _profileCache = { userId: _profileCache.userId, data: undefined, fetchedAt: 0 };
-    activeProfile = null;
-}
     const products = await fetchProducts();
     if (!products || products.length === 0) {
         grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">Tidak ada produk unggulan saat ini.</p>';
