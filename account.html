@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Akun Saya | KG Smart Drip Coffee</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.0.164">
+    <link rel="stylesheet" href="style.css?v=1.0.165">
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -359,7 +359,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=1.0.164"></script>
+    <script src="app.js?v=1.0.165"></script>
     <script>
         const CITY_LABELS = {
             'jakarta-pusat': 'Jakarta Pusat', 'jakarta-selatan': 'Jakarta Selatan', 'jakarta-timur': 'Jakarta Timur',
@@ -1198,11 +1198,48 @@
             return Math.max(0, 2 - (profile.change_count || 0));
         }
 
+        /* Placeholder "+" untuk slot foto yang belum punya gambar. */
+        function profPlusSvg() {
+            return '<div class="acc-prof-empty"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>';
+        }
+
+        /* Bungkus promise dengan timeout supaya UI tidak pernah menggantung. */
+        function withTimeout(promise, ms, label) {
+            let timer;
+            const timeout = new Promise((_, reject) => {
+                timer = setTimeout(() => reject(new Error((label || 'Permintaan') + ' timeout ' + ms + 'ms')), ms);
+            });
+            return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+        }
+
+        /* Render instan dari data Google (user_metadata) — jalan sebelum query profiles,
+           supaya nama/kuota/thumb selalu terisi walau query lambat/gagal. */
+        function profRenderFallback() {
+            const meta = (accSession && accSession.user && accSession.user.user_metadata) || {};
+            const name = meta.full_name || meta.name || '';
+            const nameInput = document.getElementById('prof-name');
+            if (nameInput && document.activeElement !== nameInput) nameInput.value = name;
+
+            profGoogleAvatar = meta.avatar_url || '';
+            const uploadThumb = document.getElementById('prof-upload-thumb');
+            if (uploadThumb) uploadThumb.innerHTML = profPlusSvg();
+            const googleThumb = document.getElementById('prof-google-thumb');
+            if (googleThumb) googleThumb.innerHTML = profGoogleAvatar
+                ? `<img src="${esc(profGoogleAvatar)}" alt="Foto Google">`
+                : profPlusSvg();
+            profApplySource('google');
+
+            const quota = document.getElementById('prof-quota');
+            const saveBtn = document.getElementById('prof-save-btn');
+            if (quota) { quota.textContent = 'Sisa 2 perubahan hari ini'; quota.classList.remove('is-empty'); }
+            if (saveBtn) saveBtn.disabled = false;
+        }
+
         function profRenderAvatar(url, name) {
             const box = document.getElementById('prof-avatar-preview');
             if (!box) return;
             if (url) box.innerHTML = `<img src="${esc(url)}" alt="${esc(name || 'Foto profil')}">`;
-            else box.innerHTML = '<div class="acc-prof-empty"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>';
+            else box.innerHTML = profPlusSvg();
         }
 
         function profApplySource(src) {
@@ -1265,10 +1302,10 @@
                 profFileUrl = (source === 'upload' && uploadUrl) ? uploadUrl : '';
                 const uploadThumb = document.getElementById('prof-upload-thumb');
                 if (profFileUrl) uploadThumb.innerHTML = `<img src="${esc(profFileUrl)}" alt="Foto kamu">`;
-                else uploadThumb.innerHTML = '<div class="acc-prof-empty"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>';
+                else uploadThumb.innerHTML = profPlusSvg();
                 const googleThumb = document.getElementById('prof-google-thumb');
                 if (profGoogleAvatar) googleThumb.innerHTML = `<img src="${esc(profGoogleAvatar)}" alt="Foto Google">`;
-                else googleThumb.innerHTML = '<div class="acc-prof-empty"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>';
+                else googleThumb.innerHTML = profPlusSvg();
                 profApplySource(source);
             } catch (e) {
                 console.error('Gagal render avatar profil:', e);
@@ -1354,8 +1391,13 @@
                     profLocalPreview = '';
                 }
                 invalidateProfileCache();
-                activeProfile = await getActiveProfile(accSession);
-                profRender();
+                try {
+                    activeProfile = await withTimeout(getActiveProfile(accSession), 8000, 'getActiveProfile');
+                    profRender();
+                } catch (e) {
+                    console.warn('Reload profil setelah simpan gagal:', e.message);
+                    profRenderFallback();
+                }
                 refreshAccountSidebar();
                 if (typeof updateAuthUI === 'function') updateAuthUI(); // nav kanan atas ikut segar
 
@@ -1377,45 +1419,44 @@
         /* Sinkronkan snapshot Google + muat profil saat section dibuka / halaman init. */
         async function initProfSection() {
             if (!accSession || !supabaseClient) return;
+
+            // 1) Render instan dari data Google (user_metadata) — UI tidak pernah
+            //    macet menunggu query. Nama, kuota, thumb, dan preview langsung terisi.
+            profRenderFallback();
+
+            // 2) Sinkronkan snapshot Google ke tabel profiles (timeout 8 detik).
+            let syncMissing = false;
             try {
                 const meta = accSession.user.user_metadata || {};
-                const { error } = await supabaseClient.rpc('sync_profile', {
+                const { error } = await withTimeout(supabaseClient.rpc('sync_profile', {
                     p_google_name: meta.full_name || '',
                     p_google_avatar: meta.avatar_url || ''
-                });
-                if (error && !/function|does not exist|schema/i.test(error.message || '')) throw error;
-                profReady = !error;
+                }), 8000, 'sync_profile');
+                if (error) {
+                    if (/function|does not exist|schema/i.test(error.message || '')) syncMissing = true;
+                    else console.warn('sync_profile error:', error.message);
+                }
             } catch (e) {
-                console.warn('sync_profile tidak tersedia (migrasi belum jalan?):', e.message);
-                profReady = false;
+                console.warn('sync_profile gagal (timeout / jaringan):', e.message);
+                // Timeout dianggap sementara — form tetap tampil, data dari Google.
             }
 
+            // Hanya tampilkan "migrasi belum jalan" kalau fungsi RPC-nya memang tidak ada.
+            profReady = !syncMissing;
             document.getElementById('prof-form').classList.toggle('hidden', !profReady);
             document.getElementById('prof-unavailable').classList.toggle('hidden', profReady);
             if (!profReady) return;
 
+            // 3) Enrich dari tabel profiles (kuota, nama custom, foto tersimpan) — timeout 8 detik.
             invalidateProfileCache();
             try {
-                activeProfile = await getActiveProfile(accSession);
+                activeProfile = await withTimeout(getActiveProfile(accSession), 8000, 'getActiveProfile');
                 profRender();
             } catch (e) {
-                console.error('Gagal memuat profil:', e);
-                // Fallback render pakai user_metadata Google, biar kuota & nama nggak macet.
-                const meta = accSession.user.user_metadata || {};
-                const nameInput = document.getElementById('prof-name');
-                if (nameInput && document.activeElement !== nameInput) nameInput.value = meta.full_name || '';
-                profGoogleAvatar = meta.avatar_url || '';
-                document.getElementById('prof-google-thumb').innerHTML = profGoogleAvatar
-                    ? `<img src="${esc(profGoogleAvatar)}" alt="Foto Google">`
-                    : '<span class="acc-prof-src-noimg">?</span>';
-                profApplySource('google');
-                const quota = document.getElementById('prof-quota');
-                const saveBtn = document.getElementById('prof-save-btn');
-                if (quota) quota.textContent = 'Sisa 2 perubahan hari ini';
-                if (quota) quota.classList.remove('is-empty');
-                if (saveBtn) saveBtn.disabled = false;
-                refreshAccountSidebar();
+                console.warn('profiles gagal dimuat, tetap pakai data Google:', e.message);
+                profRenderFallback();
             }
+            refreshAccountSidebar();
         }
 
         /* Sidebar ikut menampilkan nama/foto terbaru. */
