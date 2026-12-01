@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Akun Saya | KG Smart Drip Coffee</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.0.163">
+    <link rel="stylesheet" href="style.css?v=1.0.164">
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -359,7 +359,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=1.0.163"></script>
+    <script src="app.js?v=1.0.164"></script>
     <script>
         const CITY_LABELS = {
             'jakarta-pusat': 'Jakarta Pusat', 'jakarta-selatan': 'Jakarta Selatan', 'jakarta-timur': 'Jakarta Timur',
@@ -1202,7 +1202,7 @@
             const box = document.getElementById('prof-avatar-preview');
             if (!box) return;
             if (url) box.innerHTML = `<img src="${esc(url)}" alt="${esc(name || 'Foto profil')}">`;
-            else box.textContent = (name || 'P').charAt(0).toUpperCase();
+            else box.innerHTML = '<div class="acc-prof-empty"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>';
         }
 
         function profApplySource(src) {
@@ -1263,12 +1263,12 @@
                 const uploadUrl = (prof && prof.avatar_url) || '';
                 // Foto upload tersimpan di DB hanya relevan kalau sumbernya upload
                 profFileUrl = (source === 'upload' && uploadUrl) ? uploadUrl : '';
-                if (profFileUrl) {
-                    document.getElementById('prof-upload-thumb').innerHTML = `<img src="${esc(profFileUrl)}" alt="Foto kamu">`;
-                }
-                document.getElementById('prof-google-thumb').innerHTML = profGoogleAvatar
-                    ? `<img src="${esc(profGoogleAvatar)}" alt="Foto Google">`
-                    : '<span class="acc-prof-src-noimg">?</span>';
+                const uploadThumb = document.getElementById('prof-upload-thumb');
+                if (profFileUrl) uploadThumb.innerHTML = `<img src="${esc(profFileUrl)}" alt="Foto kamu">`;
+                else uploadThumb.innerHTML = '<div class="acc-prof-empty"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>';
+                const googleThumb = document.getElementById('prof-google-thumb');
+                if (profGoogleAvatar) googleThumb.innerHTML = `<img src="${esc(profGoogleAvatar)}" alt="Foto Google">`;
+                else googleThumb.innerHTML = '<div class="acc-prof-empty"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>';
                 profApplySource(source);
             } catch (e) {
                 console.error('Gagal render avatar profil:', e);

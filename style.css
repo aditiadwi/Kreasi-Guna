@@ -4151,6 +4151,7 @@ a:active {
     font-size: 0.95rem; font-weight: 800;
 }
 .acc-prof-src-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.acc-prof-empty { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: #f1ece3; color: #9c8f7d; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1rem; font-weight: 800; border: 1px dashed #d4c6b0; }
 .acc-prof-src-noimg { font-size: 1.1rem; }
 .acc-prof-src-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .acc-prof-src-text strong { font-size: 0.88rem; color: var(--coffee-dark); }

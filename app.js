@@ -242,7 +242,8 @@ window.handleGoogleLogin = async () => {
         const { error } = await supabaseClient.auth.signInWithOAuth({
             provider: 'google',
             options: {
-                redirectTo: window.location.origin + window.location.pathname
+                redirectTo: window.location.origin + window.location.pathname,
+                scopes: 'openid email profile'
             }
         });
         if (error) throw error;
