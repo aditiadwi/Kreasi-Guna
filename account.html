@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Akun Saya | KG Smart Drip Coffee</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.0.162">
+    <link rel="stylesheet" href="style.css?v=1.0.163">
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -359,7 +359,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=1.0.162"></script>
+    <script src="app.js?v=1.0.163"></script>
     <script>
         const CITY_LABELS = {
             'jakarta-pusat': 'Jakarta Pusat', 'jakarta-selatan': 'Jakarta Selatan', 'jakarta-timur': 'Jakarta Timur',
@@ -1255,20 +1255,24 @@
             const name = (typeof activeProfile !== 'undefined' && activeProfile && activeProfile.name) || meta.full_name || '';
             profGoogleAvatar = (prof && prof.google_avatar_url) || meta.avatar_url || '';
 
-            const nameInput = document.getElementById('prof-name');
-            if (nameInput && document.activeElement !== nameInput) nameInput.value = name;
+            try {
+                const nameInput = document.getElementById('prof-name');
+                if (nameInput && document.activeElement !== nameInput) nameInput.value = name;
 
-            const source = (prof && prof.avatar_source) || 'google';
-            const uploadUrl = (prof && prof.avatar_url) || '';
-            // Foto upload tersimpan di DB hanya relevan kalau sumbernya upload
-            profFileUrl = (source === 'upload' && uploadUrl) ? uploadUrl : '';
-            if (profFileUrl) {
-                document.getElementById('prof-upload-thumb').innerHTML = `<img src="${esc(profFileUrl)}" alt="Foto kamu">`;
+                const source = (prof && prof.avatar_source) || 'google';
+                const uploadUrl = (prof && prof.avatar_url) || '';
+                // Foto upload tersimpan di DB hanya relevan kalau sumbernya upload
+                profFileUrl = (source === 'upload' && uploadUrl) ? uploadUrl : '';
+                if (profFileUrl) {
+                    document.getElementById('prof-upload-thumb').innerHTML = `<img src="${esc(profFileUrl)}" alt="Foto kamu">`;
+                }
+                document.getElementById('prof-google-thumb').innerHTML = profGoogleAvatar
+                    ? `<img src="${esc(profGoogleAvatar)}" alt="Foto Google">`
+                    : '<span class="acc-prof-src-noimg">?</span>';
+                profApplySource(source);
+            } catch (e) {
+                console.error('Gagal render avatar profil:', e);
             }
-            document.getElementById('prof-google-thumb').innerHTML = profGoogleAvatar
-                ? `<img src="${esc(profGoogleAvatar)}" alt="Foto Google">`
-                : '<span class="acc-prof-src-noimg">?</span>';
-            profApplySource(source);
 
             const rem = profRemaining(prof);
             const quota = document.getElementById('prof-quota');
@@ -1391,8 +1395,27 @@
             if (!profReady) return;
 
             invalidateProfileCache();
-            activeProfile = await getActiveProfile(accSession);
-            profRender();
+            try {
+                activeProfile = await getActiveProfile(accSession);
+                profRender();
+            } catch (e) {
+                console.error('Gagal memuat profil:', e);
+                // Fallback render pakai user_metadata Google, biar kuota & nama nggak macet.
+                const meta = accSession.user.user_metadata || {};
+                const nameInput = document.getElementById('prof-name');
+                if (nameInput && document.activeElement !== nameInput) nameInput.value = meta.full_name || '';
+                profGoogleAvatar = meta.avatar_url || '';
+                document.getElementById('prof-google-thumb').innerHTML = profGoogleAvatar
+                    ? `<img src="${esc(profGoogleAvatar)}" alt="Foto Google">`
+                    : '<span class="acc-prof-src-noimg">?</span>';
+                profApplySource('google');
+                const quota = document.getElementById('prof-quota');
+                const saveBtn = document.getElementById('prof-save-btn');
+                if (quota) quota.textContent = 'Sisa 2 perubahan hari ini';
+                if (quota) quota.classList.remove('is-empty');
+                if (saveBtn) saveBtn.disabled = false;
+                refreshAccountSidebar();
+            }
         }
 
         /* Sidebar ikut menampilkan nama/foto terbaru. */
