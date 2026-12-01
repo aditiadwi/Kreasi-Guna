@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Akun Saya | KG Smart Drip Coffee</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.0.165">
+    <link rel="stylesheet" href="style.css?v=1.0.166">
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -207,6 +207,7 @@
                     <form id="prof-form" class="acc-prof-form hidden" novalidate onsubmit="return saveProfile(event)">
                         <div class="acc-prof-top">
                             <div class="acc-prof-avatar" id="prof-avatar-preview"></div>
+                            <button type="button" class="acc-prof-edit-btn" onclick="profPickFile()">Ubah Foto</button>
                             <div class="acc-prof-meta">
                                 <span class="acc-prof-badge" id="prof-source-badge">Foto Google</span>
                                 <span class="acc-prof-quota" id="prof-quota">Memuat kuota&hellip;</span>
@@ -359,7 +360,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=1.0.165"></script>
+    <script src="app.js?v=1.0.166"></script>
     <script>
         const CITY_LABELS = {
             'jakarta-pusat': 'Jakarta Pusat', 'jakarta-selatan': 'Jakarta Selatan', 'jakarta-timur': 'Jakarta Timur',
@@ -1271,6 +1272,14 @@
 
         window.profPickSource = profPickSource;
 
+        /* Tombol "Ubah Foto": buka file picker dan pindah sumber ke upload. */
+        window.profPickFile = function () {
+            const fileInput = document.getElementById('prof-file');
+            document.querySelector('input[name="prof-source"][value="upload"]').checked = true;
+            profApplySource('upload');
+            fileInput.click();
+        };
+
         window.profFilePicked = function (input) {
             const f = (input.files && input.files[0]) || null;
             input.value = '';
@@ -1408,7 +1417,8 @@
                 }
             } catch (err) {
                 console.error('Gagal simpan profil:', err);
-                showAlertModal('Gagal menyimpan profil. Coba lagi sebentar.', { tone: 'danger' });
+                const msg = err && err.message ? err.message : 'Gagal menyimpan profil.';
+                showAlertModal(msg, { tone: 'danger' });
             } finally {
                 saveBtn.disabled = profRemaining((activeProfile && activeProfile.profile) || null) <= 0;
                 saveBtn.textContent = oldText;
