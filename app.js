@@ -139,7 +139,12 @@ async function updateAuthUI() {
             if (currentUserId !== oldUserId) invalidateProfileCache();
             // Ambil profil (nama/foto hasil edit) lebih dulu — loadUserSpecificState
             // sync dan memakai activeProfile untuk autofill checkout.
-            activeProfile = session && session.user ? await getActiveProfile(session) : null;
+            try {
+                activeProfile = session && session.user ? await getActiveProfile(session) : null;
+            } catch (e) {
+                console.warn('Gagal memuat profil untuk nav:', e);
+                activeProfile = null;
+            }
             loadUserSpecificState(session);
         }
 
@@ -149,7 +154,13 @@ async function updateAuthUI() {
 
         if (session && session.user) {
             const user = session.user;
-            if (!activeProfile) activeProfile = await getActiveProfile(session);
+            if (!activeProfile) {
+                try {
+                    activeProfile = await getActiveProfile(session);
+                } catch (e) {
+                    console.warn('Gagal memuat profil untuk nav:', e);
+                }
+            }
             const name = (activeProfile && activeProfile.name) || user.user_metadata.full_name || user.email;
             const avatar = (activeProfile && activeProfile.avatar) || user.user_metadata.avatar_url;
             const initial = name.charAt(0).toUpperCase();
