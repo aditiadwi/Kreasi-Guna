@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Akun Saya | KG Smart Drip Coffee</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.0.167">
+    <link rel="stylesheet" href="style.css?v=1.0.168">
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -245,6 +245,8 @@
                         </fieldset>
                         <input type="file" id="prof-file" accept="image/*" class="hidden" onchange="profFilePicked(this)">
 
+                        <button type="button" class="acc-prof-reset-btn hidden" id="prof-reset-btn" onclick="profResetToDefault()">↺ Kembali ke Foto Default</button>
+
                         <div class="acc-form-actions">
                             <button type="submit" class="btn-primary" id="prof-save-btn">Simpan Perubahan</button>
                         </div>
@@ -360,7 +362,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=1.0.167"></script>
+    <script src="app.js?v=1.0.168"></script>
     <script>
         const CITY_LABELS = {
             'jakarta-pusat': 'Jakarta Pusat', 'jakarta-selatan': 'Jakarta Selatan', 'jakarta-timur': 'Jakarta Timur',
@@ -1249,6 +1251,8 @@
             document.getElementById('prof-opt-upload').classList.toggle('active', src === 'upload');
             const badge = document.getElementById('prof-source-badge');
             badge.textContent = src === 'google' ? 'Foto Google' : 'Foto Sendiri';
+            const resetBtn = document.getElementById('prof-reset-btn');
+            if (resetBtn) resetBtn.classList.toggle('hidden', src !== 'upload');
             const name = document.getElementById('prof-name').value;
             const url = src === 'google' ? profGoogleAvatar : (profLocalPreview || profFileUrl || '');
             profRenderAvatar(url, name);
@@ -1278,6 +1282,29 @@
             document.querySelector('input[name="prof-source"][value="upload"]').checked = true;
             profApplySource('upload');
             fileInput.click();
+        };
+
+        /* Tombol "Kembali ke Foto Default": reset foto ke foto Google dengan konfirmasi. */
+        window.profResetToDefault = async function () {
+            const confirmed = await showConfirmModal({
+                title: 'Kembali ke Foto Default',
+                message: 'Kamu yakin mau kembali ke foto akun default (foto Google)?',
+                yesLabel: 'Ya, Kembali',
+                noLabel: 'Batal',
+                icon: 'warning',
+                tone: 'warning'
+            });
+            if (!confirmed) return;
+            // Paksa sumber ke google, bersihkan pilihan upload, lalu simpan.
+            profFile = null;
+            profFileUrl = '';
+            profLocalPreview = '';
+            document.querySelector('input[name="prof-source"][value="google"]').checked = true;
+            profApplySource('google');
+            // Panggil saveProfile langsung (bypass validasi nama yang tidak berubah).
+            const form = document.getElementById('prof-form');
+            if (form.requestSubmit) form.requestSubmit();
+            else saveProfile();
         };
 
         window.profFilePicked = function (input) {

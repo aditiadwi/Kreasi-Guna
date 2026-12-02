@@ -1970,6 +1970,9 @@ footer { position: relative; overflow: hidden; margin-top: auto; padding: 0 0 ca
     .hero h1 { font-size: 3.5rem; }
     .checkout-container { grid-template-columns: 1fr; }
     .order-summary { position: static; max-height: none; overflow: visible; }
+    /* Checkout HP: rapatkan gap atas & legakan konten kiri-kanan (tidak terhimpit) */
+    .checkout-section { padding-top: 24px; }
+    .cart-details, .order-summary { padding: 20px 16px; }
     /* Bar total selalu terlihat di bawah layar (halaman checkout, HP) */
     #mobile-paybar {
         display: flex;
@@ -2027,6 +2030,8 @@ footer { position: relative; overflow: hidden; margin-top: auto; padding: 0 0 ca
     .advantage-section, .journey-section, .shop-section,
     .about-section, .checkout-section, .feedback-section, .testimonials-section,
     .news-section, .contact-section, .admin-section { padding: 64px 0; }
+    /* Checkout HP: gap atas dirapatkan (setelah aturan global di atas biar menang) */
+    .checkout-section { padding-top: 24px; }
     /* Home: ritme gap HP ikut dirapatkan, samai rapatnya dengan desktop */
     .advantage-section { padding-bottom: 48px; }
     .mission-snippet + .testimonials-section { padding-top: 48px; }
@@ -3547,10 +3552,11 @@ a:active {
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     margin-bottom: 10px;
 }
-.acc-order-id { display: block; font-size: 0.95rem; color: var(--coffee-dark); letter-spacing: 0.5px; }
+.acc-order-top > div:first-child { flex: 1 1 auto; min-width: 0; }
+.acc-order-id { display: block; font-size: 0.95rem; color: var(--coffee-dark); letter-spacing: 0.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .acc-order-date { display: block; font-size: 0.78rem; color: var(--text-muted); }
 .acc-status-chip {
     padding: 5px 12px;
@@ -3560,6 +3566,7 @@ a:active {
     text-transform: uppercase;
     letter-spacing: 0.5px;
     white-space: nowrap;
+    flex-shrink: 0;
     margin-left: auto;
 }
 .acc-order-mid {
@@ -4128,6 +4135,19 @@ a:active {
     gap: 6px;
 }
 .acc-prof-edit-btn:hover { opacity: 0.9; }
+.acc-prof-reset-btn {
+    align-self: flex-start;
+    background: #fff;
+    color: var(--gold-premium);
+    border: 1px solid var(--gold-premium);
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 7px 13px;
+    cursor: pointer;
+}
+.acc-prof-reset-btn:hover { background: #fffbf2; }
+.acc-prof-reset-btn.hidden { display: none; }
 .acc-prof-meta { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
 .acc-prof-badge {
     font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px;
@@ -4189,6 +4209,8 @@ a:active {
     .acc-step { flex: 1 1 0; }
 }
 @media (max-width: 480px) {
+    .acc-status-chip { font-size: 0.65rem; padding: 4px 9px; letter-spacing: 0.3px; }
+    .acc-order-id { font-size: 0.88rem; }
     .acc-order-actions .acc-btn-ghost,
     .acc-review-actions .acc-btn-ghost,
     .acc-review-actions .acc-btn-danger { flex: 1; text-align: center; }
