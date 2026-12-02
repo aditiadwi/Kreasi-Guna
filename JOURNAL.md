@@ -1046,6 +1046,14 @@ Konteks: user (1) layout status pesanan di Pesanan Saya (HP) panjang dan terpoto
 - **Tombol "↺ Kembali ke Foto Default"**: baru di akun profil (account.html:248), muncul saat sumber foto "upload", konfirmasi via `showConfirmModal`, bersihkan pilihan upload lalu simpan ke foto Google (`.acc-prof-reset-btn`). Bump cache `v=1.0.167` → `v=1.0.168` di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos), inline script account.html OK via `new Function`, commit `bf0c3ca` pushed ke branch `main`.
 
 
+### **80. Catatan 02 Desember 2026 (kartu quick-add dibesarin saat cart kosong di laptop)**
+
+Konteks: setelah fix cart kosong melebar penuh (v=1.0.169), grid quick-add `minmax(130px, 1fr)` bikin kartu produk mungil & banyak kolom (~8 kolom) di laptop. Perbaiki biar kartu lebih besar.
+
+- **Kartu lebih besar saat kosong** (`style.css`): `grid-template-columns: repeat(auto-fill, minmax(130px, 1fr))` yang tadinya inline style di `cart.html:72` dipindah ke CSS biar bisa di-override; untuk `.cart-page-container.cart-empty` dipakai `minmax(180px, 1fr)` → ~6 kolom, kartu lebih lega. `.quick-add-section.collapsed #checkout-products-list { display: none }` dipertahankan.
+- **Bump cache** `v=1.0.169` → `v=1.0.170` di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos), commit `541cb52` pushed ke branch `main`.
+
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer sekarang Bahasa Indonesia (sesuai contoh) tapi desktop nav masih Inggris (Home/About/...) — mau diseragamkan?
