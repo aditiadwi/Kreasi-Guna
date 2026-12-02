@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Akun Saya | KG Smart Drip Coffee</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.0.170">
+    <link rel="stylesheet" href="style.css?v=1.0.171">
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -240,6 +240,8 @@
                                         <strong>Upload dari Perangkat</strong>
                                         <small>Gambar JPG/PNG, maksimal 5MB.</small>
                                     </span>
+                                    <button type="button" class="acc-prof-src-edit hidden" id="prof-upload-edit"
+                                            onclick="event.preventDefault();event.stopPropagation();profEditUpload();">Ubah Foto</button>
                                 </span>
                             </label>
                         </fieldset>
@@ -362,7 +364,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=1.0.170"></script>
+    <script src="app.js?v=1.0.171"></script>
     <script>
         const CITY_LABELS = {
             'jakarta-pusat': 'Jakarta Pusat', 'jakarta-selatan': 'Jakarta Selatan', 'jakarta-timur': 'Jakarta Timur',
@@ -1190,6 +1192,7 @@
         let profGoogleAvatar = '';    // snapshot foto Google
         let profReady = false;        // tabel profiles tersedia?
         let profSourcePick = 'google'; // sumber foto yang terkonfirmasi
+        let profEditFlow = false;     // true = pilih file via tombol "Ubah Foto" (konfirmasi lalu simpan)
 
         /* Hari ini menurut WIB (UTC+7) — sama dengan hitungan server di update_profile. */
         function jakartaToday() {
@@ -1254,6 +1257,8 @@
             badge.textContent = src === 'google' ? 'Foto Google' : 'Foto Sendiri';
             const resetBtn = document.getElementById('prof-reset-btn');
             if (resetBtn) resetBtn.classList.toggle('hidden', src !== 'upload');
+            const editBtn = document.getElementById('prof-upload-edit');
+            if (editBtn) editBtn.classList.toggle('hidden', !(profFileUrl || profFile));
             const name = document.getElementById('prof-name').value;
             const url = src === 'google' ? profGoogleAvatar : (profLocalPreview || profFileUrl || '');
             profRenderAvatar(url, name);
@@ -1285,6 +1290,38 @@
             fileInput.click();
         };
 
+        /* Tombol "Ubah Foto" di kartu Upload: pilih file baru → konfirmasi → langsung simpan. */
+        window.profEditUpload = function () {
+            const fileInput = document.getElementById('prof-file');
+            profEditFlow = true;
+            document.querySelector('input[name="prof-source"][value="upload"]').checked = true;
+            profApplySource('upload');
+            fileInput.oncancel = () => { profEditFlow = false; };
+            fileInput.click();
+        };
+
+        /* Konfirmasi setelah pilih foto via tombol Ubah Foto: simpan atau batalkan. */
+        async function confirmSaveEditedPhoto() {
+            const ok = await showConfirmModal({
+                title: 'Simpan Foto Baru',
+                message: 'Yakin mau ganti foto profil dengan foto ini? Perubahan akan disimpan (memakai kuota hari ini).',
+                yesLabel: 'Ya, Simpan',
+                noLabel: 'Batal',
+                icon: 'warning',
+                tone: 'warning'
+            });
+            if (!ok) {
+                // Batalkan: kembalikan ke state tersimpan terakhir.
+                profFile = null;
+                profLocalPreview = '';
+                try { profRender(); } catch (e) { profRenderFallback(); }
+                return;
+            }
+            const form = document.getElementById('prof-form');
+            if (form.requestSubmit) form.requestSubmit();
+            else saveProfile();
+        }
+
         /* Tombol "Kembali ke Foto Default": reset foto ke foto Google dengan konfirmasi. */
         window.profResetToDefault = async function () {
             const confirmed = await showConfirmModal({
@@ -1296,9 +1333,9 @@
                 tone: 'warning'
             });
             if (!confirmed) return;
-            // Paksa sumber ke google, bersihkan pilihan upload, lalu simpan.
+            // Paksa sumber ke google, bersihkan file yang belum terkirim, lalu simpan.
+            // (Foto upload tersimpan tetap dipertahankan di uploaded_avatar_url.)
             profFile = null;
-            profFileUrl = '';
             profLocalPreview = '';
             document.querySelector('input[name="prof-source"][value="google"]').checked = true;
             profApplySource('google');
@@ -1320,6 +1357,10 @@
             profLocalPreview = URL.createObjectURL(f);
             document.getElementById('prof-upload-thumb').innerHTML = `<img src="${profLocalPreview}" alt="Preview">`;
             profApplySource('upload');
+            if (profEditFlow) {
+                profEditFlow = false;
+                confirmSaveEditedPhoto();
+            }
         };
 
         /* Render data profil ke form. Dipanggil saat init & setelah save. */
@@ -1335,8 +1376,9 @@
 
                 const source = (prof && prof.avatar_source) || 'google';
                 const uploadUrl = (prof && prof.avatar_url) || '';
-                // Foto upload tersimpan di DB hanya relevan kalau sumbernya upload
-                profFileUrl = (source === 'upload' && uploadUrl) ? uploadUrl : '';
+                // Foto upload tetap tersimpan walau pindah sumber (kolom uploaded_avatar_url).
+                // Fallback lama: kalau belum migrasi, pakai avatar_url hanya saat sumbernya upload.
+                profFileUrl = (prof && prof.uploaded_avatar_url) || (source === 'upload' ? uploadUrl : '');
                 const uploadThumb = document.getElementById('prof-upload-thumb');
                 if (profFileUrl) uploadThumb.innerHTML = `<img src="${esc(profFileUrl)}" alt="Foto kamu">`;
                 else uploadThumb.innerHTML = profPlusSvg();
@@ -1399,9 +1441,9 @@
                     }
                 } else {
                     avatarUrl = profGoogleAvatar || '';
-                    // Pindah ke foto Google: file upload yang belum terkirim tidak jadi dipakai
+                    // Pindah ke foto Google: file upload yang BELUM terkirim tidak jadi dipakai.
+                    // Foto upload yang SUDAH tersimpan tetap dipertahankan (uploaded_avatar_url).
                     profFile = null;
-                    profFileUrl = '';
                 }
 
                 // Nama sama dengan nama Google -> kirim null (bukan nama custom),

@@ -4192,7 +4192,8 @@ document.addEventListener('DOMContentLoaded', async () => {
            (tersembunyi), UI .acc-sel dibangun di atasnya agar tampak bundar/kustom
            bukan dropdown bawaan browser. */
         (function initCheckoutCustomSelects() {
-            const IDs = ['customer-province', 'shipping-city', 'delivery-service', 'payment-method'];
+            const IDs = ['customer-province', 'shipping-city', 'delivery-service', 'payment-method',
+                'contact-purpose', 'stand-status'];
 
             function syncSel(wrap) {
                 const select = wrap.querySelector('select');

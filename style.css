@@ -4196,6 +4196,16 @@ a:active {
 .acc-prof-src-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .acc-prof-src-text strong { font-size: 0.88rem; color: var(--coffee-dark); }
 .acc-prof-src-text small { font-size: 0.74rem; color: var(--text-muted); }
+.acc-prof-src-edit {
+    margin-left: auto; flex-shrink: 0;
+    background: #fff; color: var(--gold-premium);
+    border: 1px solid var(--gold-premium); border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; padding: 5px 12px;
+    cursor: pointer; white-space: nowrap; font-family: inherit;
+    transition: background 0.15s ease;
+}
+.acc-prof-src-edit:hover { background: #fffbf2; }
+.acc-prof-src-edit.hidden { display: none; }
 #prof-save-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
 @media (max-width: 868px) {

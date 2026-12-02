@@ -1054,6 +1054,15 @@ Konteks: setelah fix cart kosong melebar penuh (v=1.0.169), grid quick-add `minm
 - **Bump cache** `v=1.0.169` → `v=1.0.170` di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos), commit `541cb52` pushed ke branch `main`.
 
 
+### **81. Catatan 02 Desember 2026 (dropdown custom contact + foto upload bertahan & tombol edit ganti foto)**
+
+Konteks: user (1) dropdown native "masif" di halaman contact (Keperluan, Status stand) ingin diganti dropdown custom bundar seperti checkout; (2) foto upload dari perangkat harus tetap tersimpan walau pindah ke Foto Google, dan kartu "Upload dari Perangkat" perlu tombol edit/ganti foto dengan konfirmasi sebelum simpan.
+
+- **Dropdown custom contact** (app.js `initCheckoutCustomSelects`): tambahkan ID `contact-purpose` + `stand-status` ke daftar yang di-enhance (native `<select>` dijaga sebagai sumber nilai, UI `.acc-sel` dibangun di atasnya). Sudah jalan di semua halaman karena IIFE ini berjalan di `DOMContentLoaded` tanpa batasan halaman. CSS `.acc-sel-btn` sudah global (width 100%) jadi tampil rapi di `.form-group`.
+- **Foto upload bertahan + tombol edit** (`supabase/profiles.sql`, `account.html`, `style.css`): tambah kolom `uploaded_avatar_url` (add column if not exists) supaya foto upload tidak ditimpa saat pindah ke Foto Google (`update_profile` hanya menimpa `uploaded_avatar_url` saat sumbernya `upload`, di luar itu dipertahankan). `account.html`: `profRender` baca `uploaded_avatar_url` sebagai foto upload (fallback lama kalau belum migrasi); `saveProfile` jangan kosongkan `profFileUrl` saat sumber google; kartu "Upload dari Perangkat" dapati tombol "Ubah Foto" (`acc-prof-src-edit`) yang muncul saat ada foto upload, alur: pilih file → konfirmasi `showConfirmModal` → simpan; batalkan kembali ke state terakhir.
+- **Bump cache** `v=1.0.170` → `v=1.0.171` di 11 HTML. Catatan: user harus jalankan ulang `supabase/profiles.sql` di Supabase SQL Editor untuk migrasi kolom baru & fungsi `update_profile` baru (file dirancang aman diulang).
+
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer sekarang Bahasa Indonesia (sesuai contoh) tapi desktop nav masih Inggris (Home/About/...) — mau diseragamkan?

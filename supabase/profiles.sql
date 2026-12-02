@@ -29,6 +29,11 @@ create table if not exists public.profiles (
     updated_at        timestamptz not null default now()
 );
 
+-- Foto upload disimpan terpisah supaya tetap ada walau user pindah ke Foto Google.
+-- (avatar_url = foto yang sedang aktif/tampil; uploaded_avatar_url = foto upload terakhir.)
+alter table public.profiles
+    add column if not exists uploaded_avatar_url text;
+
 alter table public.profiles enable row level security;
 
 -- Client hanya boleh membaca barisnya sendiri. INSERT/UPDATE/DELETE tidak punya
@@ -132,6 +137,12 @@ begin
         display_name   = v_name,
         avatar_url     = v_avatar,
         avatar_source  = v_source,
+        -- Foto upload lama tetap disimpan walau pindah ke Foto Google
+        -- (hanya ditimpa saat user benar-benar upload foto baru).
+        uploaded_avatar_url = case
+            when v_source = 'upload' then v_avatar
+            else profiles.uploaded_avatar_url
+        end,
         change_date    = v_today,
         change_count   = case
             when change_date is distinct from v_today then 1
