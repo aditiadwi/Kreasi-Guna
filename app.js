@@ -4303,8 +4303,30 @@ document.addEventListener('DOMContentLoaded', async () => {
                         w.classList.remove('open');
                         const btn = w.querySelector('.acc-sel-btn');
                         if (btn) btn.setAttribute('aria-expanded', 'false');
-                    });
+                });
+            }
+
+            const purposeSel = document.getElementById('contact-purpose');
+            const customGroup = document.getElementById('contact-purpose-custom-group');
+            const custom = document.getElementById('contact-purpose-custom');
+            const toggleCustom = () => {
+                if (purposeSel.value === 'lainnya') {
+                    customGroup.classList.remove('hidden');
+                } else {
+                    customGroup.classList.add('hidden');
+                    customGroup.classList.remove('has-error');
+                    customGroup.querySelector('.error-message').style.display = 'none';
                 }
+            };
+            purposeSel.addEventListener('change', toggleCustom);
+            toggleCustom();
+            custom.addEventListener('input', () => {
+                if (purposeSel.value === 'lainnya' && custom.value.trim()) {
+                    customGroup.classList.remove('has-error');
+                    customGroup.querySelector('.error-message').style.display = 'none';
+                }
+            });
+
             });
             document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.checkout-sel.open').forEach(w => w.classList.remove('open')); });
         })();
@@ -4336,12 +4358,30 @@ document.addEventListener('DOMContentLoaded', async () => {
         const btnSubmit = document.getElementById('btn-submit-contact');
         const btnWhatsapp = document.getElementById('btn-whatsapp-contact');
 
-        const validateContactForm = () => validateFormFields([
-            { el: document.getElementById('contact-name'), validator: FORM_VALIDATORS.name },
-            { el: document.getElementById('contact-email'), validator: FORM_VALIDATORS.emailLoose },
-            { el: document.getElementById('contact-whatsapp'), validator: FORM_VALIDATORS.phone },
-            { el: document.getElementById('contact-message'), validator: FORM_VALIDATORS.message }
-        ]);
+        const validateContactForm = () => {
+            const base = validateFormFields([
+                { el: document.getElementById('contact-name'), validator: FORM_VALIDATORS.name },
+                { el: document.getElementById('contact-email'), validator: FORM_VALIDATORS.emailLoose },
+                { el: document.getElementById('contact-whatsapp'), validator: FORM_VALIDATORS.phone },
+                { el: document.getElementById('contact-message'), validator: FORM_VALIDATORS.message }
+            ]);
+            if (!base) return false;
+            const purposeSel = document.getElementById('contact-purpose');
+            const custom = document.getElementById('contact-purpose-custom');
+            const customGroup = document.getElementById('contact-purpose-custom-group');
+            const err = customGroup.querySelector('.error-message');
+            if (purposeSel.value === 'lainnya' && customGroup && !customGroup.classList.contains('hidden')) {
+                if (!custom.value.trim()) {
+                    customGroup.classList.add('has-error');
+                    err.style.display = 'block';
+                    custom.focus();
+                    return false;
+                }
+                customGroup.classList.remove('has-error');
+                err.style.display = 'none';
+            }
+            return true;
+        };
 
         if (cf) {
             // Validasi inline: merah muncul setelah blur / submit.
@@ -4374,7 +4414,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                     const name = document.getElementById('contact-name').value;
                     const email = document.getElementById('contact-email').value;
                     const phone = document.getElementById('contact-whatsapp').value;
-                    const purpose = document.getElementById('contact-purpose').value;
+                    const purposeSel = document.getElementById('contact-purpose');
+                    const purposeCustom = document.getElementById('contact-purpose-custom');
+                    let purpose = purposeSel.value;
+                    if (purpose === 'lainnya' && purposeCustom) purpose = purposeCustom.value.trim() || purposeSel.value;
                     const message = document.getElementById('contact-message').value;
 
                     const templateParams = {
@@ -4394,6 +4437,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_ADMIN_TEMPLATE_ID, templateParams);
                         showAlertModal("Pesan Anda berhasil dikirim ke email kami! Terima kasih.", { tone: "success" });
                         cf.reset();
+                        toggleCustom();
                     } else {
                         throw new Error("Sistem email sedang tidak aktif.");
                     }
@@ -4413,11 +4457,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 const name = document.getElementById('contact-name').value;
                 const email = document.getElementById('contact-email').value;
-                const phone = document.getElementById('contact-whatsapp').value;
-                const purpose = document.getElementById('contact-purpose').value;
-                const message = document.getElementById('contact-message').value;
+                    const phone = document.getElementById('contact-whatsapp').value;
+                    const purposeSel = document.getElementById('contact-purpose');
+                    const purposeCustom = document.getElementById('contact-purpose-custom');
+                    let purpose = purposeSel.value;
+                    if (purpose === 'lainnya' && purposeCustom) purpose = purposeCustom.value.trim() || purposeSel.value;
+                    const message = document.getElementById('contact-message').value;
 
-                const waText = `Halo KG Smart Drip Coffee, saya *${name}* (${email}, WA: ${phone})\n\n*Keperluan:* ${purpose.toUpperCase()}\n*Pesan:* ${message}`;
+                    const waText = `Halo KG Smart Drip Coffee, saya *${name}* (${email}, WA: ${phone})\n\n*Keperluan:* ${purpose.toUpperCase()}\n*Pesan:* ${message}`;
                 const waUrl = `https://wa.me/6281219092900?text=${encodeURIComponent(waText)}`;
                 window.open(waUrl, '_blank');
             });
