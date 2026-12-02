@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Akun Saya | KG Smart Drip Coffee</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.0.168">
+    <link rel="stylesheet" href="style.css?v=1.0.169">
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -362,7 +362,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=1.0.168"></script>
+    <script src="app.js?v=1.0.169"></script>
     <script>
         const CITY_LABELS = {
             'jakarta-pusat': 'Jakarta Pusat', 'jakarta-selatan': 'Jakarta Selatan', 'jakarta-timur': 'Jakarta Timur',
@@ -506,6 +506,7 @@
                 document.getElementById('section-' + s).classList.toggle('hidden', s !== section);
             });
             document.querySelectorAll('.acc-menu-btn[data-section]').forEach(b => b.classList.toggle('active', b.dataset.section === section));
+            sessionStorage.setItem('accSection', section);
         };
 
         /* ================= PESANAN ================= */
@@ -1535,6 +1536,12 @@
                 }
 
                 document.getElementById('account-app').classList.remove('hidden');
+
+                /* Kembali ke tab yang terakhir dibuka setelah refresh */
+                const validSections = ['orders', 'reviews', 'addresses', 'profile'];
+                const savedSection = validSections.includes(sessionStorage.getItem('accSection')) ? sessionStorage.getItem('accSection') : 'orders';
+                const savedBtn = document.querySelector('.acc-menu-btn[data-section="' + savedSection + '"]');
+                if (savedBtn) switchAccountSection(savedSection, savedBtn);
 
                 renderAccAddresses();
                 await loadOrders();

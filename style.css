@@ -319,13 +319,11 @@ nav { display: flex; justify-content: space-between; align-items: center; }
 }
 .cart-page-container.cart-empty {
     grid-template-columns: 1fr;
-    justify-items: center;
+    justify-items: stretch;
 }
 .cart-page-container.cart-empty .cart-page-items {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    align-items: stretch;
+    justify-content: flex-start;
     min-height: 400px;
 }
 .cart-page-items {
@@ -4107,7 +4105,7 @@ a:active {
 .acc-form-actions .btn-primary { padding: 11px 26px; border-radius: 12px; }
 
 /* ===== Section Profil Saya ===== */
-.acc-prof-form { display: flex; flex-direction: column; gap: 18px; max-width: 520px; }
+.acc-prof-form { display: flex; flex-direction: column; gap: 18px; max-width: none; }
 .acc-prof-top { display: flex; align-items: center; gap: 16px; }
 .acc-prof-avatar {
     width: 84px; height: 84px; flex-shrink: 0;

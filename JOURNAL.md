@@ -1020,6 +1020,32 @@ Konteks: user (1) minta tulisan "Catatan: …" disejajarkan dengan angka batasan
 - **Bump cache** `v=1.0.158` → `v=1.0.159` di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK.
 
 
+### **77. Catatan 01 Desember 2026 (fitur edit nama & foto profil + fix nav akun hilang)**
+
+Konteks: (1) fitur baru halaman account — ubah nama tampilan & foto profil pengguna (gambar `Images/Tampilan Halaman Account Perlu Perbaikan bagian Gambar Akun Pengguna Current.png`) dengan limit server-side 2x/hari zona `Asia/Jakarta` (reset 00:00 WIB), pilihan foto dari akun Google atau upload sendiri via Cloudinary unsigned upload (`upload_preset: unsigned_123`), menyimpan di tabel `profiles` (bukan `user_metadata`); (2) nav akun (sidebar account) tiba-tiba hilang setelah beberapa deploy.
+
+- **Fitur edit profil** (v=1.0.160): form `#prof-form` di `#section-profile` (account.html:207) dengan field Nama Tampilan (maks 30 char) + Foto Profil (2 opsi: Foto Google / Upload dari Perangkat), akun foto aktif dari `user_metadata.avatar_url` Google, tombol "Ubah Foto" (`profPickFile`), tombol simpan `saveProfile` dengan batas quota & validasi, notifikasi quota tersisa. Data disimpan ke `profiles` via Supabase, UKT kolom `avatar_url` + `display_name`.
+- **Nav akun hilang FIXED** (v=1.0.161–162): `let activeProfile = null;` terlambat di-declare (TDZ) sedangkan `updateAuthUI` memakainya → ReferenceError tertangkap try/catch sehingga nav tidak pernah render. Dipindahkan deklarasi ke baris 20 (scope global), duplikat di bawah dihapus; juga tangani error `getActiveProfile` di `updateAuthUI` biar tetap render walau query gagal. Commit `70e965b` (161) + `4dceedc` (162), bump cache `v=1.0.161` → `v=1.0.162`.
+
+
+### **78. Catatan 01 Desember 2026 (perbaikan render Profil Saya: kuota, nama, thumbnail & foto)**
+
+Konteks: setelah fitur edit profil (v=1.0.160), section Profil Saya macet — kuota selalu "Memuat kuota…", nama kosong, thumbnail profil kosong, walaupun foto Google user `user_metadata.avatar_url` ada (sidebar tampil).
+
+- **Fallback render instan + fallback user_metadata** (v=1.0.163–165): `initProfSection`/`profRender` dibungkus try/catch dengan fallback `user_metadata`; `profRenderFallback()` di-render **sebelum** query profiles agar tampil instan; tambah `withTimeout(promise, 8000)` untuk `sync_profile`/`getActiveProfile` (diagnosis: query menggantung → kuota/nama/thumb tak pernah terisi); placeholder "+" (`profPlusSvg`) untuk foto belum di-upload (`.acc-prof-empty`); OAuth `scopes: 'openid email profile'` di `signInWithOAuth`.
+- **Tombol Ubah Foto + detail error** (v=1.0.166): tombol "Ubah Foto" (`profPickFile`, `.acc-prof-edit-btn`) muncul di samping avatar; pesan error simpan menampilkan `err.message` aktual.
+- **Helper profil dipindah ke scope global** (v=1.0.167): `activeProfile`, `_profileCache`, `getActiveProfile`, `invalidateProfileCache` sebelumnya tersembunyi **di dalam** `renderFeaturedProducts` (edit salah tempat) → error "invalidateProfileCache is not defined" saat save profil; dipindah ke scope global agar bisa dipakai account.html; `renderFeaturedProducts` dibersihkan. Bump cache `v=1.0.163` → `v=1.0.167`, verifikasi `node --check app.js` + `npm run check:assets` OK.
+
+
+### **79. Catatan 02 Desember 2026 (rapikan checkout HP, layout status pesanan, tombol reset foto default)**
+
+Konteks: user (1) layout status pesanan di Pesanan Saya (HP) panjang dan terpotong/berantakan (gambar `Images/Tampilan Halaman Pesanan Saya Perbaikan Bagian Tulisan Status Pemesanan.png`); (2) checkout di HP ada gap besar di paling atas dan konten "agak terhimpit" kiri-kanan (gambar `Images/Tampilan Halaman Checkout yang harus Diperbaiki 1.jpeg` / `2.jpeg`); (3) ingin tombol untuk kembali ke foto profil default (foto Google).
+
+- **Layout status Pesanan Saya HP**: `.acc-order-top` pakai `flex-wrap: nowrap` + `> div:first-child { flex: 1 1 auto; min-width: 0 }`, `.acc-order-id` ellipsis (`overflow/text-overflow/white-space nowrap`), `.acc-status-chip` `flex-shrink: 0`; di `@media (max-width: 480px)` chip dikecilkan (`font-size: 0.65rem`, padding `4px 9px`) + `.acc-order-id { font-size: 0.88rem }`.
+- **Checkout HP**: gap atas dikecil — `.checkout-section` mobile padding-top 64px → 24px (ditetapkan di media query 992px **dan** 768px setelah aturan global agar tidak saling menimpa); konten lebih lega — `.cart-details, .order-summary` padding 40px → `20px 16px` di mobile (cart-details punya padding 40px yang menambah gap atas & bikin konten sempit/"terhimpit").
+- **Tombol "↺ Kembali ke Foto Default"**: baru di akun profil (account.html:248), muncul saat sumber foto "upload", konfirmasi via `showConfirmModal`, bersihkan pilihan upload lalu simpan ke foto Google (`.acc-prof-reset-btn`). Bump cache `v=1.0.167` → `v=1.0.168` di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos), inline script account.html OK via `new Function`, commit `bf0c3ca` pushed ke branch `main`.
+
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer sekarang Bahasa Indonesia (sesuai contoh) tapi desktop nav masih Inggris (Home/About/...) — mau diseragamkan?
