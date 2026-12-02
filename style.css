@@ -326,6 +326,12 @@ nav { display: flex; justify-content: space-between; align-items: center; }
     justify-content: flex-start;
     min-height: 400px;
 }
+/* Grid quick-add (dulu inline di cart.html) */
+#checkout-products-list { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+/* Cart kosong: quick-add melebar penuh, kartu dibesarin biar nggak mungil di laptop */
+.cart-page-container.cart-empty #checkout-products-list {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
 .cart-page-items {
     display: flex;
     flex-direction: column;
