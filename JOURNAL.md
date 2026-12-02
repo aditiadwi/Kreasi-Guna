@@ -1063,6 +1063,14 @@ Konteks: user (1) dropdown native "masif" di halaman contact (Keperluan, Status 
 - **Bump cache** `v=1.0.170` → `v=1.0.171` di 11 HTML. Catatan: user harus jalankan ulang `supabase/profiles.sql` di Supabase SQL Editor untuk migrasi kolom baru & fungsi `update_profile` baru (file dirancang aman diulang).
 
 
+### **82. Catatan 02 Desember 2026 (fix: dropdown contact jadi custom & scope toggleCustom)**
+
+Konteks: dropdown custom `contact-purpose` + `stand-status` di halaman contact masih native (bawaan browser) karena `initCheckoutCustomSelects` (IIFE) masih tertinggal di dalam blok `else if (page === 'checkout')` di `app.js` — baru jalan di halaman checkout, bukan contact. Selain itu, blok `toggleCustom` (show/hide input "Lainnya") sebelumnya tersisip di dalam `document.addEventListener('click')` di IIFE tersebut, padahal dipanggil dari submit handler contact → bisa ReferenceError runtime.
+- **Pindahkan IIFE ke luar blok page** (`app.js`): `initCheckoutCustomSelects` sekarang dijalankan di `DOMContentLoaded` setelah rantai if/else halaman, jadi native `<select>` di halaman contact juga di-enhance jadi `.acc-sel` kotak sudut bundar (`border-radius: 12px`) di kedua dropdown (Keperluan & Status stand). `initClearBookSelectionOnEdit` pindah sekalian (punya guard `if (!form) return`, aman di semua halaman). Rantai `else if (about/brew/contact)` berubah jadi `if` agar rantai checkout bisa ditutup sebelum IIFE. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos).
+- **Perbaiki `toggleCustom`** (`app.js`, blok `contact` di dalam `if (cf)`): didefinisikan di scope yang benar dengan pengecekan null, terdaftar sebagai listener `change` pada `#contact-purpose`, dipanggil saat inisialisasi & setelah `cf.reset()` di submit handler.
+- **Bump cache** `v=1.0.172` → `v=1.0.173` di 11 HTML. Commit & push ke branch `main` (hash muncul di log commit).
+
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer sekarang Bahasa Indonesia (sesuai contoh) tapi desktop nav masih Inggris (Home/About/...) — mau diseragamkan?
