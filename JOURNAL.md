@@ -1079,6 +1079,14 @@ Konteks: admin ingin tanda notifikasi (seperti ikon mail/badge) di samping menu 
 - **Bump cache** `v=1.0.173` → `v=1.0.174` di 11 HTML. Verifikasi: inline script admin.html OK via `new Function`, `npm run check:assets` OK (11 halaman lolos). Commit & push ke branch `main`.
 
 
+### **84. Catatan 02 Desember 2026 (hapus langkah "Pembayaran Berhasil" di Track Order)**
+
+Konteks: pembayaran dilakukan manual (bukti diunggah & diverifikasi admin), jadi langkah otomatis "Pembayaran Berhasil" di timeline halaman pelacakan (`track.html`) menyesatkan.
+- **track.html**: hapus step `tl-2` ("Pembayaran Berhasil"). Timeline sekarang 4 langkah: Pesanan Dibuat → Diproses → Dikirim → Selesai.
+- **app.js** (`setTrackTimeline`): loop 4 langkah (`i < 4`), bar lebar `cur * 25%`. Status mapping tidak berubah (PENDING=1, CONFIRMED/PAID=2, SHIPPED=3, DELIVERED/COMPLETED=4) jadi saat admin mengonfirmasi pembayaran, langkah aktif langsung bergeser ke "Diproses" — sesuai alur manual.
+- **Bump cache** `v=1.0.174` → `v=1.0.175` di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos), track.html tidak lagi mengandung `tl-2` / "Pembayaran Berhasil". Commit & push ke branch `main`.
+
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer sekarang Bahasa Indonesia (sesuai contoh) tapi desktop nav masih Inggris (Home/About/...) — mau diseragamkan?

@@ -4892,7 +4892,7 @@ function setTrackTimeline(status) {
     const map = { 'PENDING': 1, 'CONFIRMED': 2, 'PAID': 2, 'SHIPPED': 3, 'DELIVERED': 4, 'COMPLETED': 4 };
     const cancelled = s === 'CANCELLED';
     const cur = cancelled ? -1 : (map[s] !== undefined ? map[s] : 1);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 4; i++) {
         const el = document.getElementById('tl-' + (i + 1));
         if (!el) continue;
         el.classList.remove('done', 'current');
@@ -4901,7 +4901,7 @@ function setTrackTimeline(status) {
         else if (i === cur) el.classList.add('current');
     }
     const bar = document.getElementById('tl-bar');
-    if (bar) bar.style.width = cancelled ? '0%' : (cur * 20) + '%';
+    if (bar) bar.style.width = cancelled ? '0%' : (cur * 25) + '%';
 }
 
 const TRACK_STATUS_LABELS = {
