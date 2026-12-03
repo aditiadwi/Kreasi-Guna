@@ -1096,6 +1096,13 @@ Konteks: user kirim gambar `Images/Contoh Tampilan halaman Tract, Status Selesai
 - **Bump cache** `v=1.0.175` → `v=1.0.176` di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos). Commit & push ke branch `main`.
 
 
+### **86. Catatan 02 Desember 2026 (fix timeline "Selesai" tidak tersorot — ID step track.html salah nomor)**
+
+Konteks: user kirim gambar `Images/Perbaikan Status Selesai.png` — badge sudah benar "SELESAI" (pill hijau), tapi di timeline langkah "Dikirim" yang tersorot (current) sementara "Selesai" tetap putih. Akar masalahnya bukan map status, melainkan **ID elemen step di `track.html` tidak konsisten dengan loop `setTrackTimeline`**: saat langkah "Pembayaran Berhasil" dihapus (#84), step yang tersisa tetap memakai ID lama `tl-1, tl-3, tl-4, tl-5` (tl-2 dilepas, sisanya tidak dinomori ulang), sedangkan JS me-loop `tl-1` s/d `tl-4`. Akibatnya `tl-2` tidak ada → `continue`, `tl-3` (Diproses) dan `tl-4` (Dikirim) yang kena class, dan `tl-5` (Selesai) **tidak pernah disentuh** → selalu putih untuk status apa pun.
+- **Renumber ID step** (`track.html`): `tl-3→tl-2` (Diproses), `tl-4→tl-3` (Dikirim), `tl-5→tl-4` (Selesai); tanggal step ikut `tl-d3→tl-d2`, `tl-d4→tl-d3`, `tl-d5→tl-d4` (hanya `tl-d1` yang dipakai JS, sisanya konsistensi). Sekarang COMPLETED/DELIVERED → `cur=3` → tl-1..3 `done`, tl-4 (Selesai) `current` — sesuai referensi.
+- **Bump cache** `v=1.0.176` → `v=1.0.177` di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos).
+
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer sekarang Bahasa Indonesia (sesuai contoh) tapi desktop nav masih Inggris (Home/About/...) — mau diseragamkan?
