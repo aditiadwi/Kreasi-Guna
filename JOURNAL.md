@@ -1071,6 +1071,14 @@ Konteks: dropdown custom `contact-purpose` + `stand-status` di halaman contact m
 - **Bump cache** `v=1.0.172` → `v=1.0.173` di 11 HTML. Commit & push ke branch `main` (hash muncul di log commit).
 
 
+### **83. Catatan 02 Desember 2026 (badge pesanan baru di admin)**
+
+Konteks: admin ingin tanda notifikasi (seperti ikon mail/badge) di samping menu "Orders" kalau ada pesanan baru, dengan angka 1, 2, dst.
+- **Badge notifikasi** (`admin.html`): tambah `<span id="admin-orders-badge" class="admin-notif-badge">0</span>` di samping teks "Orders" di sidebar; CSS `.admin-notif-badge` (merah, border-radius 10px, disembunyikan via `.empty` saat nol).
+- **Logika** (`admin.html`): `updateOrdersBadge()` menghitung order dengan status `PENDING` dari `allOrdersData` sebagai "pesanan baru", menampilkan angka pada badge dan menyembunyikannya saat 0; dipanggil di akhir `loadOrders()` (jadi terupdate saat halaman orders dibuka, setelah hapus pesanan, dan setelah ubah status via `handleUpdateStatus`). Tidak ada kolom `is_new` di tabel `orders`, jadi `PENDING` dijadikan representasi "baru".
+- **Bump cache** `v=1.0.173` → `v=1.0.174` di 11 HTML. Verifikasi: inline script admin.html OK via `new Function`, `npm run check:assets` OK (11 halaman lolos). Commit & push ke branch `main`.
+
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer sekarang Bahasa Indonesia (sesuai contoh) tapi desktop nav masih Inggris (Home/About/...) — mau diseragamkan?

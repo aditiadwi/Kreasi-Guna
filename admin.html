@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | KG Smart Drip Coffee</title>
     <meta name="robots" content="noindex, nofollow">
-    <link rel="stylesheet" href="style.css?v=1.0.173">
+    <link rel="stylesheet" href="style.css?v=1.0.174">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
@@ -85,6 +85,8 @@
         
         /* UTILS */
         .status-badge { padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; display: inline-block; }
+        .admin-notif-badge { display: inline-block; min-width: 20px; height: 20px; line-height: 20px; padding: 0 6px; border-radius: 10px; background: var(--danger, #c0392b); color: #fff; font-size: 0.72rem; font-weight: 800; text-align: center; margin-left: 6px; vertical-align: 1px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .admin-notif-badge.empty { display: none !important; }
         .btn-sm { padding: 8px 15px; font-size: 0.8rem; border-radius: 6px; border: none; cursor: pointer; transition: 0.2s; font-weight: 600; }
         .btn-edit { background: var(--primary); color: white; }
         .btn-delete { background: var(--danger); color: white; }
@@ -234,7 +236,7 @@
             <ul class="sidebar-nav">
                 <li onclick="toggleSidebarAndShow('stats')" id="nav-stats" class="active"><svg class="adm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg> Statistics</li>
                 <li onclick="toggleSidebarAndShow('products')" id="nav-products"><svg class="adm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 9.4 7.5 4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Products</li>
-                <li onclick="toggleSidebarAndShow('orders')" id="nav-orders"><svg class="adm-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Orders</li>
+                <li onclick="toggleSidebarAndShow('orders')" id="nav-orders"><svg class="adm-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Orders<span id="admin-orders-badge" class="admin-notif-badge empty">0</span></li>
                 <li onclick="toggleSidebarAndShow('events')" id="nav-events"><svg class="adm-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Events</li>
                 <li onclick="toggleSidebarAndShow('feedback')" id="nav-feedback"><svg class="adm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Feedback</li>
                 <li onclick="logoutAdmin()" style="margin-top: 50px; color: var(--danger); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;"><svg class="adm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</li>
@@ -611,7 +613,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=1.0.173"></script>
+    <script src="app.js?v=1.0.174"></script>
     <script>
         const adminSupabase = supabaseClient;
         let salesChart = null;
@@ -1340,6 +1342,15 @@
             if (!data) return;
             allOrdersData = data;
             renderOrders();
+            updateOrdersBadge();
+        }
+
+        function updateOrdersBadge() {
+            const badge = document.getElementById('admin-orders-badge');
+            if (!badge) return;
+            const baru = (allOrdersData || []).filter(o => (o.status || '').toUpperCase() === 'PENDING').length;
+            badge.textContent = baru;
+            badge.classList.toggle('empty', baru === 0);
         }
 
         function fuzzyMatch(haystack, needle) {
