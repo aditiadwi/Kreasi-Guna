@@ -1087,6 +1087,15 @@ Konteks: pembayaran dilakukan manual (bukti diunggah & diverifikasi admin), jadi
 - **Bump cache** `v=1.0.174` → `v=1.0.175` di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos), track.html tidak lagi mengandung `tl-2` / "Pembayaran Berhasil". Commit & push ke branch `main`.
 
 
+### **85. Catatan 02 Desember 2026 (fix status "Selesai" di Track Order)**
+
+Konteks: user kirim gambar `Images/Contoh Tampilan halaman Tract, Status Selesai Perlu Diperbaiki.png` — badge status tampil "COMPLETED" mentah (Inggris, tanpa pill) saat pesanan selesai; referensi `Images/Contoh Tampilan halaman Selesai di Tract.jpeg` (marketplace lain) menunjukkan label "Selesai" yang benar.
+- **Label badge** (`app.js` `TRACK_STATUS_LABELS`): tambah `COMPLETED: 'Selesai'` dan `PAID: 'Diproses'` — sebelumnya status COMPLETED jatuh ke fallback `rawStatus` → tampil "COMPLETED" tanpa terjemahan. `statusText` (catatan di bawah timeline) juga ditambah `COMPLETED` + `PAID`.
+- **CSS badge** (`track.html`): tambah `.status-badge.completed` + `.status-badge.paid` (pill hijau) — sebelumnya class `completed` tidak ada di CSS → tampil teks hitam polos tanpa pill.
+- **Kalibrasi ulang map timeline** (`app.js` `setTrackTimeline`): setelah langkah "Pembayaran Berhasil" dihapus (#84), map tidak disesuaikan (off-by-one untuk 4 langkah) — PENDING salah tampil "Diproses" aktif, CONFIRMED aktif di "Dikirim", dst. Map baru (indeks 0-based): `PENDING:0, CONFIRMED/PAID:1, SHIPPED:2, DELIVERED/COMPLETED:3` → COMPLETED men-highlight "Selesai" sebagai langkah aktif (konsisten dengan desain lama di mana langkah terakhir = current), bar `cur * 25%`. Struk print/PDF/PNG ikut benar karena `getTrackReceiptData()` membaca teks dari DOM badge.
+- **Bump cache** `v=1.0.175` → `v=1.0.176` di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos). Commit & push ke branch `main`.
+
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer sekarang Bahasa Indonesia (sesuai contoh) tapi desktop nav masih Inggris (Home/About/...) — mau diseragamkan?

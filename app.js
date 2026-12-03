@@ -4886,12 +4886,14 @@ window.hideTrackResult = () => {
     if (r) r.classList.add('hidden');
 };
 
-// Timeline: PENDING→step2 current, CONFIRMED→3, SHIPPED→4, DELIVERED→5 (done)
+// Timeline 4 langkah (Dibuat → Diproses → Dikirim → Selesai): cur = indeks langkah
+// aktif (0-based). PENDING→0 (Dibuat), CONFIRMED/PAID→1 (Diproses), SHIPPED→2 (Dikirim),
+// DELIVERED/COMPLETED→3 (Selesai).
 function setTrackTimeline(status) {
     const s = String(status || 'PENDING').toUpperCase();
-    const map = { 'PENDING': 1, 'CONFIRMED': 2, 'PAID': 2, 'SHIPPED': 3, 'DELIVERED': 4, 'COMPLETED': 4 };
+    const map = { 'PENDING': 0, 'CONFIRMED': 1, 'PAID': 1, 'SHIPPED': 2, 'DELIVERED': 3, 'COMPLETED': 3 };
     const cancelled = s === 'CANCELLED';
-    const cur = cancelled ? -1 : (map[s] !== undefined ? map[s] : 1);
+    const cur = cancelled ? -1 : (map[s] !== undefined ? map[s] : 0);
     for (let i = 0; i < 4; i++) {
         const el = document.getElementById('tl-' + (i + 1));
         if (!el) continue;
@@ -4907,8 +4909,10 @@ function setTrackTimeline(status) {
 const TRACK_STATUS_LABELS = {
     'PENDING': 'Menunggu Pembayaran',
     'CONFIRMED': 'Diproses',
+    'PAID': 'Diproses',
     'SHIPPED': 'Dikirim',
     'DELIVERED': 'Selesai',
+    'COMPLETED': 'Selesai',
     'CANCELLED': 'Dibatalkan'
 };
 
@@ -5080,8 +5084,10 @@ window.handleTrackOrder = async () => {
         const statusText = {
             'PENDING': 'Pesanan Anda sedang menunggu verifikasi pembayaran.',
             'CONFIRMED': 'Pembayaran dikonfirmasi dan pesanan sedang diproses.',
+            'PAID': 'Pembayaran dikonfirmasi dan pesanan sedang diproses.',
             'SHIPPED': 'Pesanan telah dikirim. Terima kasih sudah menunggu!',
             'DELIVERED': 'Pesanan telah sampai. Terima kasih telah berbelanja!',
+            'COMPLETED': 'Pesanan telah selesai. Terima kasih telah berbelanja!',
             'CANCELLED': 'Pesanan ini telah dibatalkan.'
         };
         $('res-note').innerText = statusText[rawStatus] || 'Status pesanan: ' + rawStatus;
