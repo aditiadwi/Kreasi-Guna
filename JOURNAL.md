@@ -1148,6 +1148,13 @@ Konteks: user cek versi HP — toggle bahasa masih muncul di luar burger menu di
 - **Header HP** (`style.css`): `@media (max-width: 1024px)` �+' `@media (max-width: 1200px)`; `.nav.container .lang-toggle { display: inline-flex !important; order: 2; }`, `.mobile-menu-toggle { order: 3; margin-left: auto; }` — hasil: hamburger di kanan, toggle bahasa di kiri di samping logo. Desktop (>1200px) tetap toggle bahasa di kanan header.
 - **Bump cache** `v=1.0.182` �+' `v=1.0.183` (style.css + app.js) di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos). Commit & push ke branch `main`.
 
+### **93. Catatan 03 Desember 2026 (toggle bahasa HP di pinggir kanan samping hamburger)**
+
+Konteks: user cek versi HP �?" toggle bahasa terasa di tengah (aneh), minta dipinggir ke sebelah kanan.
+
+- **CSS** (`style.css`, `@media (max-width: 1200px)`): `.nav.container .lang-toggle { order: 2; margin-left: auto; }` dan `.mobile-menu-toggle { order: 3; }` (hapus margin-left: auto dari hamburger) �?" hasil: hamburger ujung kanan paling luar, toggle bahasa menempel di kiri hamburger (kanan header). Toggle tidak lagi muncul di tengah.
+- **Bump cache** `v=1.0.183` �+' `v=1.0.184` (style.css + app.js) di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos). Commit & push ke branch `main`.
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer sekarang Bahasa Indonesia (sesuai contoh) tapi desktop nav masih Inggris (Home/About/...) — mau diseragamkan?
