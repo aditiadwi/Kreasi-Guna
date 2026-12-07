@@ -4113,9 +4113,6 @@ function buildMobileMenu(currentName) {
             ${item('track.html', 'package', 'Lacak', 'nav.track', { arrow: true })}
             ${item('account.html', 'user', 'Akun Saya', 'auth.account', { arrow: true })}
             ${item('cart.html', 'cart', 'Keranjang', 'nav.cart', { badge: true, arrow: true })}
-            <button class="lang-toggle" id="lang-toggle-mobile" type="button" onclick="toggleLang()">
-                <span class="lang-flag" id="lang-flag-mobile">${FLAG_SVG.id}</span><span class="lang-code" id="lang-code-mobile">IDN</span>
-            </button>
         </nav>`;
     document.body.appendChild(drawer);
     return drawer;
