@@ -1103,6 +1103,43 @@ Konteks: user kirim gambar `Images/Perbaikan Status Selesai.png` — badge sudah
 - **Bump cache** `v=1.0.176` → `v=1.0.177` di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos).
 
 
+### **87. Catatan 03 Desember 2026 (toggle bahasa ID/EN di nav + footer, fix overflow footer)**
+
+Konteks: user ingin pemilihan bahasa di kanan nav — kotak lonjong (pill) dengan bendera + tulisan IDN/EN sampingnya. Scope: nav, footer, dan mobile drawer saja (konten halaman & admin belum diterjemahkan). Default: Bahasa Indonesia.
+
+- **i18n** (`app.js`): kamus `I18N` (id/en) dengan kunci `nav.*`, `auth.*`, `footer.*`, `lang.*`; `currentLang` disimpan ke `localStorage` (`smartdrip_lang`); `applyLang(lang)` ganti `document.documentElement.lang`, update tombol, dan swap `innerHTML` semua elemen `[data-i18n]`; `t()` fallback ke kunci jika hilang.
+- **Tombol bahasa** (`initLanguageToggle`): `<button class="lang-toggle">` di-inject ke setiap `nav.container` (10 halaman) — dalamnya `<span class="lang-flag">🇮🇩/🇺🇸</span>` + `<span class="lang-code">IDN/EN</span>`, klik ganti bahasa. Tampil di desktop (kanan nav) dan HP (di samping hamburger, karena `.nav-links` disembunyikan).
+- **HTML**: 10 halaman diberi `data-i18n` + teks sumber Bahasa Indonesia di nav-links, footer (ft-links, CTA, brand, note, footer-bottom), termasuk drawer (`buildMobileMenu`) dan auth UI dinamis (Login/ Akun Saya / Keluar). `account.html`, `checkout.html` (nav lebih pendek), dan `history.html` (footer-bottom tanpa Admin Login) diedit masing-masing.
+- **CSS overflow** (`style.css`): `.ft-links-cols` diubah dari `grid-auto-flow: column` dengan track `auto` (max-content → meledak lebar saat teks IDN lebih panjang) jadi `grid-template-columns: repeat(2, minmax(0, 1fr))` agar kolom terbatas & teks link dapat wrapping (`overflow-wrap: anywhere`, `width: 100%`); `.ft-grid > * { min-width: 0 }` biar item susut; `.footer-bottom .ft-right { margin-right: 0 }` di `@media 900px`. Mengatasi footer geser ke kanan melebihi layar (layar hitam saat geser kanan).
+- **Bump cache** `v=1.0.177` �+' `v=1.0.178` (style.css + app.js) di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos).
+
+### **88. Catatan 03 Desember 2026 (perbaikan header setelah toggle bahasa)**
+
+Konteks: setelah diterapkan terjemahan, header rusak: logo "KG Kreasi Guna" susur ke 3 baris, link keranjang jadi teks "KERANJANG" (ikon+badge hilang), dan halaman meledak ke kanan (garis gelap karena `html { background: var(--coffee-dark) }`).
+
+- **Cart link** (10 HTML): hapus `data-i18n="nav.cart"` dari `<a class="cart-nav-icon">` — `applyLang` mengganti `innerHTML` seluruh elemen, jadi ikon SVG + badge cart dihapus dan diganti teks. Cart desktop tetap ikon-only seperti asli.
+- **CSS** (`style.css`): `.nav-links li { margin-left: clamp(8px, 2vw, 24px) }` (dari 15/3vw/40); `.logo { flex-shrink: 0 }` + `.logo-subtitle { white-space: nowrap }` biar logo tidak disusut-kencur; `.lang-toggle { flex-shrink: 0 }` dan margin kecil. Header kini muat di dalam container tanpa overflow horizontal.
+
+- **CSS** (`style.css`): `.nav-links a { font-size: 0.8rem; letter-spacing: 0.8px }` (dari 0.85rem / 1.5px) — teks nav lebih rapat & sempit.
+- **Teks**: `nav.track` berubah "Lacak Pesanan" → "Lacak" di kamus i18n (`app.js`), drawer (`buildMobileMenu`), nav-links, dan footer (10 HTML). EN tetap "Track Order".
+- **Bump cache** `v=1.0.178` �+' `v=1.0.179` (style.css + app.js) di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos).
+
+### **90. Catatan 03 Desember 2026 (bendera toggle bahasa pakai SVG + rata tengah)**
+
+Konteks: user cek tombol ganti bahasa — bendera tidak muncul dan isi tombol belum rata. Akar masalah: emoji bendera (🇮🇩/🇺🇸) **tidak dirender Windows/Chrome** (jadi huruf "ID"/"US" atau kosong).
+
+- **SVG bendera** (`app.js` `FLAG_SVG`): Indonesia (merah-putih) & AS (stripes+bintang biru) sebagai inline SVG 23×15. Dipakai di `initLanguageToggle` (awal) dan `applyLang` (`innerHTML`, bukan `textContent`). Flag putih dikasih `box-shadow: 0 0 0 1px rgba(0,0,0,.18)` di CSS biar tidak hilang di background putih.
+- **Rata isi tombol** (`style.css`): `.lang-flag { display: inline-flex; align-items: center; line-height: 0 }`, `.lang-flag svg { display: block }`, `.lang-code { line-height: 1 }`, `.lang-toggle { justify-content: center }` — flag & teks kini vertikal-tengah.
+- **Bump cache** `v=1.0.179` �+' `v=1.0.180` (style.css + app.js) di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos).
+
+### **91. Catatan 03 Desember 2026 (footer dikembalikan ke layout asli + toggle bahasa di drawer HP)**
+
+Konteks: user cek footer — susunan teks tidak stabil (berubah dari layout asli); dan minta toggle bahasa dipindah ke dalam burger menu di HP.
+
+- **Footer** (`style.css`): `.ft-links-cols` dikembalikan ke `grid-template-rows: repeat(4, auto)` + `grid-auto-flow: column` (layout asli: 2 kolom mengikuti isi); `.ft-links a` kembali `width: fit-content`; tambah `min-width: 0` pada `.ft-links-cols`, `.ft-links a`, serta `.ft-grid > * { min-width: 0 }` agar kolom bisa menyusut & teks IDN panjang (`overflow-wrap: anywhere`) tidak mendorong halaman meledak ke kanan (hilangkan bagian hitam saat digeser kanan).
+- **Toggle bahasa HP**: header toggle disembunyikan di `@media (max-width: 1024px)`; toggle baru (bendera SVG + IDN/EN) ditambahkan di dalam drawer `#mm-drawer` (pill hitam, tengah) dengan `onclick="toggleLang()"`. `applyLang` memperbarui semua `.lang-flag` / `.lang-code` (header + drawer) via `querySelectorAll`.
+- **Bump cache** `v=1.0.180` �+' `v=1.0.181` (style.css + app.js) di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos).
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer sekarang Bahasa Indonesia (sesuai contoh) tapi desktop nav masih Inggris (Home/About/...) — mau diseragamkan?

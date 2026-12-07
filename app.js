@@ -12,6 +12,126 @@ function initSupabase() {
 }
 initSupabase();
 
+/* ===== BAHASA / i18n (Nav + Footer + Mobile Drawer) =====
+   Default: Bahasa Indonesia. Pilihan disimpan ke localStorage. */
+const LANG_STORAGE_KEY = 'smartdrip_lang';
+const LANG_DEFAULT = 'id';
+
+const I18N = {
+    id: {
+        'nav.home': 'Beranda',
+        'nav.about': 'Tentang Kami',
+        'nav.history': 'Sejarah Kami',
+        'nav.products': 'Produk',
+        'nav.brew': 'Panduan Brew',
+        'nav.contact': 'Kontak',
+        'nav.track': 'Lacak',
+        'nav.cart': 'Keranjang',
+        'auth.login': 'Masuk',
+        'auth.account': 'Akun Saya',
+        'auth.logout': 'Keluar',
+        'footer.explore': 'Jelajahi',
+        'footer.eyebrow': 'Punya ide atau masukan? Kami siap mendengar.',
+        'footer.title': 'Setiap tetes,<br><em>ada cerita</em>',
+        'footer.sub': 'Ceritakan selera kopimu, kita bantu seduhkan jadi kenyataan.',
+        'footer.cta': 'Diskusi via WhatsApp <span aria-hidden="true">&#8599;</span>',
+        'footer.brand': 'Smart Drip Coffee &mdash; seduh kopi enak tanpa ribet.',
+        'footer.note': 'Komplain, masukan, dan saran boleh dikirim lewat email.',
+        'footer.copyright': '&copy; 2026 Smart Drip Coffee &mdash; Kreasi Guna. Hak cipta dilindungi.',
+        'footer.tag': 'Seduh lebih mudah, cerita lebih hangat.',
+        'footer.admin': 'Admin Login',
+        'footer.backtop': 'Ke atas <span aria-hidden="true">&uarr;</span>',
+        'lang.id': 'IDN',
+        'lang.en': 'EN'
+    },
+    en: {
+        'nav.home': 'Home',
+        'nav.about': 'About',
+        'nav.history': 'History',
+        'nav.products': 'Products',
+        'nav.brew': 'Brew',
+        'nav.contact': 'Contact',
+        'nav.track': 'Track Order',
+        'nav.cart': 'Cart',
+        'auth.login': 'Login',
+        'auth.account': 'My Account',
+        'auth.logout': 'Logout',
+        'footer.explore': 'Explore',
+        'footer.eyebrow': 'Got an idea or feedback? We are ready to listen.',
+        'footer.title': 'Every drop,<br><em>a story</em>',
+        'footer.sub': 'Tell us your coffee taste, we help brew it into reality.',
+        'footer.cta': 'Chat via WhatsApp <span aria-hidden="true">&#8599;</span>',
+        'footer.brand': 'Smart Drip Coffee &mdash; brew great coffee without hassle.',
+        'footer.note': 'Complaints, feedback, and suggestions can be sent via email.',
+        'footer.copyright': '&copy; 2026 Smart Drip Coffee &mdash; Kreasi Guna. All rights reserved.',
+        'footer.tag': 'Brewing made easier, stories made warmer.',
+        'footer.admin': 'Admin Login',
+        'footer.backtop': 'Back to top <span aria-hidden="true">&uarr;</span>',
+        'lang.id': 'IDN',
+        'lang.en': 'EN'
+    }
+};
+
+let currentLang = LANG_DEFAULT;
+
+/* Bendera SVG (emoji bendera tidak dirender di Windows) */
+const FLAG_SVG = {
+    id: '<svg viewBox="0 0 24 16" width="23" height="15" aria-hidden="true"><rect width="24" height="8" fill="#CE1126"/><rect y="8" width="24" height="8" fill="#fff"/></svg>',
+    en: '<svg viewBox="0 0 24 16" width="23" height="15" aria-hidden="true"><rect width="24" height="16" fill="#B22234"/><g fill="#fff"><rect y="2.46" width="24" height="1.23"/><rect y="4.92" width="24" height="1.23"/><rect y="7.38" width="24" height="1.23"/><rect y="9.85" width="24" height="1.23"/><rect y="12.31" width="24" height="1.23"/></g><rect width="10" height="8.6" fill="#3C3B6E"/></svg>'
+};
+
+function getSavedLang() {
+    try {
+        const v = localStorage.getItem(LANG_STORAGE_KEY);
+        if (v === 'id' || v === 'en') return v;
+    } catch (e) {}
+    return LANG_DEFAULT;
+}
+
+function saveLang(lang) {
+    try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
+}
+
+function t(key) {
+    return (I18N[currentLang] && I18N[currentLang][key] !== undefined)
+        ? I18N[currentLang][key]
+        : key;
+}
+
+function applyLang(lang) {
+    currentLang = lang;
+    saveLang(lang);
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('.lang-flag').forEach(el => { el.innerHTML = FLAG_SVG[lang] || FLAG_SVG.id; });
+    document.querySelectorAll('.lang-code').forEach(el => { el.textContent = t('lang.' + lang); });
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (k && I18N[currentLang] && I18N[currentLang][k] !== undefined) {
+            el.innerHTML = t(k);
+        }
+    });
+}
+
+function toggleLang() {
+    applyLang(currentLang === 'id' ? 'en' : 'id');
+}
+
+function initLanguageToggle() {
+    const nav = document.querySelector('nav.container');
+    if (!nav) return;
+    if (document.getElementById('lang-toggle')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lang-toggle';
+    btn.id = 'lang-toggle';
+    btn.setAttribute('aria-label', 'Ganti bahasa');
+    btn.innerHTML = `<span class="lang-flag" id="lang-flag">${FLAG_SVG.id}</span><span class="lang-code" id="lang-code">IDN</span>`;
+    btn.addEventListener('click', toggleLang);
+    nav.appendChild(btn);
+}
+
 /* ===== PROFIL AKTIF (nama & foto dari tabel profiles, fallback user_metadata) =====
    Tabel profiles belum dimigrasi? -> getActiveProfile() return null dan semua
    titik baca memakai user_metadata seperti biasa (perilaku lama, tanpa error). */
@@ -165,7 +285,7 @@ async function updateAuthUI() {
     }
 
     if (!supabaseClient) {
-        authLi.innerHTML = `<a href="javascript:void(0)" style="opacity: 0.5; cursor: not-allowed;">Login</a>`;
+        authLi.innerHTML = `<a href="javascript:void(0)" data-i18n="auth.login" style="opacity: 0.5; cursor: not-allowed;">Masuk</a>`;
         return;
     }
 
@@ -231,12 +351,12 @@ async function updateAuthUI() {
                         </div>
                         <a href="account.html" class="auth-dd-item">
                             <span class="auth-dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-                            <span class="auth-dd-label">Akun Saya</span>
+                            <span class="auth-dd-label" data-i18n="auth.account">Akun Saya</span>
                             <span class="auth-dd-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
                         </a>
                         <a href="javascript:void(0)" onclick="handleLogout()" class="auth-dd-item is-danger">
                             <span class="auth-dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
-                            <span class="auth-dd-label">Logout</span>
+                            <span class="auth-dd-label" data-i18n="auth.logout">Keluar</span>
                         </a>
                     </div>
                 </div>
@@ -261,13 +381,14 @@ async function updateAuthUI() {
                         <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
                         <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
                     </svg>
-                    Login
+                    <span data-i18n="auth.login">Masuk</span>
                 </a>
             `;
         }
     } catch (e) {
         console.error("Error updating Auth UI:", e);
     }
+    applyLang(currentLang);
 }
 
 window.toggleUserDropdown = () => {
@@ -3964,12 +4085,13 @@ function buildMobileMenu(currentName) {
         close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'
     };
     const svg = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-    const item = (href, ico, label, opts = {}) => {
+    const item = (href, ico, label, key, opts = {}) => {
         const page = (href.split('?')[0].split('#')[0].split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
         const active = page === currentName ? ' active' : '';
         const badge = opts.badge ? '<span class="mm-badge" id="mm-cart-badge">0</span>' : '';
         const arrow = opts.arrow ? `<span class="mm-arrow">${svg(I.arrow)}</span>` : '';
-        return `<a href="${href}" class="mm-item${active}"><span class="mm-ico">${svg(I[ico])}</span><span class="mm-label">${label}</span>${badge}${arrow}</a>`;
+        const i18n = key ? ` data-i18n="${key}"` : '';
+        return `<a href="${href}" class="mm-item${active}"><span class="mm-ico">${svg(I[ico])}</span><span class="mm-label"${i18n}>${label}</span>${badge}${arrow}</a>`;
     };
     const drawer = document.createElement('aside');
     drawer.id = 'mm-drawer';
@@ -3981,16 +4103,19 @@ function buildMobileMenu(currentName) {
         </div>
         <nav class="mm-nav">
             <p class="mm-section-title">Jelajahi</p>
-            ${item('index.html', 'home', 'Beranda')}
-            ${item('about.html', 'info', 'Tentang Kami')}
-            ${item('history.html', 'book', 'Sejarah Kami')}
-            ${item('products.html', 'coffee', 'Produk')}
-            ${item('brew.html', 'dripper', 'Panduan Brew')}
-            ${item('contact.html', 'mail', 'Kontak')}
+            ${item('index.html', 'home', 'Beranda', 'nav.home')}
+            ${item('about.html', 'info', 'Tentang Kami', 'nav.about')}
+            ${item('history.html', 'book', 'Sejarah Kami', 'nav.history')}
+            ${item('products.html', 'coffee', 'Produk', 'nav.products')}
+            ${item('brew.html', 'dripper', 'Panduan Brew', 'nav.brew')}
+            ${item('contact.html', 'mail', 'Kontak', 'nav.contact')}
             <p class="mm-section-title">Pesanan &amp; Akun</p>
-            ${item('track.html', 'package', 'Lacak Pesanan', { arrow: true })}
-            ${item('account.html', 'user', 'Akun Saya', { arrow: true })}
-            ${item('cart.html', 'cart', 'Keranjang', { badge: true, arrow: true })}
+            ${item('track.html', 'package', 'Lacak', 'nav.track', { arrow: true })}
+            ${item('account.html', 'user', 'Akun Saya', 'auth.account', { arrow: true })}
+            ${item('cart.html', 'cart', 'Keranjang', 'nav.cart', { badge: true, arrow: true })}
+            <button class="lang-toggle" id="lang-toggle-mobile" type="button" onclick="toggleLang()">
+                <span class="lang-flag" id="lang-flag-mobile">${FLAG_SVG.id}</span><span class="lang-code" id="lang-code-mobile">IDN</span>
+            </button>
         </nav>`;
     document.body.appendChild(drawer);
     return drawer;
@@ -4015,8 +4140,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    initLanguageToggle();
+
     if (menuToggle) {
         const mmDrawer = buildMobileMenu(currentName);
+        applyLang(getSavedLang());
         const setMenu = (open) => {
             menuToggle.classList.toggle('active', open);
             mmDrawer.classList.toggle('active', open);
