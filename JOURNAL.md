@@ -1155,6 +1155,14 @@ Konteks: user cek versi HP �?" toggle bahasa terasa di tengah (aneh), minta di
 - **CSS** (`style.css`, `@media (max-width: 1200px)`): `.nav.container .lang-toggle { order: 2; margin-left: auto; }` dan `.mobile-menu-toggle { order: 3; }` (hapus margin-left: auto dari hamburger) �?" hasil: hamburger ujung kanan paling luar, toggle bahasa menempel di kiri hamburger (kanan header). Toggle tidak lagi muncul di tengah.
 - **Bump cache** `v=1.0.183` �+' `v=1.0.184` (style.css + app.js) di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos). Commit & push ke branch `main`.
 
+### **94. Catatan 03 Desember 2026 (toggle bahasa HP rapat ke kanan + modal produk HP)**
+
+Konteks: user cek HP — toggle bahasa masih agak jauh dari burger menu di tablet; dan modal detail produk (setelah menekan "See Description") tampak aneh di HP.
+
+- **Toggle HP** (`style.css`, `@media (max-width: 1200px)`): `.nav.container .lang-toggle { order: 2; margin-left: auto; }` dan `.mobile-menu-toggle { order: 3; }` — toggle melekat ke kiri hamburger di ujung kanan header (tidak lagi di tengah). Desktop (>1200px) tetap toggle di kanan header.
+- **Modal produk HP** (`style.css`, `@media (max-width: 768px)`): `.product-modal-image { position: static; }` (gambar tidak lagi menempel dan menutupi deskripsi saat discroll) dan gambar `max-height: 42dvh` �+' `30dvh` biar deskripsi lebih cepat terbaca.
+- **Bump cache** `v=1.0.184` �+' `v=1.0.185` (style.css + app.js) di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos). Commit & push ke branch `main`.
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer sekarang Bahasa Indonesia (sesuai contoh) tapi desktop nav masih Inggris (Home/About/...) — mau diseragamkan?

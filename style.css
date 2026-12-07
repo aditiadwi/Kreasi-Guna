@@ -1520,13 +1520,14 @@ body.menu-open {
         flex-direction: column;
     }
     .product-modal-image {
+        position: static; /* HP: gambar alir normal, jangan menempel menutupi deskripsi */
         border-radius: 20px 20px 0 0;
         padding: 30px;
         z-index: 1;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
     }
     .product-modal-image img {
-        max-height: 42dvh; /* sisakan ruang supaya deskripsi tetap terbaca di HP */
+        max-height: 30dvh; /* HK: lebih ruang untuk deskripsi segera terbaca */
     }
     .product-modal-details {
         padding: 25px;
