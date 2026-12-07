@@ -1140,6 +1140,14 @@ Konteks: user cek footer — susunan teks tidak stabil (berubah dari layout asli
 - **Toggle bahasa HP**: header toggle disembunyikan di `@media (max-width: 1024px)`; toggle baru (bendera SVG + IDN/EN) ditambahkan di dalam drawer `#mm-drawer` (pill hitam, tengah) dengan `onclick="toggleLang()"`. `applyLang` memperbarui semua `.lang-flag` / `.lang-code` (header + drawer) via `querySelectorAll`.
 - **Bump cache** `v=1.0.180` �+' `v=1.0.181` (style.css + app.js) di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos).
 
+### **92. Catatan 03 Desember 2026 (HP: hapus toggle bahasa dari drawer, hamburger ke kanan, toggle bahasa ke kiri)**
+
+Konteks: user cek versi HP — toggle bahasa masih muncul di luar burger menu di layar >1024px (mis. iPad landscape); serta minta burger menu ke samping kanan & toggle bahasa ke tempat hamburger sebelumnya (kiri, di samping logo).
+
+- **Drawer HP**: hapus tombol toggle bahasa dari template `#mm-drawer` di `buildMobileMenu` (`app.js`); hapus CSS `.mm-drawer .lang-toggle`.
+- **Header HP** (`style.css`): `@media (max-width: 1024px)` �+' `@media (max-width: 1200px)`; `.nav.container .lang-toggle { display: inline-flex !important; order: 2; }`, `.mobile-menu-toggle { order: 3; margin-left: auto; }` — hasil: hamburger di kanan, toggle bahasa di kiri di samping logo. Desktop (>1200px) tetap toggle bahasa di kanan header.
+- **Bump cache** `v=1.0.182` �+' `v=1.0.183` (style.css + app.js) di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos). Commit & push ke branch `main`.
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer sekarang Bahasa Indonesia (sesuai contoh) tapi desktop nav masih Inggris (Home/About/...) — mau diseragamkan?
