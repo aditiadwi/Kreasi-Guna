@@ -1163,9 +1163,23 @@ Konteks: user cek HP — toggle bahasa masih agak jauh dari burger menu di table
 - **Modal produk HP** (`style.css`, `@media (max-width: 768px)`): `.product-modal-image { position: static; }` (gambar tidak lagi menempel dan menutupi deskripsi saat discroll) dan gambar `max-height: 42dvh` �+' `30dvh` biar deskripsi lebih cepat terbaca.
 - **Bump cache** `v=1.0.184` �+' `v=1.0.185` (style.css + app.js) di 11 HTML. Verifikasi: `node --check app.js` OK, `npm run check:assets` OK (11 halaman lolos). Commit & push ke branch `main`.
 
+### **95. Catatan 09 Desember 2026 (terjemahan badan halaman: ID ↔ EN benar-benar jalan)**
+
+Konteks: user laporkan toggle bahasa tidak berfungsi — konten yang tadinya Inggris tidak berubah ke Indonesia. Akar masalah: `data-i18n` hanya dipasang di nav + footer, sedangkan seluruh badan halaman (hero, section, kartu, form) adalah teks Inggris polos tanpa tanda, sehingga `applyLang` tidak menyentuhnya.
+
+- **Konvensi**: sumber HTML = Bahasa Indonesia, kamus `I18N.en` yang menggantinya saat toggle (konsisten dengan nav/footer).
+- **6 halaman utama** diberi `data-i18n` + teks sumber Indonesia: `index`, `about`, `history`, `products`, `brew`, `contact` (blok admin di contact.html dilewati — tersembunyi). Total **189 kunci** dipakai, semua terverifikasi ada di kamus `id` & `en` (skrip cek khusus).
+- **Kamus `I18N`** (`app.js`): +150+ kunci per bahasa (`home.*`, `about.*`, `hist.*`, `prod.*`, `brew.*`, `contact.*`, `testi.*`, `news.*`, plus `footer.contactus` yang sebelumnya hilang dari kamus).
+- **`applyLang`** diperluas: dukung `data-i18n-ph` (placeholder input) dan panggil hook `window.onLangChange` **hanya saat bahasa benar-benar berubah** (flag `changed`) untuk me-render ulang konten yang di-generate JS.
+- **Teks JS di-`t()`-kan**: kartu produk (`See Description`/`Add to Cart`/`Sold Out`/`Only {n} left!`/`Belum ada rating`), featured grid (`Shop Now`), modal produk (stok, judul Deskripsi, ulasan, tombol keranjang), tombol `Read More` berita, tombol `Lihat Semua Ulasan`, semua pesan kosong — plus `data-i18n` pada tombol/modal agar ikut berganti saat toggle.
+- **Urutan inisialisasi**: `applyLang(getSavedLang())` dipindah ke **setelah** `buildMobileMenu` (label drawer ikut terjemah) dan tetap jalan walau `menuToggle` tidak ada; `injectProductModal`/`injectReviewsAllModal` memanggil `applyLang(currentLang)` setelah menyuntik HTML-nya.
+- **Verifikasi**: `node --check app.js` OK; `npm run check:assets` OK (v=1.0.186, 11 halaman); skrip cek 189 kunci `ALL OK`, kamus tanpa duplikat (196 key/bahasa); tes logika `applyLang` di Node (DOM tiruan): ID → EN → ID → toggle → kunci tak dikenal, semuanya lulus.
+- **Bump cache** `v=1.0.185` → `v=1.0.186` (style.css + app.js) di 11 HTML.
+
 ### **Catatan buat besok (lanjut)**
 
-- **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer sekarang Bahasa Indonesia (sesuai contoh) tapi desktop nav masih Inggris (Home/About/...) — mau diseragamkan?
+- **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer + nav desktop kini sama-sama Bahasa Indonesia dan ikut toggle ID/EN (#95).
+- **Lanjutan terjemahan (#95 berikutnya)**: halaman transaksional `cart`, `checkout`, `track`, `account` + `admin` belum diberi `data-i18n` (masih campur/Inggris), juga teks toast/validasi/keranjang di `app.js`.
 - Tes alur akun end-to-end di HP & desktop: login → Pesanan Saya (detail expand) → Beri Ulasan/Beli Lagi di item selesai → Ulasan (ubah/hapus) → Alamat (tambah/ubah/hapus)
 - Kalau mau lanjut lagi: bikin ulang halaman Detail Pesanan full-page dari nol (commit `9003b84` cuma jadi referensi, jangan langsung cherry-pick — harus dirapikan dulu biar nggak amburadul)
 - Cek RLS Supabase tabel `feedback`: kalau UPDATE/DELETE ditolak buat user biasa, tombol Ubah/Hapus ulasan bakal error — perlu policy khusus atau dipindah server-side

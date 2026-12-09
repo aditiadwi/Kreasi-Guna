@@ -41,8 +41,180 @@ const I18N = {
         'footer.tag': 'Seduh lebih mudah, cerita lebih hangat.',
         'footer.admin': 'Admin Login',
         'footer.backtop': 'Ke atas <span aria-hidden="true">&uarr;</span>',
+        'footer.contactus': 'Hubungi kami',
         'lang.id': 'IDN',
-        'lang.en': 'EN'
+        'lang.en': 'EN',
+        'home.hero.sub': 'Seduh dengan pintar, nikmati lebih baik. Rasakan kopi premium Indonesia dengan cara paling praktis.',
+        'home.hero.quote': '"Rasa terbaik dari pegunungan Nusantara, langsung di cangkirmu."',
+        'home.hero.cta1': 'Jelajahi Produk',
+        'home.hero.cta2': 'Cerita Kami',
+        'home.adv.title': 'Kenapa Harus Drip Bag?',
+        'home.adv.sub': 'Menjembatani kecepatan kopi instan dengan kualitas seduh kafe profesional yang tanpa kompromi.',
+        'home.adv.1t': 'Seduh 3 Menit',
+        'home.adv.1p': 'Kopi specialty sungguhan, siap dalam waktu merebus air. Tanpa mesin.',
+        'home.adv.2t': 'Grade Specialty',
+        'home.adv.2p': 'Biji Single Origin baru di-roast dari daerah kopi paling ikonik di Indonesia.',
+        'home.adv.3t': 'Tanpa Ribet',
+        'home.adv.3p': 'Filter mandiri. Tinggal tetes, buang, nikmati. Tanpa cuci, tanpa repot.',
+        'home.journey.title': 'Dari Puncak ke Kantong',
+        'home.step1.k': '01. SUMBER ETIS',
+        'home.step1.t': 'Ketinggian Terbaik',
+        'home.step1.p': 'Kami membeli langsung dari petani kecil di Gayo dan Priangan, menjamin harga adil dan seleksi panen terbaik.',
+        'home.step2.k': '02. ROAST PRESISI',
+        'home.step2.t': 'Kesegaran Terkunci',
+        'home.step2.p': 'Biji kami di-roast dalam batch kecil dengan profil presisi yang menonjolkan karakter alami tanah Indonesia.',
+        'home.step3.k': '03. KEMASAN PINTAR',
+        'home.step3.t': 'Aroma Terjaga',
+        'home.step3.p': 'Setiap drip bag di-flush nitrogen dan disegel dengan bahan food grade agar aroma &ldquo;baru di-roast&rdquo; bertahan sampai kamu membukanya.',
+        'home.featured.title': 'Pilihan Unggulan',
+        'home.featured.all': 'Lihat Semua Produk',
+        'home.mission.title': 'Misi Kami',
+        'home.mission.p': 'Diproduksi oleh <strong>Kreasi Guna</strong>, kami bertujuan memperkenalkan cita rasa kopi premium Indonesia kepada lebih banyak orang dengan cara mudah dan praktis, sambil tetap menjaga kualitas tertinggi.',
+        'home.testi.title': 'Kata Pelanggan Kami',
+        'home.testi.sub': 'Ulasan & pengalaman nyata dari para penikmat Smart Drip Coffee.',
+        'home.testi.more': 'Lihat Semua Ulasan',
+        'home.testi.less': 'Lihat Lebih Sedikit',
+        'testi.none': 'Belum ada ulasan yang disetujui saat ini.',
+        'news.read': 'Baca Selengkapnya',
+        'about.story.title': 'Cerita Kami',
+        'about.story.p1': '<strong>Smart Drip Coffee</strong> lahir dari kecintaan mendalam terhadap kekayaan kopi Indonesia. Kami percaya bahwa setiap biji kopi menyimpan cerita dari tanah tempat ia tumbuh &mdash; dari pegunungan Gayo di Sumatera hingga lereng Priangan di Garut, Jawa Barat.',
+        'about.story.p2': 'Diproduksi oleh <strong>Kreasi Guna</strong>, kami hadir untuk memperkenalkan cita rasa kopi premium Indonesia kepada lebih banyak orang &mdash; dengan cara yang mudah, praktis, namun tetap mempertahankan kualitas tertinggi. Setiap drip bag kami dikemas dengan biji kopi yang dipilih secara selektif, di-roast fresh, dan dikemas dalam kemasan food grade yang menjaga kesegaran aroma hingga ke tangan Anda.',
+        'about.f1': 'Single Origin',
+        'about.f2': 'Seduh Pintar',
+        'about.mission.title': 'Misi Kami',
+        'about.mission.p': 'Kami hadir untuk memperkenalkan cita rasa kopi premium Indonesia kepada lebih banyak orang &mdash; dengan cara yang mudah, praktis, namun tetap mempertahankan kualitas tertinggi.',
+        'about.origins.title': 'Asal Biji Kopi Kami',
+        'about.gayo.t': 'Pegunungan Gayo',
+        'about.gayo.p': 'Sumatera, 1.200 &ndash; 1.700 mdpl. Terkenal dengan cita rasa earthy yang kompleks dan body yang penuh.',
+        'about.priangan.t': 'Lereng Priangan',
+        'about.priangan.p': 'Garut, Jawa Barat. Terkenal dengan keasaman yang cerah dan finish manis berbuah.',
+        'hist.hero.t': 'Sejarah Kopi',
+        'hist.hero.sub': 'Legenda Ethiopia Hingga Era Modern Nusantara &bull; &plusmn;5 menit baca',
+        'hist.summary': '<strong>Ringkasan Eksekutif:</strong> Sejarah kopi bermula di hutan Ethiopia pada abad ke-9 M dan menyebar ke seluruh dunia. Dari budidaya awal di Yaman oleh kaum Sufi, hingga revolusi kedai kopi di Eropa. Di Indonesia, jejak kopi dimulai sejak era VOC tahun 1696, melewati masa Tanam Paksa (Cultuurstelsel), hingga kini menjadi produsen kopi spesialti terbaik dunia.',
+        'hist.stat1': 'Legenda Kaldi di Ethiopia',
+        'hist.stat2': 'Kedai kopi pertama Istanbul',
+        'hist.stat3': 'VOC bawa kopi ke Jawa',
+        'hist.stat4': 'Produsen kopi Indonesia',
+        'hist.e1.t': 'Awal Mula di Ethiopia',
+        'hist.e1.p': 'Kisah kopi bermula di wilayah <strong>Kaffa, Ethiopia</strong>. Menurut legenda, seorang gembala bernama <strong>Kaldi</strong> memperhatikan kambingnya yang menjadi sangat lincah setelah memakan buah kopi merah dari pohon liar. Ethiopia hingga kini dianggap sebagai &ldquo;tempat kelahiran&rdquo; genetik kopi Arabika dunia.',
+        'hist.e2.t': 'Penyebaran ke Dunia Islam',
+        'hist.e2.p': 'Pada abad ke-15, kopi mulai dibudidayakan di <strong>Yaman</strong> dan diekspor dari pelabuhan legendaris <strong>Mocha</strong>. Para pemuka Sufi memanfaatkan kopi sebagai stimulan untuk menjaga kewaspadaan saat beribadah malam. Menjelang 1554, kedai kopi pertama di dunia dibuka di Istanbul, Turki (Ottoman Empire).',
+        'hist.e3.t': 'Masuknya Kopi ke Eropa',
+        'hist.e3.p': 'Abad ke-17 menandai kedatangan kopi di Eropa lewat jalur perdagangan Mediterania. Kedai kopi pertama dibuka di <strong>Venesia (1645)</strong>, disusul London (1652).',
+        'hist.e3.q': '&ldquo;Penny Universities&rdquo; &mdash; seharga satu penny, orang bisa bertukar ide cerdas selama berjam-jam di kedai kopi London.<small>Kedai kopi Eropa, abad 17</small>',
+        'hist.e4.t': 'Era Kolonial & Kopi di Indonesia',
+        'hist.e4.p': 'Belanda (VOC) membawa bibit Arabika ke <strong>Batavia (Jakarta)</strong> pada tahun 1696. Meskipun percobaan pertama gagal, bibit kedua pada 1699 tumbuh subur dan menjadikan Jawa sebagai pengekspor kopi utama.',
+        'hist.e4.q': '&ldquo;Max Havelaar&rdquo; &mdash; novel Eduard Douwes Dekker (1859) yang membongkar penderitaan petani akibat Cultuurstelsel.<small>Sistem Tanam Paksa, 1830-an</small>',
+        'hist.timeline.t': 'Garis Waktu (Timeline) Kopi',
+        'hist.tl1': '<strong>Legenda Kaldi</strong> & kambing lincah di Ethiopia.',
+        'hist.tl2': 'Budidaya pertama di <strong>Yaman (Mocha)</strong>.',
+        'hist.tl3': 'Kedai kopi pertama di <strong>Istanbul</strong>.',
+        'hist.tl4': '<strong>VOC</strong> membawa bibit kopi ke Jawa.',
+        'hist.tl5': '<strong>Ekspor pertama</strong> kopi Jawa ke Eropa.',
+        'hist.tl6': 'Dimulainya <strong>Sistem Tanam Paksa</strong>.',
+        'hist.tl7': 'Introduksi <strong>Robusta</strong> ke Indonesia.',
+        'hist.reg.t': 'Sejarah Regional Indonesia',
+        'hist.reg.sub': 'Rincian wilayah dan sejarah lokal perkembangan kopi di Nusantara:',
+        'hist.r1.t': 'Jawa (Java)',
+        'hist.r1.p': 'Kopi diperkenalkan VOC tahun 1696. Berkembang pesat di abad 18&ndash;19. Tokoh penting seperti <strong>Jacob Mossel</strong> mengawal pertanian ini.',
+        'hist.r2.t': 'Sumatra (Gayo)',
+        'hist.r2.p': 'VOC mulai menanam di Aceh pertengahan 1700-an. Sosok <strong>Datuk Malikul Saleh</strong> dikenal sebagai perintis awal ekspor kopi Aceh.',
+        'hist.r3.t': 'Sulawesi (Toraja)',
+        'hist.r3.p': 'Introduksi Arabika sekitar tahun 1750 di Luwu. Toraja tumbuh legendaris berkat dukungan raja-raja lokal.',
+        'hist.r4.t': 'Bali (Kintamani)',
+        'hist.r4.p': 'Kopi dibawa dari Lombok abad 18. Perkebunan besar awalnya dikelola <strong>Kesultanan Buleleng</strong>.',
+        'hist.r5.t': 'Maluku & Papua',
+        'hist.r5.p': 'Bibit mencapai Maluku 1700-an. Di Papua (Wamena), kopi berkembang organik di Lembah Baliem dan menjadi salah satu yang terbaik.',
+        'hist.mod.t': 'Gerakan Kopi Modern',
+        'hist.mod.h': '<th>Fitur</th><th>Arabika</th><th>Robusta</th>',
+        'hist.mod.r1': '<td>Rasa</td><td>Halus, Kompleks, Fruity</td><td>Kuat, Pahit, Earthy</td>',
+        'hist.mod.r2': '<td>Kafein</td><td>1 &ndash; 1.5%</td><td>2 &ndash; 2.5%</td>',
+        'hist.mod.r3': '<td>Ketinggian</td><td>1.200 &ndash; 2.000 mdpl</td><td>0 &ndash; 800 mdpl</td>',
+        'hist.cta.t': 'Rasakan Sejarahnya dalam Secangkir Kopi',
+        'hist.cta.p': 'Warisan Sumatra yang bisa kamu seduh di rumah &mdash; Arabika Sidikalang & Robusta Gayo.',
+        'hist.cta.b1': 'Lihat Produk Kopi',
+        'hist.cta.b2': 'Cara Seduh yang Benar',
+        'hist.ref.t': 'Referensi & Sumber:',
+        'prod.title': 'Pilihan Premium Kami',
+        'prod.loading': 'Memuat biji terbaik kami...',
+        'prod.details': 'Lihat Deskripsi',
+        'prod.none': 'Belum ada produk. Silakan tambahkan produk di Dashboard Admin.',
+        'prod.add': 'Tambah ke Keranjang',
+        'prod.soldout': 'Habis',
+        'prod.low': 'Tersisa {n}!',
+        'prod.nodesc': 'Tidak ada deskripsi untuk produk ini.',
+        'prod.stock': 'Stok: {n} unit',
+        'prod.desc': 'Deskripsi',
+        'prod.reviews': 'Ulasan Pembeli',
+        'prod.seeall': 'Lihat semua ulasan ({n})',
+        'prod.empty': 'Belum ada ulasan untuk produk ini. Beli dan lacak order-mu untuk kasih bintang pertama!',
+        'prod.empty2': 'Belum ada ulasan untuk produk ini.',
+        'prod.shopnow': 'Belanja Sekarang',
+        'prod.featnone': 'Belum ada produk unggulan saat ini.',
+        'prod.norating': 'Belum ada rating',
+        'brew.title': 'Langkah Penyeduhan',
+        'brew.s1.t': '1. Siapkan',
+        'brew.s1.p': 'Gunakan cangkir 150-180ml. Panaskan air hingga <strong>91&ndash;96&deg;C</strong>.',
+        'brew.s2.t': '2. Sobek',
+        'brew.s2.p': 'Buka kemasan luar dan sobek bagian atas filter sesuai garis perforasi.',
+        'brew.s3.t': '3. Gantung',
+        'brew.s3.p': 'Rentangkan sayap filter dan gantungkan pada bibir cangkir.',
+        'brew.s4.t': '4. Bloom',
+        'brew.s4.p': 'Tuangkan 20&ndash;30ml air panas, tunggu <strong>30&ndash;45 detik</strong> untuk degassing.',
+        'brew.s5.t': '5. Tuang',
+        'brew.s5.p': 'Tuang sisa air perlahan secara melingkar. Total waktu: <strong>3&ndash;4 menit</strong>.',
+        'brew.s6.t': '6. Nikmati',
+        'brew.s6.p': 'Angkat filter, aduk sebentar, dan nikmati kopi Anda!',
+        'brew.tips.t': 'Tips Pro',
+        'brew.tips.1': 'Gunakan air mineral/filter (hindari air keran).',
+        'brew.tips.2': 'Seduh terlalu lama akan membuat kopi pahit.',
+        'brew.tips.3': 'Seduh langsung di atas es untuk <strong>Iced Coffee</strong>.',
+        'brew.avoid.t': 'Hindari Ini',
+        'brew.avoid.1': 'Jangan gunakan air mendidih (100&deg;C) karena akan merusak aroma.',
+        'brew.avoid.2': 'Jangan melewatkan tahap <strong>Bloom</strong>.',
+        'brew.avoid.3': 'Jangan simpan di tempat lembap atau terkena cahaya langsung.',
+        'brew.news.t': 'Berita & Tips Kopi Terbaru',
+        'brew.news.load': 'Mengambil berita kopi terbaru...',
+        'brew.fb.t': 'Bagikan Pengalamanmu',
+        'brew.fb.name': 'Nama Anda',
+        'brew.fb.name.ph': 'Nama Anda atau ‘Anonim’',
+        'brew.fb.rating': 'Penilaian',
+        'brew.fb.text': 'Masukan Anda',
+        'brew.fb.text.ph': 'Bagaimana pendapatmu?',
+        'brew.fb.btn': 'Kirim Ulasan',
+        'contact.title': 'Kunjungi Brew House Kami',
+        'contact.loc.t': 'Lokasi Kami',
+        'contact.loc.p': 'Jl. Insinyur H. Juanda, Bekasi,<br>Jawa Barat, Indonesia',
+        'contact.hours.t': 'Jam Buka',
+        'contact.hours.mon': 'Senin - Sabtu: 09:00 - 17:00 WIB',
+        'contact.hours.sun': 'Minggu: Tutup',
+        'contact.quick.t': 'Kontak Cepat',
+        'contact.quick.wa': 'WhatsApp: +62 812-1909-2900',
+        'contact.quick.mail': 'Email: kreasiguna2026@gmail.com',
+        'contact.social.mail': 'Email',
+        'contact.form.t': 'Kirim Pesan',
+        'contact.form.name': 'Nama Lengkap',
+        'contact.form.name.ph': 'Nama Anda',
+        'contact.err.name': 'Nama wajib diisi (min. 3 karakter, harus huruf).',
+        'contact.form.email': 'Email',
+        'contact.form.email.ph': 'email@contoh.com',
+        'contact.err.email': 'Masukkan alamat email yang valid.',
+        'contact.form.wa': 'No. WhatsApp',
+        'contact.form.wa.ph': '0812...',
+        'contact.err.wa': 'Nomor WhatsApp harus diawali 08 atau 8 (maks 12 digit).',
+        'contact.form.purpose': 'Keperluan',
+        'contact.opt.buy': 'Pembelian / Order',
+        'contact.opt.ask': 'Pertanyaan Produk',
+        'contact.opt.other': 'Lainnya',
+        'contact.form.purpose2': 'Keperluan lain (tuliskan sendiri)',
+        'contact.form.purpose2.ph': 'Contoh: Kerjasama, mitra, dll',
+        'contact.err.purpose': 'Silakan tuliskan keperluan Anda.',
+        'contact.form.msg': 'Pesan',
+        'contact.form.msg.ph': 'Tulis pesan Anda di sini...',
+        'contact.err.msg': 'Pesan wajib diisi (min. 10 karakter).',
+        'contact.btn.email': 'Kirim ke Email',
+        'contact.btn.wa': 'Hubungi via WhatsApp',
+        'contact.admin.q': 'Mengelola brew house?'
     },
     en: {
         'nav.home': 'Home',
@@ -67,8 +239,180 @@ const I18N = {
         'footer.tag': 'Brewing made easier, stories made warmer.',
         'footer.admin': 'Admin Login',
         'footer.backtop': 'Back to top <span aria-hidden="true">&uarr;</span>',
+        'footer.contactus': 'Contact Us',
         'lang.id': 'IDN',
-        'lang.en': 'EN'
+        'lang.en': 'EN',
+        'home.hero.sub': 'Brew smart, drink better. Experience premium Indonesian coffee in the most practical way.',
+        'home.hero.quote': '"The best flavors from the Nusantara mountains, directly in your cup."',
+        'home.hero.cta1': 'Explore Products',
+        'home.hero.cta2': 'Our Story',
+        'home.adv.title': 'Why Drip Bag?',
+        'home.adv.sub': 'Bridging the gap between the speed of instant coffee and the uncompromising quality of professional caf&eacute; brewing.',
+        'home.adv.1t': '3-Minute Brew',
+        'home.adv.1p': 'Real specialty coffee, ready in the time it takes to boil water. No machines required.',
+        'home.adv.2t': 'Specialty Grade',
+        'home.adv.2p': 'Freshly roasted Single Origin beans from Indonesia\'s most iconic coffee regions.',
+        'home.adv.3t': 'Zero Mess',
+        'home.adv.3p': 'Self-contained filters. Simply drip, toss, and enjoy. No cleanup, no hassle.',
+        'home.journey.title': 'From Peak to Pouch',
+        'home.step1.k': '01. ETHICAL SOURCING',
+        'home.step1.t': 'The Highest Altitudes',
+        'home.step1.p': 'We source directly from small-scale farmers in Gayo and Priangan, ensuring fair prices and the absolute best crop selection.',
+        'home.step2.k': '02. PRECISION ROASTING',
+        'home.step2.t': 'Locked-in Freshness',
+        'home.step2.p': 'Our beans are roasted in small batches to precise profiles that highlight the natural character of the Indonesian soil.',
+        'home.step3.k': '03. SMART PACKAGING',
+        'home.step3.t': 'Preserving the Aroma',
+        'home.step3.p': 'Every drip bag is nitrogen-flushed and sealed in food-grade material to keep that &ldquo;just-roasted&rdquo; smell until the moment you open it.',
+        'home.featured.title': 'Featured Selection',
+        'home.featured.all': 'View Complete Shop',
+        'home.mission.title': 'Our Mission',
+        'home.mission.p': 'Produced by <strong>Kreasi Guna</strong>, we aim to introduce premium Indonesian coffee flavors to more people in an easy, practical way while maintaining the highest quality.',
+        'home.testi.title': 'What Our Customers Say',
+        'home.testi.sub': 'Real reviews and experiences from Smart Drip Coffee lovers.',
+        'home.testi.more': 'See All Reviews',
+        'home.testi.less': 'Show Fewer Reviews',
+        'testi.none': 'No approved reviews yet.',
+        'news.read': 'Read More',
+        'about.story.title': 'Our Story',
+        'about.story.p1': '<strong>Smart Drip Coffee</strong> was born from a deep love for the richness of Indonesian coffee. We believe every coffee bean holds a story from the soil where it grows &mdash; from the Gayo mountains in Sumatra to the Priangan slopes in Garut, West Java.',
+        'about.story.p2': 'Produced by <strong>Kreasi Guna</strong>, we exist to introduce premium Indonesian coffee flavors to more people &mdash; in an easy, practical way, while maintaining the highest quality. Every drip bag is packed with selectively chosen beans, freshly roasted, and sealed in food-grade packaging that preserves the aroma until it reaches your hands.',
+        'about.f1': 'Single Origin',
+        'about.f2': 'Smart Brewing',
+        'about.mission.title': 'Our Mission',
+        'about.mission.p': 'We exist to introduce premium Indonesian coffee flavors to more people &mdash; in an easy, practical way, while maintaining the highest quality.',
+        'about.origins.title': 'Our Coffee Origins',
+        'about.gayo.t': 'Gayo Mountains',
+        'about.gayo.p': 'Sumatra, 1,200 &ndash; 1,700 masl. Known for its complex earthy notes and full body.',
+        'about.priangan.t': 'Priangan Slopes',
+        'about.priangan.p': 'Garut, West Java. Famous for its bright acidity and sweet, fruity finish.',
+        'hist.hero.t': 'History of Coffee',
+        'hist.hero.sub': 'From Ethiopian Legend to the Modern Nusantara Era &bull; &plusmn;5 min read',
+        'hist.summary': '<strong>Executive Summary:</strong> Coffee history began in the forests of Ethiopia around the 9th century and spread across the world. From early cultivation in Yemen by Sufi orders, to the coffee house revolution in Europe. In Indonesia, coffee traces back to the VOC era in 1696, passing through the Cultuurstelsel (Forced Cultivation), and today the country is one of the world\'s best specialty coffee producers.',
+        'hist.stat1': 'Kaldi\'s legend in Ethiopia',
+        'hist.stat2': 'First coffee house in Istanbul',
+        'hist.stat3': 'VOC brought coffee to Java',
+        'hist.stat4': 'Indonesia\'s world coffee rank',
+        'hist.e1.t': 'The Beginning in Ethiopia',
+        'hist.e1.p': 'The story of coffee began in <strong>Kaffa, Ethiopia</strong>. According to legend, a shepherd named <strong>Kaldi</strong> noticed his goats became very energetic after eating red coffee berries from a wild tree. Ethiopia is still considered the genetic &ldquo;birthplace&rdquo; of world Arabica coffee.',
+        'hist.e2.t': 'Spread Across the Islamic World',
+        'hist.e2.p': 'In the 15th century, coffee began to be cultivated in <strong>Yemen</strong> and exported from the legendary port of <strong>Mocha</strong>. Sufi leaders used coffee as a stimulant to stay alert during night prayers. By 1554, the world\'s first coffee house opened in Istanbul, Turkey (Ottoman Empire).',
+        'hist.e3.t': 'Coffee Arrives in Europe',
+        'hist.e3.p': 'The 17th century marked coffee\'s arrival in Europe through Mediterranean trade routes. The first coffee house opened in <strong>Venice (1645)</strong>, followed by London (1652).',
+        'hist.e3.q': '&ldquo;Penny Universities&rdquo; &mdash; for the price of one penny, people could exchange clever ideas for hours in London\'s coffee houses.<small>European coffee houses, 17th century</small>',
+        'hist.e4.t': 'The Colonial Era & Coffee in Indonesia',
+        'hist.e4.p': 'The Dutch (VOC) brought Arabica seedlings to <strong>Batavia (Jakarta)</strong> in 1696. Although the first attempt failed, the second batch in 1699 thrived and made Java a major coffee exporter.',
+        'hist.e4.q': '&ldquo;Max Havelaar&rdquo; &mdash; the novel by Eduard Douwes Dekker (1859) that exposed the suffering of farmers under the Cultuurstelsel.<small>Forced Cultivation System, 1830s</small>',
+        'hist.timeline.t': 'Coffee Timeline',
+        'hist.tl1': '<strong>Kaldi\'s legend</strong> &amp; lively goats in Ethiopia.',
+        'hist.tl2': 'First cultivation in <strong>Yemen (Mocha)</strong>.',
+        'hist.tl3': 'First coffee house in <strong>Istanbul</strong>.',
+        'hist.tl4': '<strong>VOC</strong> brought coffee seedlings to Java.',
+        'hist.tl5': '<strong>First export</strong> of Javanese coffee to Europe.',
+        'hist.tl6': 'The <strong>Forced Cultivation System</strong> begins.',
+        'hist.tl7': '<strong>Robusta</strong> introduced to Indonesia.',
+        'hist.reg.t': 'Indonesia\'s Regional History',
+        'hist.reg.sub': 'Details of regions and local history of coffee development across the archipelago:',
+        'hist.r1.t': 'Java',
+        'hist.r1.p': 'Coffee was introduced by the VOC in 1696. It grew rapidly in the 18th&ndash;19th centuries. Key figures like <strong>Jacob Mossel</strong> guided this agriculture.',
+        'hist.r2.t': 'Sumatra (Gayo)',
+        'hist.r2.p': 'The VOC started planting in Aceh in the mid-1700s. <strong>Datuk Malikul Saleh</strong> is known as the early pioneer of Aceh coffee exports.',
+        'hist.r3.t': 'Sulawesi (Toraja)',
+        'hist.r3.p': 'Arabica was introduced around 1750 in Luwu. Toraja became legendary thanks to the support of local kings.',
+        'hist.r4.t': 'Bali (Kintamani)',
+        'hist.r4.p': 'Coffee was brought from Lombok in the 18th century. Large plantations were initially managed by the <strong>Buleleng Sultanate</strong>.',
+        'hist.r5.t': 'Maluku & Papua',
+        'hist.r5.p': 'Seedlings reached Maluku in the 1700s. In Papua (Wamena), coffee grew organically in the Baliem Valley and became one of the best.',
+        'hist.mod.t': 'The Modern Coffee Movement',
+        'hist.mod.h': '<th>Feature</th><th>Arabica</th><th>Robusta</th>',
+        'hist.mod.r1': '<td>Taste</td><td>Smooth, Complex, Fruity</td><td>Strong, Bitter, Earthy</td>',
+        'hist.mod.r2': '<td>Caffeine</td><td>1 &ndash; 1.5%</td><td>2 &ndash; 2.5%</td>',
+        'hist.mod.r3': '<td>Altitude</td><td>1,200 &ndash; 2,000 masl</td><td>0 &ndash; 800 masl</td>',
+        'hist.cta.t': 'Taste the History in a Cup of Coffee',
+        'hist.cta.p': 'Sumatran heritage you can brew at home &mdash; Sidikalang Arabica &amp; Gayo Robusta.',
+        'hist.cta.b1': 'View Coffee Products',
+        'hist.cta.b2': 'How to Brew It Right',
+        'hist.ref.t': 'References & Sources:',
+        'prod.title': 'Our Premium Selection',
+        'prod.loading': 'Loading our finest beans...',
+        'prod.details': 'See Description',
+        'prod.none': 'No products found. Please add products in the Admin Dashboard.',
+        'prod.add': 'Add to Cart',
+        'prod.soldout': 'Sold Out',
+        'prod.low': 'Only {n} left!',
+        'prod.nodesc': 'No description available for this product.',
+        'prod.stock': 'Stock: {n} units',
+        'prod.desc': 'Description',
+        'prod.reviews': 'Buyer Reviews',
+        'prod.seeall': 'See all reviews ({n})',
+        'prod.empty': 'No reviews yet for this product. Buy and track your order to leave the first star!',
+        'prod.empty2': 'No reviews yet for this product.',
+        'prod.shopnow': 'Shop Now',
+        'prod.featnone': 'No featured products right now.',
+        'prod.norating': 'No rating yet',
+        'brew.title': 'Brewing Steps',
+        'brew.s1.t': '1. Prepare',
+        'brew.s1.p': 'Use a 150-180ml cup. Heat water to <strong>91&ndash;96&deg;C</strong>.',
+        'brew.s2.t': '2. Tear',
+        'brew.s2.p': 'Open the outer package and tear the top of the filter along the perforation line.',
+        'brew.s3.t': '3. Hook',
+        'brew.s3.p': 'Spread the filter wings and hang them on the rim of the cup.',
+        'brew.s4.t': '4. Bloom',
+        'brew.s4.p': 'Pour 20&ndash;30ml of hot water and wait <strong>30&ndash;45 seconds</strong> for degassing.',
+        'brew.s5.t': '5. Pour',
+        'brew.s5.p': 'Pour the remaining water slowly in a circular motion. Total time: <strong>3&ndash;4 minutes</strong>.',
+        'brew.s6.t': '6. Enjoy',
+        'brew.s6.p': 'Lift the filter, stir briefly, and enjoy your coffee!',
+        'brew.tips.t': 'Pro Tips',
+        'brew.tips.1': 'Use mineral/filter water (avoid tap water).',
+        'brew.tips.2': 'Brewing too long will make the coffee bitter.',
+        'brew.tips.3': 'Brew directly over ice for <strong>Iced Coffee</strong>.',
+        'brew.avoid.t': 'Avoid This',
+        'brew.avoid.1': 'Do not use boiling water (100&deg;C) as it will ruin the aroma.',
+        'brew.avoid.2': 'Do not skip the <strong>Bloom</strong> stage.',
+        'brew.avoid.3': 'Do not store in damp places or under direct light.',
+        'brew.news.t': 'Latest Coffee News & Tips',
+        'brew.news.load': 'Fetching the latest brew news...',
+        'brew.fb.t': 'Share Your Experience',
+        'brew.fb.name': 'Your Name',
+        'brew.fb.name.ph': 'Your name or &lsquo;Anonymous&rsquo;',
+        'brew.fb.rating': 'Rating',
+        'brew.fb.text': 'Your Feedback',
+        'brew.fb.text.ph': 'What did you think?',
+        'brew.fb.btn': 'Post Review',
+        'contact.title': 'Visit Our Brew House',
+        'contact.loc.t': 'Our Location',
+        'contact.loc.p': 'Jl. Insinyur H. Juanda, Bekasi,<br>West Java, Indonesia',
+        'contact.hours.t': 'Opening Hours',
+        'contact.hours.mon': 'Monday - Saturday: 09:00 - 17:00 WIB',
+        'contact.hours.sun': 'Sunday: Closed',
+        'contact.quick.t': 'Quick Contact',
+        'contact.quick.wa': 'WhatsApp: +62 812-1909-2900',
+        'contact.quick.mail': 'Email: kreasiguna2026@gmail.com',
+        'contact.social.mail': 'Email',
+        'contact.form.t': 'Send a Message',
+        'contact.form.name': 'Full Name',
+        'contact.form.name.ph': 'Your name',
+        'contact.err.name': 'Name is required (min. 3 characters, letters only).',
+        'contact.form.email': 'Email',
+        'contact.form.email.ph': 'email@example.com',
+        'contact.err.email': 'Please enter a valid email address.',
+        'contact.form.wa': 'WhatsApp No.',
+        'contact.form.wa.ph': '0812...',
+        'contact.err.wa': 'WhatsApp number must start with 08 or 8 (max 12 digits).',
+        'contact.form.purpose': 'Purpose',
+        'contact.opt.buy': 'Purchase / Order',
+        'contact.opt.ask': 'Product Question',
+        'contact.opt.other': 'Other',
+        'contact.form.purpose2': 'Other purpose (write it yourself)',
+        'contact.form.purpose2.ph': 'e.g. Partnership, collaboration, etc',
+        'contact.err.purpose': 'Please write your purpose.',
+        'contact.form.msg': 'Message',
+        'contact.form.msg.ph': 'Write your message here...',
+        'contact.err.msg': 'Message is required (min. 10 characters).',
+        'contact.btn.email': 'Send to Email',
+        'contact.btn.wa': 'Contact via WhatsApp',
+        'contact.admin.q': 'Managing the brew house?'
     }
 };
 
@@ -99,6 +443,7 @@ function t(key) {
 }
 
 function applyLang(lang) {
+    const changed = lang !== currentLang;
     currentLang = lang;
     saveLang(lang);
     document.documentElement.lang = lang;
@@ -112,11 +457,41 @@ function applyLang(lang) {
             el.innerHTML = t(k);
         }
     });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const k = el.getAttribute('data-i18n-ph');
+        if (k && I18N[currentLang] && I18N[currentLang][k] !== undefined) {
+            el.setAttribute('placeholder', t(k));
+        }
+    });
+
+    // Konten yang di-generate JS (kartu produk, testimoni, dll) ikut diterjemahkan ulang
+    if (changed && typeof window.onLangChange === 'function') {
+        try { window.onLangChange(currentLang); } catch (e) {}
+    }
 }
 
 function toggleLang() {
     applyLang(currentLang === 'id' ? 'en' : 'id');
 }
+
+/* Dipanggil applyLang: konten yang di-generate JS (kartu produk, tombol ulasan)
+   dirender ulang supaya ikut berganti bahasa. Aman dipanggil berulang. */
+window.onLangChange = function () {
+    try {
+        const pg = document.getElementById('product-grid');
+        if (pg && pg.querySelector('.product-card')) initShop();
+        const fg = document.getElementById('featured-grid');
+        if (fg && fg.querySelector('.product-card')) renderFeaturedProducts();
+        const smb = document.getElementById('see-more-btn');
+        if (smb && smb.dataset.total && parseInt(smb.dataset.shown) < parseInt(smb.dataset.total)) {
+            smb.textContent = t('home.testi.more');
+        } else if (smb && smb.dataset.total) {
+            smb.textContent = t('home.testi.less');
+        }
+        const tg = document.getElementById('testimonials-grid');
+        if (tg && tg.querySelector('.no-reviews')) renderTestimonials();
+    } catch (e) { /* jangan sampai switch bahasa gagal karena render ulang */ }
+};
 
 function initLanguageToggle() {
     const nav = document.querySelector('nav.container');
@@ -802,7 +1177,7 @@ async function fetchProductRatings() {
 }
 function productRatingBadge(pid) {
     const e = PRODUCT_RATINGS && PRODUCT_RATINGS[pid];
-    if (!e || !e.count) return `<div class="product-rating" style="color:#bbb;">☆ Belum ada rating</div>`;
+    if (!e || !e.count) return `<div class="product-rating" style="color:#bbb;">☆ ${t('prod.norating')}</div>`;
     const avg = e.total / e.count;
     return `<div class="product-rating">${'&#9733;'.repeat(Math.round(avg))} (${avg.toFixed(1)} · ${e.count})</div>`;
 }
@@ -813,7 +1188,7 @@ async function initShop() {
     
     const products = await fetchProducts();
     if (!products || products.length === 0) {
-        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 50px;">No products found. Please add products in the Admin Dashboard.</p>';
+        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 50px;">' + t('prod.none') + '</p>';
         return;
     }
 
@@ -838,18 +1213,18 @@ async function initShop() {
                 : `<div class="product-rating" style="color:#bbb;">☆ Belum ada rating</div>`);
         const imgClass = p.name.includes('BOX') ? 'img-box' : 'img-sachet';
         const imagePath = p.image_url && p.image_url.trim() !== '' ? p.image_url : 'Images/My Product.png';
-        const desc = p.description || 'No description available for this product.';
+        const desc = p.description || t('prod.nodesc');
         
 return `
             <div class="product-card ${out ? 'out-of-stock' : ''}">
-                ${low ? `<div class="stock-urgency">Only ${p.stock} left!</div>` : ''}
+                ${low ? `<div class="stock-urgency">${t('prod.low').replace('{n}', p.stock)}</div>` : ''}
                 <img src="${imagePath}" class="${imgClass}" onerror="this.src='Images/My Product.png'" loading="lazy">
                 <h3>${p.name}</h3>
                 ${badge}
                 <div class="product-price">Rp ${parseInt(p.price).toLocaleString('id-ID')}</div>
                   <div class="card-actions">
-                    <button class="btn-details" onclick='openProductModal(${JSON.stringify(p).replace(/'/g, "'")})'>See Description</button>
-                    <button class="btn-primary w-100" onclick="addToCart('${p.id}')" ${out ? 'disabled' : ''}>${out ? 'Sold Out' : 'Add to Cart'}</button>
+                    <button class="btn-details" data-i18n="prod.details" onclick='openProductModal(${JSON.stringify(p).replace(/'/g, "'")})'>${t('prod.details')}</button>
+                    <button class="btn-primary w-100" data-i18n="${out ? 'prod.soldout' : 'prod.add'}" onclick="addToCart('${p.id}')" ${out ? 'disabled' : ''}>${out ? t('prod.soldout') : t('prod.add')}</button>
                 </div>
             </div>
         `;
@@ -2676,7 +3051,7 @@ async function renderTestimonials() {
         const items = (data || []).filter(r => (r.message || '').trim() !== '');
 
         if (error || items.length === 0) {
-            cont.innerHTML = '<p class="no-reviews" style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">Belum ada ulasan yang disetujui saat ini.</p>';
+            cont.innerHTML = '<p class="no-reviews" style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">' + t('testi.none') + '</p>';
             return;
         }
 
@@ -2790,14 +3165,14 @@ function toggleSeeMore() {
                 card.classList.add('collapsed');
             }
         });
-        seeMoreBtn.textContent = 'Lihat Semua Ulasan';
+        seeMoreBtn.textContent = t('home.testi.more');
         seeMoreBtn.dataset.shown = '6';
     } else {
         // Currently showing 6 - switch to show all
         testimonialCards.forEach(card => {
             card.classList.remove('collapsed');
         });
-        seeMoreBtn.textContent = 'Lihat Lebih Sedikit';
+        seeMoreBtn.textContent = t('home.testi.less');
         seeMoreBtn.dataset.shown = seeMoreBtn.dataset.total;
     }
 }
@@ -3177,7 +3552,7 @@ function displayNews(articles) {
                 <div class="news-body">
                     <h3>${a.title}</h3>
                     <p class="news-desc">${a.description || ''}</p>
-                    <a href="${a.url}" target="_blank" rel="noopener noreferrer">Read More &rarr;</a>
+                    <a href="${a.url}" target="_blank" rel="noopener noreferrer" data-i18n="news.read">${t('news.read')} &rarr;</a>
                 </div>
             </article>
         `;
@@ -3190,7 +3565,7 @@ async function renderFeaturedProducts() {
 initSupabase();
     const products = await fetchProducts();
     if (!products || products.length === 0) {
-        grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">Tidak ada produk unggulan saat ini.</p>';
+        grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">' + t('prod.featnone') + '</p>';
         return;
     }
     const featured = products.slice(0, 3);
@@ -3205,14 +3580,14 @@ initSupabase();
 
         return `
             <div class="product-card">
-                ${low ? `<div class="stock-urgency">Only ${p.stock} left!</div>` : ''}
+                ${low ? `<div class="stock-urgency">${t('prod.low').replace('{n}', p.stock)}</div>` : ''}
                 <img src="${imagePath}" class="${imgClass}" onerror="this.src='Images/My Product.png'" loading="lazy">
                 <h3>${p.name}</h3>
                 ${productRatingBadge(p.id)}
                 <div class="product-price">Rp ${parseInt(p.price).toLocaleString('id-ID')}</div>
                  <div class="card-actions">
-                    <button class="btn-details" onclick='openProductModal(${JSON.stringify(p).replace(/'/g, "&#39;")})'>See Description</button>
-                    <a href="products.html" class="btn-primary w-100">Shop Now</a>
+                    <button class="btn-details" data-i18n="prod.details" onclick='openProductModal(${JSON.stringify(p).replace(/'/g, "&#39;")})'>${t('prod.details')}</button>
+                    <a href="products.html" class="btn-primary w-100" data-i18n="prod.shopnow">${t('prod.shopnow')}</a>
                 </div>
             </div>
         `;
@@ -4141,7 +4516,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (menuToggle) {
         const mmDrawer = buildMobileMenu(currentName);
-        applyLang(getSavedLang());
         const setMenu = (open) => {
             menuToggle.classList.toggle('active', open);
             mmDrawer.classList.toggle('active', open);
@@ -4152,6 +4526,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         mmDrawer.querySelectorAll('.mm-item').forEach(a => a.addEventListener('click', () => setMenu(false)));
         updateCartBadge();
     }
+
+    // Terapkan bahasa tersimpan SETELAH drawer & elemen dinamis lain terpasang
+    applyLang(getSavedLang());
 
     // Initialize EmailJS globally if loaded
     if (typeof emailjs !== 'undefined') {
@@ -5234,14 +5611,14 @@ window.openProductModal = (product) => {
     if (!modal) return;
     
     const imagePath = product.image_url && product.image_url.trim() !== '' ? product.image_url : 'Images/My Product.png';
-    const desc = product.description || 'No description available for this product.';
+    const desc = product.description || t('prod.nodesc');
     const out = product.stock <= 0;
     
     document.getElementById('modal-product-img').src = imagePath;
     document.getElementById('modal-product-img').onerror = function() { this.src = 'Images/My Product.png'; };
     document.getElementById('modal-product-name').innerText = product.name;
     document.getElementById('modal-product-price').innerText = 'Rp ' + parseInt(product.price).toLocaleString('id-ID');
-    document.getElementById('modal-product-stock').innerText = out ? 'Sold Out' : 'Stock: ' + product.stock + ' units';
+    document.getElementById('modal-product-stock').innerText = out ? t('prod.soldout') : t('prod.stock').replace('{n}', product.stock);
     document.getElementById('modal-product-desc').innerText = desc;
     const revBox = document.getElementById('modal-product-reviews');
     if (revBox) {
@@ -5251,27 +5628,28 @@ window.openProductModal = (product) => {
             const rounded = Math.min(5, Math.round(e.total / e.count));
             const shown = (e.all || []).slice(0, 3);
             const seeAll = e.count > 3
-                ? `<button type="button" class="pm-see-all" onclick="openReviewsAllModal('${product.id}')">Lihat semua ulasan (${e.count})</button>`
+                ? `<button type="button" class="pm-see-all" onclick="openReviewsAllModal('${product.id}')">${t('prod.seeall').replace('{n}', e.count)}</button>`
                 : '';
-            revBox.innerHTML = `<h4><span>Ulasan Pembeli</span><span class="pm-avg"><span class="pm-stars">${'★'.repeat(rounded)}${'☆'.repeat(5 - rounded)}</span> (${avg} · ${e.count})</span></h4>` +
+            revBox.innerHTML = `<h4><span>${t('prod.reviews')}</span><span class="pm-avg"><span class="pm-stars">${'★'.repeat(rounded)}${'☆'.repeat(5 - rounded)}</span> (${avg} · ${e.count})</span></h4>` +
                 shown.map(s => {
                     const r = Math.max(0, Math.min(5, Number(s.rating) || 0));
                     return `<div class="pm-review"><div class="pm-rhead"><span class="pm-name">${s.is_anonymous ? maskAnonymousName(s.customer_name) : (s.customer_name || 'Anonymous')}</span><span class="pm-stars">${'★'.repeat(r)}${'☆'.repeat(5 - r)}</span></div><span class="pm-msg">${s.message || ''}</span></div>`;
                 }).join('') + seeAll;
         } else {
-            revBox.innerHTML = `<h4>Ulasan Pembeli</h4><p class="pm-empty">Belum ada ulasan untuk produk ini. Beli dan lacak order-mu untuk kasih bintang pertama!</p>`;
+            revBox.innerHTML = `<h4>${t('prod.reviews')}</h4><p class="pm-empty">${t('prod.empty')}</p>`;
         }
     }
     
     const addToCartBtn = document.getElementById('modal-add-to-cart');
+    addToCartBtn.setAttribute('data-i18n', out ? 'prod.soldout' : 'prod.add');
     if (out) {
         addToCartBtn.disabled = true;
-        addToCartBtn.innerText = 'Sold Out';
+        addToCartBtn.innerText = t('prod.soldout');
         addToCartBtn.style.opacity = '0.5';
         addToCartBtn.style.cursor = 'not-allowed';
     } else {
         addToCartBtn.disabled = false;
-        addToCartBtn.innerText = 'Add to Cart';
+        addToCartBtn.innerText = t('prod.add');
         addToCartBtn.style.opacity = '1';
         addToCartBtn.style.cursor = 'pointer';
         addToCartBtn.onclick = function() { addToCart(product.id); closeProductModal(); };
@@ -5302,17 +5680,19 @@ function injectProductModal() {
                     <div class="product-modal-price" id="modal-product-price"></div>
                     <div class="product-modal-stock" id="modal-product-stock"></div>
                     <div class="product-modal-description">
-                        <h4>Description</h4>
+                        <h4 data-i18n="prod.desc">Deskripsi</h4>
                         <p id="modal-product-desc"></p>
                     </div>
                     <div class="product-modal-reviews" id="modal-product-reviews"></div>
-                    <button class="btn-primary w-100" id="modal-add-to-cart">Add to Cart</button>
+                    <button class="btn-primary w-100" id="modal-add-to-cart" data-i18n="prod.add">Tambah ke Keranjang</button>
                 </div>
             </div>
         </div>
     </div>`;
     
     document.body.insertAdjacentHTML('beforeend', modalHTML);
+    // Modal disuntik setelah applyLang awal berjalan — terapkan bahasa sekarang
+    applyLang(currentLang);
 }
 
 document.addEventListener('DOMContentLoaded', injectProductModal);
@@ -5330,13 +5710,14 @@ function injectReviewsAllModal() {
         <div class="reviews-all-container" onclick="event.stopPropagation()">
             <button class="product-modal-close-btn" onclick="closeReviewsAllModal()" title="Tutup">&times;</button>
             <div class="reviews-all-head">
-                <h3>Ulasan Pembeli</h3>
+                <h3 data-i18n="prod.reviews">Ulasan Pembeli</h3>
                 <div class="reviews-all-summary" id="reviews-all-summary"></div>
             </div>
             <div class="reviews-all-list" id="reviews-all-list"></div>
         </div>
     </div>`;
     document.body.insertAdjacentHTML('beforeend', html);
+    applyLang(currentLang);
 }
 
 document.addEventListener('DOMContentLoaded', injectReviewsAllModal);
@@ -5351,12 +5732,12 @@ window.openReviewsAllModal = (productId) => {
     if (e && e.count) {
         const avg = (e.total / e.count).toFixed(1);
         const rounded = Math.min(5, Math.round(e.total / e.count));
-        summary.innerHTML = `<span class="pm-stars">${'★'.repeat(rounded)}${'☆'.repeat(5 - rounded)}</span> (${avg} · ${e.count} ulasan)`;
+        summary.innerHTML = `<span class="pm-stars">${'★'.repeat(rounded)}${'☆'.repeat(5 - rounded)}</span> (${avg} · ${e.count} ${t('prod.reviews')})`;
     } else {
         summary.innerHTML = '';
     }
     if (!all.length) {
-        list.innerHTML = `<p class="pm-empty">Belum ada ulasan untuk produk ini.</p>`;
+        list.innerHTML = `<p class="pm-empty">${t('prod.empty2')}</p>`;
     } else {
         list.innerHTML = all.map(s => {
             const r = Math.max(0, Math.min(5, Number(s.rating) || 0));

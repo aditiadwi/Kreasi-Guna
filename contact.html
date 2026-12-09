@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.0.181">
+    <link rel="stylesheet" href="style.css?v=1.0.186">
     <script type="text/javascript" src="https://unpkg.com/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
@@ -52,27 +52,27 @@
     <main>
         <section id="contact" class="contact-section">
             <div class="container">
-                <h2 class="section-header">Visit Our Brew House</h2>
+                <h2 class="section-header" data-i18n="contact.title">Kunjungi Brew House Kami</h2>
                 <div class="contact-grid">
                     <div class="contact-info">
                         <div class="contact-item">
-                            <h3>Our Location</h3>
-                            <p>Jl. Insinyur H. Juanda, Bekasi,<br>Jawa Barat, Indonesia</p>
+                            <h3 data-i18n="contact.loc.t">Lokasi Kami</h3>
+                            <p data-i18n="contact.loc.p">Jl. Insinyur H. Juanda, Bekasi,<br>Jawa Barat, Indonesia</p>
                         </div>
                         <div class="contact-item">
-                            <h3>Opening Hours</h3>
-                            <p>Monday - Saturday: 09:00 - 17:00 WIB</p>
-                            <p>Sunday: Closed</p>
+                            <h3 data-i18n="contact.hours.t">Jam Buka</h3>
+                            <p data-i18n="contact.hours.mon">Senin - Sabtu: 09:00 - 17:00 WIB</p>
+                            <p data-i18n="contact.hours.sun">Minggu: Tutup</p>
                         </div>
                         <div class="contact-item">
-                            <h3>Quick Contact</h3>
-                            <p>WhatsApp: +62 812-1909-2900</p>
-                            <p>Email: kreasiguna2026@gmail.com</p>
+                            <h3 data-i18n="contact.quick.t">Kontak Cepat</h3>
+                            <p data-i18n="contact.quick.wa">WhatsApp: +62 812-1909-2900</p>
+                            <p data-i18n="contact.quick.mail">Email: kreasiguna2026@gmail.com</p>
                         </div>
                         <div class="social-links">
                             <a href="https://instagram.com/kreasiguna" target="_blank" class="social-icon">Instagram</a>
                             <a href="https://wa.me/6281219092900" target="_blank" class="social-icon">WhatsApp</a>
-                            <a href="javascript:void(0)" onclick="handleEmailClick()" class="social-icon">Email</a>
+                            <a href="javascript:void(0)" onclick="handleEmailClick()" class="social-icon" data-i18n="contact.social.mail">Email</a>
                         </div>
                     </div>
                     <div class="contact-map">
@@ -85,44 +85,44 @@
 
                 <!-- NEW CONTACT FORM FROM WEBSITE -->
                 <div class="contact-form-container" style="max-width: 800px; margin: 80px auto 0; background: var(--white); padding: 50px; border-radius: 20px; box-shadow: var(--shadow-soft);">
-                    <h2 class="section-header" style="font-size: 2.5rem; margin-bottom: 40px;">Kirim Pesan</h2>
+                    <h2 class="section-header" style="font-size: 2.5rem; margin-bottom: 40px;" data-i18n="contact.form.t">Kirim Pesan</h2>
                     <form id="contact-form" class="form-grid" novalidate>
                         <div class="form-group">
-                            <label>Nama Lengkap</label>
-                            <input type="text" id="contact-name" placeholder="Nama Anda" required minlength="3" maxlength="30">
-                            <div class="error-message">Nama wajib diisi (min. 3 karakter, harus huruf).</div>
+                            <label data-i18n="contact.form.name">Nama Lengkap</label>
+                            <input type="text" id="contact-name" data-i18n-ph="contact.form.name.ph" placeholder="Nama Anda" required minlength="3" maxlength="30">
+                            <div class="error-message" data-i18n="contact.err.name">Nama wajib diisi (min. 3 karakter, harus huruf).</div>
                         </div>
                         <div class="form-group">
-                            <label>Email</label>
-                            <input type="email" id="contact-email" placeholder="email@contoh.com" required maxlength="100">
-                            <div class="error-message">Masukkan alamat email yang valid.</div>
+                            <label data-i18n="contact.form.email">Email</label>
+                            <input type="email" id="contact-email" data-i18n-ph="contact.form.email.ph" placeholder="email@contoh.com" required maxlength="100">
+                            <div class="error-message" data-i18n="contact.err.email">Masukkan alamat email yang valid.</div>
                         </div>
                         <div class="form-group">
-                            <label>No. WhatsApp</label>
-                            <input type="tel" id="contact-whatsapp" placeholder="0812..." required maxlength="12" inputmode="numeric">
-                            <div class="error-message">Nomor WhatsApp harus diawali 08 atau 8 (maks 12 digit).</div>
+                            <label data-i18n="contact.form.wa">No. WhatsApp</label>
+                            <input type="tel" id="contact-whatsapp" data-i18n-ph="contact.form.wa.ph" placeholder="0812..." required maxlength="12" inputmode="numeric">
+                            <div class="error-message" data-i18n="contact.err.wa">Nomor WhatsApp harus diawali 08 atau 8 (maks 12 digit).</div>
                         </div>
                         <div class="form-group">
-                            <label>Keperluan</label>
+                            <label data-i18n="contact.form.purpose">Keperluan</label>
                             <select id="contact-purpose">
-                                <option value="pembelian">Pembelian / Order</option>
-                                <option value="pertanyaan">Pertanyaan Produk</option>
-                                <option value="lainnya">Lainnya</option>
+                                <option value="pembelian" data-i18n="contact.opt.buy">Pembelian / Order</option>
+                                <option value="pertanyaan" data-i18n="contact.opt.ask">Pertanyaan Produk</option>
+                                <option value="lainnya" data-i18n="contact.opt.other">Lainnya</option>
                             </select>
                         </div>
                         <div class="form-group hidden" id="contact-purpose-custom-group">
-                            <label>Keperluan lain (tuliskan sendiri)</label>
-                            <input type="text" id="contact-purpose-custom" placeholder="Contoh: Kerjasama, mitrain, dll" maxlength="100">
-                            <div class="error-message">Silakan tuliskan keperluan Anda.</div>
+                            <label data-i18n="contact.form.purpose2">Keperluan lain (tuliskan sendiri)</label>
+                            <input type="text" id="contact-purpose-custom" data-i18n-ph="contact.form.purpose2.ph" placeholder="Contoh: Kerjasama, mitra, dll" maxlength="100">
+                            <div class="error-message" data-i18n="contact.err.purpose">Silakan tuliskan keperluan Anda.</div>
                         </div>
                         <div class="form-group" style="grid-column: span 2;">
-                            <label>Pesan</label>
-                            <textarea id="contact-message" rows="5" placeholder="Tulis pesan Anda di sini..." required maxlength="500"></textarea>
-                            <div class="error-message">Pesan wajib diisi (min. 10 karakter).</div>
+                            <label data-i18n="contact.form.msg">Pesan</label>
+                            <textarea id="contact-message" rows="5" data-i18n-ph="contact.form.msg.ph" placeholder="Tulis pesan Anda di sini..." required maxlength="500"></textarea>
+                            <div class="error-message" data-i18n="contact.err.msg">Pesan wajib diisi (min. 10 karakter).</div>
                         </div>
                         <div style="grid-column: span 2; display: flex; gap: 15px; margin-top: 10px; flex-wrap: wrap; width: 100%;">
                             <button type="submit" id="btn-submit-contact" class="btn-primary" style="flex: 1; min-width: 200px; padding: 15px; font-weight: 700; cursor: pointer; border-radius: 8px;">
-                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Kirim ke Email
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> <span data-i18n="contact.btn.email">Kirim ke Email</span>
                             </button>
                             <button type="button" id="btn-whatsapp-contact" style="flex: 1; min-width: 200px; padding: 15px; font-weight: 700; border: none; background: #25d366; color: white; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.2s;"
                                     onmouseover="this.style.backgroundColor='#20ba5a'" 
@@ -130,7 +130,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
                                     <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.06 3.973L0 16l4.104-1.076a7.863 7.863 0 0 0 3.888 1.029h.003c4.369 0 7.926-3.559 7.93-7.93a7.897 7.897 0 0 0-2.322-5.697zM7.994 14.527a6.525 6.525 0 0 1-3.309-.902l-.237-.14-2.464.647.658-2.404-.154-.245a6.525 6.525 0 0 1-1.003-3.493c0-3.603 2.94-6.541 6.544-6.541 1.748 0 3.391.681 4.63 1.92s1.919 2.882 1.919 4.63c-.004 3.605-2.943 6.544-6.545 6.544zM11.667 9.856c-.2-.101-1.181-.582-1.364-.649-.183-.067-.317-.101-.45.101-.132.202-.513.649-.629.782-.116.132-.232.148-.432.048-.201-.101-.848-.312-1.615-.997-.597-.533-1-.192-1.157-.35-.157-.158-.016-.244.084-.344.091-.09.201-.233.302-.349.101-.116.134-.194.202-.325.068-.133.034-.251-.016-.352-.05-.101-.45-1.085-.617-1.488-.162-.395-.327-.341-.45-.348-.115-.007-.247-.008-.38-.008-.133 0-.35.05-.533.251-.183.202-.699.683-.699 1.666 0 .983.717 1.933.817 2.067.101.134 1.411 2.153 3.418 3.018.478.206.851.329 1.144.422.48.152.917.13 1.263.078.385-.058 1.181-.482 1.348-.948.167-.466.167-.866.117-.948-.05-.082-.184-.132-.384-.233z"/>
                                 </svg>
-                                Hubungi via WhatsApp
+                                <span data-i18n="contact.btn.wa">Hubungi via WhatsApp</span>
                             </button>
                         </div>
                     </form>
@@ -140,7 +140,7 @@
 
         <!-- ADMIN LOGIN WRAPPER IN CONTACT FOR EASY ACCESS -->
         <section class="admin-access container" style="text-align: center; padding-bottom: 80px;">
-            <p>Managing the brew house? <a href="javascript:void(0)" onclick="loginAdmin()" style="color: var(--gold-accent); font-weight: 700;">Admin Login</a></p>
+            <p><span data-i18n="contact.admin.q">Mengelola brew house?</span> <a href="javascript:void(0)" onclick="loginAdmin()" style="color: var(--gold-accent); font-weight: 700;" data-i18n="footer.admin">Admin Login</a></p>
             
             <div id="order-history" class="admin-section hidden">
                 <h2 class="section-header">Admin: Order History</h2>
@@ -247,7 +247,7 @@
         </svg>
     </a>
 
-    <script src="app.js?v=1.0.181"></script>
+    <script src="app.js?v=1.0.186"></script>
 </body>
 </html>
 
