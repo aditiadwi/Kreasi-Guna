@@ -1176,10 +1176,26 @@ Konteks: user laporkan toggle bahasa tidak berfungsi — konten yang tadinya Ing
 - **Verifikasi**: `node --check app.js` OK; `npm run check:assets` OK (v=1.0.186, 11 halaman); skrip cek 189 kunci `ALL OK`, kamus tanpa duplikat (196 key/bahasa); tes logika `applyLang` di Node (DOM tiruan): ID → EN → ID → toggle → kunci tak dikenal, semuanya lulus.
 - **Bump cache** `v=1.0.185` → `v=1.0.186` (style.css + app.js) di 11 HTML.
 
+### **96. Catatan 14 Desember 2026 (terjemahan halaman transaksional: cart/checkout/track/account + teks JS)**
+
+Konteks: laporan user — (1) menu/footer di halaman checkout menempel ke tombol ganti bahasa, (2) halaman selain Home/About/Products/Brew/Contact belum bisa ganti bahasa. Diagnosis: toggle berfungsi di semua halaman; akar masalah murni badan halaman + string JS tanpa `data-i18n`/`t()`.
+
+- **3 fix CSS laporan lama** (`style.css`): `html { overflow-x: hidden; }` (baris ~31) biar tidak ada scroll horizontal; `@media 992px` `.checkout-container { grid-template-columns: 1fr; gap: 20px; }` (menu/footer tidak lagi berdempetan di HP); `@media 768px` `.product-modal-image img { width: auto; max-height: 30dvh; margin: 0 auto; display: block; }`.
+- **`cart.html`** badan di-`data-i18n` penuh + `<html lang="id">` (192 baris).
+- **`checkout.html`** badan di-`data-i18n`: final summary (`checkout.final`, `cart.subtotal`, `checkout.shipfee`, `cart.total`), area pembayaran (`checkout.pay.*`), mobile paybar, map modal (`checkout.map.*`).
+- **`track.html`** badan di-`data-i18n` + `<html lang="id">`: hero, form id, hint, hasil (id/tanggal/status/metode/pengiriman/total), timeline `track.tl.1-4`, panel item, struk, catatan, `track.reorder`, 3 kartu bantuan.
+- **`account.html` badan statis** di-`data-i18n` penuh: gate, sidebar, section head/sub, filter pesanan & ulasan, loading, form alamat (label + placeholder + opsi kota/provinsi baru `sel.city.*`/`sel.prov.*` yang dibungkus `<span data-i18n>` agar SVG check tidak hilang), profil, modal edit ulasan.
+- **`account.html` inline script** di-`t()`-kan total: `STATUS_STYLES.label` jadi kunci `acc.st.*`, `noteMap` jadi `acc.note.*`, timeline pakai `track.tl.1-4`, kartu pesanan/ulasan/alamat, semua modal konfirmasi (`acc.savephoto.*`, `acc.resetphoto.*`, `acc.delrev.*`, `acc.addr.del.*`), pesan error/kuota/profil (`acc.quota.*`, `acc.prof.*`, `acc.saving`, `acc.session.expired`, dll). `fmtDate` kini pakai locale mengikuti `currentLang`.
+- **Label kota/provinsi lintas bahasa** (`app.js`): + `SHIPPING_CITY_LABELS_EN`, `SHIPPING_PROVINCE_LABELS`/`_EN`, helper `shippingProvinceLabel()`; `shippingCityLabel()` kini memilih map sesuai `currentLang` — dipakai checkout/track/alamat akun.
+- **`window.renderAccountForLang()`** (di account.html, dipanggil `onLangChange`): render ulang pesanan (buka lagi detail yang sedang terbuka), ulasan, alamat, `profRender()`, sinkron label dropdown terpilih + label tombol form alamat (mode edit vs simpan).
+- **Kamus `I18N`**: +±100 kunci per bahasa (`acc.*`, `sel.*`, `cart.*`, `checkout.*`, `track.*`, `form.*`, `rate.*`, `alert.*`, `addrbook.*`, `common.*`, `confirm.*`) — kedua dict seimbang.
+- **Verifikasi**: `node --check app.js` OK; skrip cek kunci `437 keys / ALL OK`; cek inline script semua halaman OK; `npm run check:assets` OK (v=1.0.187, 11 halaman).
+- **Bump cache** `v=1.0.186` → `v=1.0.187` (style.css + app.js) di 11 HTML.
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer + nav desktop kini sama-sama Bahasa Indonesia dan ikut toggle ID/EN (#95).
-- **Lanjutan terjemahan (#95 berikutnya)**: halaman transaksional `cart`, `checkout`, `track`, `account` + `admin` belum diberi `data-i18n` (masih campur/Inggris), juga teks toast/validasi/keranjang di `app.js`.
+- **Lanjutan terjemahan**: halaman `cart`, `checkout`, `track`, `account` **sudah** di-`data-i18n` + teks JS di-`t()`-kan (#96). Yang **belum**: halaman `admin` (sidebar admin sendiri, sengaja dilewati) + teks error bawaan Supabase/exception yang masih mentah, serta `<title>` setiap halaman (belum ikut toggle bahasa).
 - Tes alur akun end-to-end di HP & desktop: login → Pesanan Saya (detail expand) → Beri Ulasan/Beli Lagi di item selesai → Ulasan (ubah/hapus) → Alamat (tambah/ubah/hapus)
 - Kalau mau lanjut lagi: bikin ulang halaman Detail Pesanan full-page dari nol (commit `9003b84` cuma jadi referensi, jangan langsung cherry-pick — harus dirapikan dulu biar nggak amburadul)
 - Cek RLS Supabase tabel `feedback`: kalau UPDATE/DELETE ditolak buat user biasa, tombol Ubah/Hapus ulasan bakal error — perlu policy khusus atau dipindah server-side

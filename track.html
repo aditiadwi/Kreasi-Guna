@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <script src="env.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Track Order | KG Smart Drip Coffee</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.0.186">
+    <link rel="stylesheet" href="style.css?v=1.0.187">
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
     <style>
         /* Feather-style SVG icons */
@@ -338,28 +338,28 @@
 
     <main class="tk-main">
         <section class="tk-hero">
-            <h1>Lacak Pesanan Anda</h1>
-            <p>Buka tautan lacak dari email pesananmu, atau masukkan ID pemesanan setelah login.</p>
+            <h1 data-i18n="track.hero.t">Lacak Pesanan Anda</h1>
+            <p data-i18n="track.hero.p">Buka tautan lacak dari email pesananmu, atau masukkan ID pemesanan setelah login.</p>
         </section>
 
         <div class="container">
             <div class="tk-search-card">
-                <label class="tk-label" for="track-id-input">ID Pemesanan <span class="req">*</span></label>
+                <label class="tk-label" for="track-id-input"><span data-i18n="track.id.label">ID Pemesanan</span> <span class="req">*</span></label>
                 <div class="tk-input-wrap">
                     <span class="tico tico-md" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-                    <input type="text" id="track-id-input" placeholder="Contoh: ORD-1792475795722" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();handleTrackOrder()}">
+                    <input type="text" id="track-id-input" placeholder="Contoh: ORD-1792475795722" data-i18n-ph="track.id.ph" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();handleTrackOrder()}">
                 </div>
-                <p class="tk-hint">ID pemesanan dapat ditemukan pada struk pembelian.</p>
+                <p class="tk-hint" data-i18n="track.hint">ID pemesanan dapat ditemukan pada struk pembelian.</p>
                 <button class="tk-search-btn" id="track-btn" onclick="handleTrackOrder()">
                     <span class="tico tico-md" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-                    <span id="track-btn-text">Lacak Pesanan</span>
+                    <span id="track-btn-text" data-i18n="track.btn">Lacak Pesanan</span>
                 </button>
             </div>
 
             <div id="recent-orders-container" class="hidden tk-recent">
                 <h4 class="tico-section">
                     <span class="tico tico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></span>
-                    Pesanan Terakhir Anda di Perangkat Ini:
+                    <span data-i18n="track.recent">Pesanan Terakhir Anda di Perangkat Ini:</span>
                 </h4>
                 <div id="recent-orders-list" class="tk-recent-list"></div>
             </div>
@@ -367,8 +367,8 @@
             <div id="track-error" class="hidden tk-error">
                 <span class="tico tico-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
                 <div>
-                    <strong>ID Pemesanan tidak ditemukan.</strong><br>
-                    <span>Silakan periksa kembali ID Anda atau hubungi kami via WhatsApp.</span>
+                    <strong data-i18n="track.err.t">ID Pemesanan tidak ditemukan.</strong><br>
+                    <span data-i18n="track.err.p">Silakan periksa kembali ID Anda atau hubungi kami via WhatsApp.</span>
                 </div>
             </div>
 
@@ -376,12 +376,12 @@
                 <div class="tk-result-head">
                     <button class="tk-back" onclick="hideTrackResult()">
                         <span class="tico tico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span>
-                        Kembali
+                        <span data-i18n="track.back">Kembali</span>
                     </button>
-                    <h3>Hasil Pelacakan Pesanan</h3>
+                    <h3 data-i18n="track.result.t">Hasil Pelacakan Pesanan</h3>
                     <button class="tk-print-btn" onclick="printTrackReceipt()">
                         <span class="tico tico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
-                        Cetak Struk
+                        <span data-i18n="track.print">Cetak Struk</span>
                     </button>
                 </div>
 
@@ -389,21 +389,21 @@
                     <div class="tk-info">
                         <img id="res-thumb" class="tk-info-thumb" src="Images/My Product.png" alt="Produk" onerror="this.src='Images/My Product.png'" loading="lazy">
                         <div class="tk-info-col">
-                            <span class="tk-k">ID Pesanan</span>
+                            <span class="tk-k" data-i18n="track.k.id">ID Pesanan</span>
                             <span class="tk-v" id="res-id">-</span>
-                            <span class="tk-k">Tanggal Pesanan</span>
+                            <span class="tk-k" data-i18n="track.k.date">Tanggal Pesanan</span>
                             <span class="tk-v" id="res-date">-</span>
                         </div>
                         <div class="tk-info-col status-col">
-                            <span class="tk-k">Status Pesanan</span>
+                            <span class="tk-k" data-i18n="track.k.status">Status Pesanan</span>
                             <span class="tk-v"><span id="res-status" class="status-badge pending">PENDING</span></span>
-                            <span class="tk-k">Metode Pembayaran</span>
+                            <span class="tk-k" data-i18n="track.k.method">Metode Pembayaran</span>
                             <span class="tk-v" id="res-method">-</span>
                         </div>
                         <div class="tk-info-col kurir-col">
-                            <span class="tk-k">Pengiriman</span>
+                            <span class="tk-k" data-i18n="track.k.delivery">Pengiriman</span>
                             <span class="tk-v" id="res-delivery">-</span>
-                            <span class="tk-k">Total Pembayaran</span>
+                            <span class="tk-k" data-i18n="track.k.total">Total Pembayaran</span>
                             <span class="tk-v" id="res-total">-</span>
                         </div>
                     </div>
@@ -415,22 +415,22 @@
                                 <div class="tk-line-bar" id="tl-bar"></div>
                                 <div class="tk-step" id="tl-1">
                                     <div class="tk-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-                                    <span class="tk-step-label">Pesanan Dibuat</span>
+                                    <span class="tk-step-label" data-i18n="track.tl.1">Pesanan Dibuat</span>
                                     <span class="tk-step-date" id="tl-d1">-</span>
                                 </div>
                                 <div class="tk-step" id="tl-2">
                                     <div class="tk-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
-                                    <span class="tk-step-label">Diproses</span>
+                                    <span class="tk-step-label" data-i18n="track.tl.2">Diproses</span>
                                     <span class="tk-step-date" id="tl-d2">-</span>
                                 </div>
                                 <div class="tk-step" id="tl-3">
                                     <div class="tk-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-                                    <span class="tk-step-label">Dikirim</span>
+                                    <span class="tk-step-label" data-i18n="track.tl.3">Dikirim</span>
                                     <span class="tk-step-date" id="tl-d3">-</span>
                                 </div>
                                 <div class="tk-step" id="tl-4">
                                     <div class="tk-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-                                    <span class="tk-step-label">Selesai</span>
+                                    <span class="tk-step-label" data-i18n="track.tl.4">Selesai</span>
                                     <span class="tk-step-date" id="tl-d4">-</span>
                                 </div>
                             </div>
@@ -440,12 +440,12 @@
 
                 <div class="tk-detail-grid">
                     <div class="tk-card tk-panel">
-                        <h4>Produk dalam Pesanan</h4>
+                        <h4 data-i18n="track.panel.items">Produk dalam Pesanan</h4>
                         <div id="res-items-list"></div>
                         <div id="res-summary" style="margin-top: 12px;"></div>
                     </div>
                     <div class="tk-card tk-panel">
-                        <h4>Alamat Pengiriman</h4>
+                        <h4 data-i18n="checkout.addr.t">Alamat Pengiriman</h4>
                         <p class="tk-addr-name" id="res-name">-</p>
                         <p class="tk-addr-line" id="res-address">-</p>
                         <p class="tk-addr-phone">
@@ -458,22 +458,22 @@
                 <div id="res-receipt-section" class="hidden tk-card tk-receipt">
                     <h4 class="tico-section">
                         <span class="tico tico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
-                        Bukti Pembayaran
+                        <span data-i18n="track.receipt.t">Bukti Pembayaran</span>
                     </h4>
                     <img id="res-receipt" src="" alt="Bukti pembayaran" onclick="window.open(this.src)" loading="lazy">
-                    <p>(Klik untuk melihat ukuran penuh)</p>
+                    <p data-i18n="track.receipt.hint">(Klik untuk melihat ukuran penuh)</p>
                 </div>
 
                 <div class="tk-note">
                     <span class="tico tico-md" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
-                    <p id="res-note">Pesanan Anda sedang diproses oleh tim kami.</p>
+                    <p id="res-note" data-i18n="track.note">Pesanan Anda sedang diproses oleh tim kami.</p>
                 </div>
 
                 <div class="tk-actions">
                     <button class="tk-act-btn" onclick="printTrackReceipt()"><span class="tico tico-md" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>Print</button>
                     <button class="tk-act-btn" onclick="trackReceiptAs('pdf', this)"><span class="tico tico-md" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>PDF</button>
                     <button class="tk-act-btn" onclick="trackReceiptAs('png', this)"><span class="tico tico-md" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>PNG</button>
-                    <button class="tk-act-btn primary" onclick="reorderTrackItems(this)" id="btn-reorder"><span class="tico tico-md" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span><span id="reorder-text">Beli Lagi</span></button>
+                    <button class="tk-act-btn primary" onclick="reorderTrackItems(this)" id="btn-reorder"><span class="tico tico-md" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span><span id="reorder-text" data-i18n="track.reorder">Beli Lagi</span></button>
                 </div>
             </div>
 
@@ -481,20 +481,20 @@
                 <div class="tk-help-item">
                     <span class="tico tico-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
                     <div>
-                        <strong>Di mana saya bisa menemukan ID pemesanan?</strong>
-                        <p>ID pemesanan tercetak pada struk pembayaran yang diterima setelah checkout.</p>
+                        <strong data-i18n="track.help.1.t">Di mana saya bisa menemukan ID pemesanan?</strong>
+                        <p data-i18n="track.help.1.p">ID pemesanan tercetak pada struk pembayaran yang diterima setelah checkout.</p>
                     </div>
                 </div>
                 <div class="tk-help-item">
                     <span class="tico tico-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
                     <div>
-                        <strong>Pesanan tidak ditemukan?</strong>
-                        <p>Pastikan ID diketik dengan benar atau hubungi kami dengan menyertakan bukti pembayaran.</p>
+                        <strong data-i18n="track.help.2.t">Pesanan tidak ditemukan?</strong>
+                        <p data-i18n="track.help.2.p">Pastikan ID diketik dengan benar atau hubungi kami dengan menyertakan bukti pembayaran.</p>
                     </div>
                 </div>
                 <a href="https://wa.me/6281219092900" target="_blank" class="tk-wa-btn">
                     <span class="tico tico-md" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-                    Hubungi Kami
+                    <span data-i18n="track.help.wa">Hubungi Kami</span>
                 </a>
             </div>
         </div>
@@ -554,7 +554,7 @@
 
     <!-- Modal rating produk terikat order disuntik oleh app.js (injectRateModal) -->
 
-    <script src="app.js?v=1.0.186"></script>
+    <script src="app.js?v=1.0.187"></script>
     <script>
         (function () {
             var wrap = document.querySelector('.tk-timeline-wrap');

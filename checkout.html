@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <script src="env.js"></script>
     <meta charset="UTF-8">
@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="style.css?v=1.0.186">
+    <link rel="stylesheet" href="style.css?v=1.0.187">
     <script type="text/javascript" src="https://unpkg.com/@emailjs/browser@4/dist/email.min.js"></script>
     <script type="text/javascript">
         (function() {
@@ -35,9 +35,11 @@
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html" data-i18n="nav.home">Beranda</a></li>
                 <li><a href="about.html" data-i18n="nav.about">Tentang Kami</a></li>
+                <li><a href="history.html" data-i18n="nav.history">Sejarah Kami</a></li>
                 <li><a href="products.html" data-i18n="nav.products">Produk</a></li>
                 <li><a href="brew.html" data-i18n="nav.brew">Panduan Brew</a></li>
                 <li><a href="contact.html" data-i18n="nav.contact">Kontak</a></li>
+                <li><a href="track.html" class="nav-special" data-i18n="nav.track">Lacak</a></li>
                 <li><a href="cart.html" class="cart-nav-icon" id="cart-nav-link">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                     <span class="cart-badge" id="cart-badge">0</span>
@@ -50,36 +52,36 @@
         <section id="checkout" class="checkout-section container">
             <div class="checkout-container">
                 <div class="cart-details">
-                    <a href="cart.html" class="checkout-back-cart">&larr; Kembali ke Keranjang</a>
-                    <h2 class="section-header">Complete Your Order</h2>
+                    <a href="cart.html" class="checkout-back-cart" data-i18n="checkout.back">&larr; Kembali ke Keranjang</a>
+                    <h2 class="section-header" data-i18n="checkout.title">Complete Your Order</h2>
                     <div class="checkout-steps" id="checkout-steps">
-                        <div class="step-item done" data-step="1"><span class="step-circle">✓</span><span>Cart</span></div>
+                        <div class="step-item done" data-step="1"><span class="step-circle">✓</span><span data-i18n="step.cart">Cart</span></div>
                         <div class="step-line done" data-line="1"></div>
-                        <div class="step-item current" data-step="2"><span class="step-circle">2</span><span>Details</span></div>
+                        <div class="step-item current" data-step="2"><span class="step-circle">2</span><span data-i18n="step.details">Details</span></div>
                         <div class="step-line" data-line="2"></div>
-                        <div class="step-item" data-step="3"><span class="step-circle">3</span><span>Pay</span></div>
+                        <div class="step-item" data-step="3"><span class="step-circle">3</span><span data-i18n="step.pay">Pay</span></div>
                     </div>
                     <div id="cart-items" class="cart-items">
-                        <p class="empty-cart-msg">Your cart is empty. <a href="products.html">Go back to shop</a>.</p>
+                        <p class="empty-cart-msg" data-i18n="checkout.empty">Your cart is empty. <a href="products.html">Go back to shop</a>.</p>
                     </div>
 
                     <form id="checkout-form" novalidate>
-                        <h3 style="margin-bottom: 16px;">Data Penerima</h3>
+                        <h3 style="margin-bottom: 16px;" data-i18n="checkout.form.t">Data Penerima</h3>
                         <div id="autofill-banner" class="hidden" style="background: rgba(224, 192, 151, 0.12); border: 1px dashed var(--latte-accent); padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: all 0.3s ease;">
                             <div style="font-size: 0.85rem; color: var(--wood-warm); font-weight: 600;">
-                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Gunakan alamat pengiriman terakhir Anda?
+                                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> <span data-i18n="checkout.autofill.q">Gunakan alamat pengiriman terakhir Anda?</span>
                             </div>
-                            <button type="button" onclick="autofillShippingProfile()" style="background: var(--latte-accent); color: white; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.75rem; cursor: pointer; transition: opacity 0.2s;" onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">
+                            <button type="button" data-i18n="checkout.autofill.btn" onclick="autofillShippingProfile()" style="background: var(--latte-accent); color: white; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.75rem; cursor: pointer; transition: opacity 0.2s;" onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">
                                 Isi Otomatis
                             </button>
                         </div>
                         <div class="form-group">
-                            <label>Nama Lengkap *</label>
+                            <label data-i18n="checkout.name">Nama Lengkap *</label>
                             <input type="text" id="customer-name" placeholder="Aditia Dwi Putra" required minlength="3">
-                            <div class="error-message">Masukkan nama lengkap (min. 3 karakter).</div>
+                            <div class="error-message" data-i18n="checkout.name.err">Masukkan nama lengkap (min. 3 karakter).</div>
                         </div>
                         <div class="form-group">
-                            <label>Nomor WhatsApp *</label>
+                            <label data-i18n="checkout.wa">Nomor WhatsApp *</label>
                             <div style="display: flex; gap: 8px;">
                                 <div id="phone-prefix" title="Indonesia" style="width: 80px; flex-shrink: 0; padding: 12px 6px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 6px; background: #fff;">
                                     <svg width="20" height="14" viewBox="0 0 20 14" style="border: 1px solid #e0e0e0; border-radius: 2px; flex-shrink: 0;" role="img" aria-label="Bendera Indonesia"><rect width="20" height="7" fill="#e70011"/><rect y="7" width="20" height="7" fill="#ffffff"/></svg>
@@ -90,96 +92,96 @@
                                     <input type="tel" id="customer-phone" placeholder="081234567890" required pattern="(08|8)[0-9]{7,10}" maxlength="12" inputmode="numeric" autocomplete="tel-national" style="padding-left: 38px;">
                                 </div>
                             </div>
-                            <div class="error-message">Nomor WhatsApp harus diawali 08 atau 8 (maks 12 digit), contoh: 081234567890.</div>
+                            <div class="error-message" data-i18n="checkout.wa.err">Nomor WhatsApp harus diawali 08 atau 8 (maks 12 digit), contoh: 081234567890.</div>
                         </div>
                         <div class="form-group">
-                            <label>Email *</label>
+                            <label data-i18n="checkout.email">Email *</label>
 <input type="email" id="customer-email" placeholder="contoh@gmail.com" required maxlength="100" autocomplete="email">
-<div class="error-message">Masukkan email yang valid (harus berakhiran @gmail.com).</div>
+<div class="error-message" data-i18n="checkout.email.err">Masukkan email yang valid (harus berakhiran @gmail.com).</div>
                         </div>
 
-                        <h3 style="margin: 28px 0 16px;">Alamat Pengiriman</h3>
+                        <h3 style="margin: 28px 0 16px;" data-i18n="checkout.addr.t">Alamat Pengiriman</h3>
                         <div class="form-group">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-                                <label style="margin: 0; padding: 0;">Alamat Lengkap *</label>
+                                <label style="margin: 0; padding: 0;" data-i18n="checkout.addr.l">Alamat Lengkap *</label>
                                 <div style="display: flex; gap: 6px;">
                                     <button type="button" id="btn-detect-location" onclick="detectUserLocationDirect()" 
                                         style="background: transparent; border: 1px solid var(--latte-accent); padding: 6px 10px; border-radius: 8px; color: var(--wood-warm); font-weight: 600; font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.3s ease; outline: none;"
                                         onmouseover="this.style.backgroundColor='var(--latte-accent)'; this.style.color='white';"
                                         onmouseout="this.style.backgroundColor='transparent'; this.style.color='var(--wood-warm)';">
-                                        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Lokasi Terkini
+                                        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="checkout.loc.now">Lokasi Terkini</span>
                                     </button>
                                     <button type="button" id="btn-open-map" onclick="detectUserLocationMap()" 
                                         style="background: transparent; border: 1px solid var(--latte-accent); padding: 6px 10px; border-radius: 8px; color: var(--wood-warm); font-weight: 600; font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.3s ease; outline: none;"
                                         onmouseover="this.style.backgroundColor='var(--latte-accent)'; this.style.color='white';"
                                         onmouseout="this.style.backgroundColor='transparent'; this.style.color='var(--wood-warm)';">
-                                        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg> Pilih di Peta
+                                        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg> <span data-i18n="checkout.loc.map">Pilih di Peta</span>
                                     </button>
                                 </div>
                             </div>
                             <textarea id="customer-address" placeholder="Jl. Contoh No. 10, Bekasi Timur" required minlength="10" maxlength="300"></textarea>
                             <div class="address-helper-row">
                                 <p id="address-helper-note">
-                                    <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> <span id="address-helper-text">Catatan: Silakan tambahkan nomor rumah/blok/RT/RW secara lengkap.</span>
+                                    <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> <span id="address-helper-text" data-i18n="checkout.addr.note">Catatan: Silakan tambahkan nomor rumah/blok/RT/RW secara lengkap.</span>
                                 </p>
                                 <span id="address-count">0/300</span>
                             </div>
-                            <div class="error-message">Masukkan alamat lengkap (min. 10 karakter).</div>
+                            <div class="error-message" data-i18n="checkout.addr.err">Masukkan alamat lengkap (min. 10 karakter).</div>
                         </div>
                         <div class="address-grid">
                             <div class="form-group">
-                                <label>Provinsi *</label>
+                                <label data-i18n="checkout.prov">Provinsi *</label>
                                 <select id="customer-province" required>
-                                    <option value="" selected disabled>Pilih provinsi</option>
+                                    <option value="" selected disabled data-i18n="checkout.prov.ph">Pilih provinsi</option>
                                     <option value="jakarta">DKI Jakarta</option>
                                     <option value="jawa-barat">Jawa Barat</option>
                                     <option value="jawa-timur">Jawa Timur</option>
                                 </select>
-                                <div class="error-message">Pilih provinsi.</div>
+                                <div class="error-message" data-i18n="checkout.prov.err">Pilih provinsi.</div>
                             </div>
                             <div class="form-group">
-                                <label>Kota / Kabupaten *</label>
+                                <label data-i18n="checkout.city">Kota / Kabupaten *</label>
                                 <select id="shipping-city" required>
-                                    <option value="" selected disabled>Pilih provinsi dulu</option>
+                                    <option value="" selected disabled data-i18n="checkout.city.ph">Pilih provinsi dulu</option>
                                 </select>
-                                <div class="error-message">Pilih kota/kabupaten.</div>
+                                <div class="error-message" data-i18n="checkout.city.err">Pilih kota/kabupaten.</div>
                             </div>
                             <div class="form-group">
-                                <label>Kode Pos *</label>
+                                <label data-i18n="checkout.zip">Kode Pos *</label>
                                 <input type="text" id="customer-postal-code" placeholder="17113" required pattern="[0-9]{5}" maxlength="5" inputmode="numeric">
-                                <div class="error-message">Kode pos 5 digit.</div>
+                                <div class="error-message" data-i18n="checkout.zip.err">Kode pos 5 digit.</div>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Layanan Pengiriman *</label>
+                            <label data-i18n="checkout.ship">Layanan Pengiriman *</label>
                             <select id="delivery-service" required>
-                                <option value="reg" selected>Regular (J&T / JNE) &mdash; Rp 15.000</option>
-                                <option value="sameday">GoSend Same Day &mdash; Rp 25.000</option>
-                                <option value="instant">GoSend Instant &mdash; Rp 45.000</option>
+                                <option value="reg" selected data-i18n="checkout.ship.reg">Regular (J&amp;T / JNE) &mdash; Rp 15.000</option>
+                                <option value="sameday" data-i18n="checkout.ship.sameday">GoSend Same Day &mdash; Rp 25.000</option>
+                                <option value="instant" data-i18n="checkout.ship.instant">GoSend Instant &mdash; Rp 45.000</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Catatan untuk Penjual (Opsional)</label>
-                            <textarea id="order-note" placeholder="Contoh: Extra bubble wrap..." maxlength="200"></textarea>
+                            <label data-i18n="checkout.note">Catatan untuk Penjual (Opsional)</label>
+                            <textarea id="order-note" placeholder="Contoh: Extra bubble wrap..." maxlength="200" data-i18n-ph="checkout.note.ph"></textarea>
                         </div>
                         <div class="form-group" style="margin-bottom: 2px;">
-                            <button type="button" id="save-address-btn" class="btn-save-address" style="font-size: 0.92rem; padding: 11px 16px;" onclick="checkoutSaveAddress(this)">Simpan alamat ini untuk pesanan berikutnya</button>
+                            <button type="button" id="save-address-btn" class="btn-save-address" data-i18n="checkout.saveaddr" style="font-size: 0.92rem; padding: 11px 16px;" onclick="checkoutSaveAddress(this)">Simpan alamat ini untuk pesanan berikutnya</button>
                         </div>
                     </form>
                 </div>
 
                 <div class="order-summary">
-                    <h3>Final Summary</h3>
+                    <h3 data-i18n="checkout.final">Final Summary</h3>
                     <div class="summary-line">
-                        <span>Subtotal</span>
+                        <span data-i18n="cart.subtotal">Subtotal</span>
                         <span id="subtotal">Rp 0</span>
                     </div>
                     <div class="summary-line">
-                        <span>Shipping Fee</span>
+                        <span data-i18n="checkout.shipfee">Shipping Fee</span>
                         <span id="shipping-fee">Rp 0</span>
                     </div>
                     <div class="summary-line total">
-                        <span>Total</span>
+                        <span data-i18n="cart.total">Total</span>
                         <span id="grand-total">Rp 0</span>
                     </div>
 
@@ -191,37 +193,37 @@
                         <div id="qrcode-container" class="qrcode-container">
                             <div id="qrcode"></div>
                         </div>
-                        <p class="payment-instruction">Scan with your Gojek / GoPay app.</p>
+                        <p class="payment-instruction" data-i18n="checkout.pay.scan">Scan with your Gojek / GoPay app.</p>
                         <div class="form-group">
-                            <label>Payment Method</label>
+                            <label data-i18n="checkout.pay.method">Payment Method</label>
                             <select id="payment-method">
                                 <option value="gopay">GoPay</option>
                                 <option value="qris">QRIS</option>
-                                <option value="transfer">Bank Transfer</option>
+                                <option value="transfer" data-i18n="checkout.pay.transfer">Bank Transfer</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Upload Payment Proof</label>
+                            <label data-i18n="checkout.pay.proof">Upload Payment Proof</label>
                             <div class="file-upload-box" id="receipt-upload-box">
                                 <input type="file" id="payment-receipt" accept="image/*">
                                 <button type="button" class="btn-file-pick" onclick="document.getElementById('payment-receipt').click()">
                                     <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                                    Pilih File
+                                    <span data-i18n="checkout.pay.pick">Pilih File</span>
                                 </button>
-                                <span class="file-upload-name" id="receipt-file-name">Belum ada file dipilih</span>
+                                <span class="file-upload-name" id="receipt-file-name" data-i18n="checkout.pay.nofile">Belum ada file dipilih</span>
                             </div>
                         </div>
-                        <button id="btn-place-order" class="btn-primary w-100" onclick="handlePlaceOrder()">Submit Payment & Order</button>
+                        <button id="btn-place-order" class="btn-primary w-100" data-i18n="checkout.pay.submit" onclick="handlePlaceOrder()">Submit Payment & Order</button>
                     </div>
-                    <button type="button" id="btn-checkout" class="btn-primary w-100" onclick="handleProceedToPayment()">Lanjut ke Pembayaran &rarr;</button>
+                    <button type="button" id="btn-checkout" class="btn-primary w-100" data-i18n="checkout.proceed" onclick="handleProceedToPayment()">Lanjut ke Pembayaran &rarr;</button>
                 </div>
             </div>
         </section>
 
         <!-- Bar total fixed khusus HP -->
         <div id="mobile-paybar">
-            <div class="mobile-bar-total"><small>Total</small><span id="mobile-bar-total">Rp 0</span></div>
-            <button type="button" class="btn-primary" onclick="handleProceedToPayment()">Lanjut ke Pembayaran &rarr;</button>
+            <div class="mobile-bar-total"><small data-i18n="cart.total">Total</small><span id="mobile-bar-total">Rp 0</span></div>
+            <button type="button" class="btn-primary" data-i18n="checkout.proceed" onclick="handleProceedToPayment()">Lanjut ke Pembayaran &rarr;</button>
         </div>
     </main>
 
@@ -280,21 +282,21 @@
         <div style="background: white; width: 100%; max-width: 600px; border-radius: 16px; padding: 20px; box-shadow: var(--shadow-bold); position: relative; display: flex; flex-direction: column; gap: 15px;">
             <button type="button" id="btn-close-map" style="position: absolute; top: 15px; right: 15px; background: #eee; border: none; font-size: 1.2rem; cursor: pointer; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background 0.2s; z-index: 10;">&times;</button>
             <h3 style="margin-top: 0; font-family: 'Montserrat', sans-serif; color: var(--coffee-dark); display: flex; align-items: center; gap: 8px;">
-                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Geser Pin ke Rumah Anda
+                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="checkout.map.t">Geser Pin ke Rumah Anda</span>
             </h3>
-            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0; line-height: 1.4;">
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0; line-height: 1.4;" data-i18n="checkout.map.sub">
                 Geser peta atau seret pin merah tepat ke lokasi rumah Anda agar alamat kurir akurat.
             </p>
             
             <!-- Pencarian Alamat ala Gojek -->
             <div style="display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 1000;">
                 <div style="display: flex; gap: 8px;">
-                    <input type="text" id="map-search-input" placeholder="Cari nama jalan, perumahan, atau gedung..." 
+                    <input type="text" id="map-search-input" placeholder="Cari nama jalan, perumahan, atau gedung..." data-i18n-ph="checkout.map.search.ph"
                            style="flex-grow: 1; padding: 10px 12px; border: 1px solid var(--border-light); border-radius: 8px; font-size: 0.85rem; outline: none; transition: border-color 0.2s;"
                            onfocus="this.style.borderColor='var(--wood-warm)'"
                            onblur="this.style.borderColor='var(--border-light)'">
                     <button type="button" id="btn-map-search" style="padding: 10px 16px; border-radius: 8px; border: none; background: var(--wood-warm); color: white; font-weight: 600; cursor: pointer; font-size: 0.85rem; transition: background 0.2s; white-space: nowrap;">
-                        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Cari
+                        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> <span data-i18n="checkout.map.search">Cari</span>
                     </button>
                 </div>
                 <div id="map-search-results" style="display: none; position: absolute; top: 100%; left: 0; width: 100%; max-height: 180px; overflow-y: auto; background: white; border: 1px solid var(--border-light); border-radius: 8px; box-shadow: var(--shadow-bold); z-index: 1010; margin-top: 4px;"></div>
@@ -304,22 +306,22 @@
             
             <!-- Detail Rumah / Blok ala Gojek -->
             <div style="display: flex; flex-direction: column; gap: 6px; margin-top: -5px;">
-                <label style="font-size: 0.78rem; font-weight: 600; color: var(--coffee-dark);">Detail Nomor Rumah / Blok / RT-RW (Opsional):</label>
-                <input type="text" id="map-detail-input" placeholder="Contoh: Blok H3 No. 22, RT 02/RW 05" 
+                <label style="font-size: 0.78rem; font-weight: 600; color: var(--coffee-dark);" data-i18n="checkout.map.detail">Detail Nomor Rumah / Blok / RT-RW (Opsional):</label>
+                <input type="text" id="map-detail-input" placeholder="Contoh: Blok H3 No. 22, RT 02/RW 05" data-i18n-ph="checkout.map.detail.ph"
                        style="padding: 10px 12px; border: 1px solid var(--border-light); border-radius: 8px; font-size: 0.85rem; outline: none; transition: border-color 0.2s;"
                        onfocus="this.style.borderColor='var(--wood-warm)'"
                        onblur="this.style.borderColor='var(--border-light)'">
             </div>
 
             <div style="display: flex; justify-content: flex-end; gap: 10px;">
-                <button type="button" id="btn-cancel-map" style="padding: 10px 20px; border-radius: 8px; border: 1px solid #ccc; background: white; cursor: pointer; font-weight: 600; font-size: 0.9rem;">Batal</button>
-                <button type="button" id="btn-confirm-map" style="padding: 10px 20px; border-radius: 8px; border: none; background: var(--wood-warm); color: white; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: background 0.2s;">Gunakan Lokasi Ini</button>
+                <button type="button" id="btn-cancel-map" data-i18n="common.cancel" style="padding: 10px 20px; border-radius: 8px; border: 1px solid #ccc; background: white; cursor: pointer; font-weight: 600; font-size: 0.9rem;">Batal</button>
+                <button type="button" id="btn-confirm-map" data-i18n="checkout.map.use" style="padding: 10px 20px; border-radius: 8px; border: none; background: var(--wood-warm); color: white; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: background 0.2s;">Gunakan Lokasi Ini</button>
             </div>
         </div>
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="app.js?v=1.0.186"></script>
+    <script src="app.js?v=1.0.187"></script>
 </body>
 </html>
 

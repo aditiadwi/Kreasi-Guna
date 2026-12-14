@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Akun Saya | KG Smart Drip Coffee</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.0.186">
+    <link rel="stylesheet" href="style.css?v=1.0.187">
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -43,10 +43,10 @@
         <div id="account-gate" class="acc-gate hidden">
             <div class="acc-gate-card">
                 <div class="acc-gate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-                <h1>Masuk ke Akunmu</h1>
-                <p>Login untuk melihat pesanan, ulasan, dan alamat pengirimanmu.</p>
-                <button class="btn-primary" onclick="handleGoogleLogin()">Masuk dengan Google</button>
-                <a href="index.html" class="acc-gate-back">&larr; Kembali ke Beranda</a>
+                <h1 data-i18n="acc.gate.t">Masuk ke Akunmu</h1>
+                <p data-i18n="acc.gate.p">Login untuk melihat pesanan, ulasan, dan alamat pengirimanmu.</p>
+                <button class="btn-primary" data-i18n="acc.gate.btn" onclick="handleGoogleLogin()">Masuk dengan Google</button>
+                <a href="index.html" class="acc-gate-back" data-i18n="acc.gate.back">&larr; Kembali ke Beranda</a>
             </div>
         </div>
 
@@ -61,11 +61,11 @@
                     </div>
                 </div>
                 <nav class="acc-menu">
-<button class="acc-menu-btn active" data-section="orders" onclick="switchAccountSection('orders', this)"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> <span>Pesanan Saya</span></button>
-                    <button class="acc-menu-btn" data-section="reviews" onclick="switchAccountSection('reviews', this)"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span> <span>Ulasan Saya</span></button>
-                    <button class="acc-menu-btn" data-section="addresses" onclick="switchAccountSection('addresses', this)"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span> <span>Alamat Pengiriman</span></button>
-                    <button class="acc-menu-btn" data-section="profile" onclick="switchAccountSection('profile', this)"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> <span>Profil Saya</span></button>
-                    <button class="acc-menu-btn acc-logout" onclick="handleLogout()"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span> <span>Keluar</span></button>
+<button class="acc-menu-btn active" data-section="orders" onclick="switchAccountSection('orders', this)"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> <span data-i18n="acc.menu.orders">Pesanan Saya</span></button>
+                    <button class="acc-menu-btn" data-section="reviews" onclick="switchAccountSection('reviews', this)"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span> <span data-i18n="acc.menu.reviews">Ulasan Saya</span></button>
+                    <button class="acc-menu-btn" data-section="addresses" onclick="switchAccountSection('addresses', this)"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span> <span data-i18n="acc.menu.addr">Alamat Pengiriman</span></button>
+                    <button class="acc-menu-btn" data-section="profile" onclick="switchAccountSection('profile', this)"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> <span data-i18n="acc.menu.profile">Profil Saya</span></button>
+                    <button class="acc-menu-btn acc-logout" onclick="handleLogout()"><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span> <span data-i18n="acc.menu.logout">Keluar</span></button>
                 </nav>
             </aside>
 
@@ -73,121 +73,121 @@
                 <!-- ============ PESANAN SAYA ============ -->
                 <section id="section-orders" class="acc-section">
                     <div class="acc-section-head">
-                        <h2><span class="acc-ico acc-ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> Pesanan Saya</h2>
-                        <span class="acc-section-sub">Riwayat semua pesananmu di sini.</span>
+                        <h2><span class="acc-ico acc-ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> <span data-i18n="acc.sec.orders.t">Pesanan Saya</span></h2>
+                        <span class="acc-section-sub" data-i18n="acc.sec.orders.sub">Riwayat semua pesananmu di sini.</span>
                     </div>
                     <div class="acc-filter-bar hidden" id="orders-filter">
-                        <button class="acc-filter-btn active" data-filter="all" onclick="filterOrders('all', this)">Semua <span class="acc-filter-count" data-count="all">0</span></button>
-                        <button class="acc-filter-btn" data-filter="PENDING" onclick="filterOrders('PENDING', this)">Menunggu <span class="acc-filter-count" data-count="PENDING">0</span></button>
-                        <button class="acc-filter-btn" data-filter="PROCESSING" onclick="filterOrders('PROCESSING', this)">Diproses <span class="acc-filter-count" data-count="PROCESSING">0</span></button>
-                        <button class="acc-filter-btn" data-filter="SHIPPED" onclick="filterOrders('SHIPPED', this)">Dikirim <span class="acc-filter-count" data-count="SHIPPED">0</span></button>
-                        <button class="acc-filter-btn" data-filter="COMPLETED" onclick="filterOrders('COMPLETED', this)">Selesai <span class="acc-filter-count" data-count="COMPLETED">0</span></button>
-                        <button class="acc-filter-btn" data-filter="CANCELLED" onclick="filterOrders('CANCELLED', this)">Dibatalkan <span class="acc-filter-count" data-count="CANCELLED">0</span></button>
+                        <button class="acc-filter-btn active" data-filter="all" onclick="filterOrders('all', this)"><span data-i18n="acc.f.all">Semua</span> <span class="acc-filter-count" data-count="all">0</span></button>
+                        <button class="acc-filter-btn" data-filter="PENDING" onclick="filterOrders('PENDING', this)"><span data-i18n="acc.f.pending">Menunggu</span> <span class="acc-filter-count" data-count="PENDING">0</span></button>
+                        <button class="acc-filter-btn" data-filter="PROCESSING" onclick="filterOrders('PROCESSING', this)"><span data-i18n="acc.f.processing">Diproses</span> <span class="acc-filter-count" data-count="PROCESSING">0</span></button>
+                        <button class="acc-filter-btn" data-filter="SHIPPED" onclick="filterOrders('SHIPPED', this)"><span data-i18n="acc.f.shipped">Dikirim</span> <span class="acc-filter-count" data-count="SHIPPED">0</span></button>
+                        <button class="acc-filter-btn" data-filter="COMPLETED" onclick="filterOrders('COMPLETED', this)"><span data-i18n="acc.f.completed">Selesai</span> <span class="acc-filter-count" data-count="COMPLETED">0</span></button>
+                        <button class="acc-filter-btn" data-filter="CANCELLED" onclick="filterOrders('CANCELLED', this)"><span data-i18n="acc.f.cancelled">Dibatalkan</span> <span class="acc-filter-count" data-count="CANCELLED">0</span></button>
                     </div>
                     <div id="orders-list">
-                        <div class="acc-loading">Memuat pesanan&hellip;</div>
+                        <div class="acc-loading" data-i18n="acc.loading.orders">Memuat pesanan&hellip;</div>
                     </div>
                 </section>
 
                 <!-- ============ ULASAN SAYA ============ -->
                 <section id="section-reviews" class="acc-section hidden">
                     <div class="acc-section-head">
-                        <h2><span class="acc-ico acc-ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span> Ulasan Saya</h2>
-                        <span class="acc-section-sub">Bintang & komentar yang pernah kamu berikan.</span>
+                        <h2><span class="acc-ico acc-ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span> <span data-i18n="acc.sec.reviews.t">Ulasan Saya</span></h2>
+                        <span class="acc-section-sub" data-i18n="acc.sec.reviews.sub">Bintang & komentar yang pernah kamu berikan.</span>
                     </div>
                     <div class="acc-filter-bar hidden" id="reviews-filter">
-                        <button class="acc-filter-btn active" data-filter="all" onclick="filterReviews('all', this)">Semua <span class="acc-filter-count" data-count="all">0</span></button>
-                        <button class="acc-filter-btn" data-filter="rated" onclick="filterReviews('rated', this)">Sudah Dibintangi <span class="acc-filter-count" data-count="rated">0</span></button>
-                        <button class="acc-filter-btn" data-filter="unrated" onclick="filterReviews('unrated', this)">Belum Dibintangi <span class="acc-filter-count" data-count="unrated">0</span></button>
+                        <button class="acc-filter-btn active" data-filter="all" onclick="filterReviews('all', this)"><span data-i18n="acc.f.all">Semua</span> <span class="acc-filter-count" data-count="all">0</span></button>
+                        <button class="acc-filter-btn" data-filter="rated" onclick="filterReviews('rated', this)"><span data-i18n="acc.f.rated">Sudah Dibintangi</span> <span class="acc-filter-count" data-count="rated">0</span></button>
+                        <button class="acc-filter-btn" data-filter="unrated" onclick="filterReviews('unrated', this)"><span data-i18n="acc.f.unrated">Belum Dibintangi</span> <span class="acc-filter-count" data-count="unrated">0</span></button>
                     </div>
                     <div id="reviews-list">
-                        <div class="acc-loading">Memuat ulasan&hellip;</div>
+                        <div class="acc-loading" data-i18n="acc.loading.reviews">Memuat ulasan&hellip;</div>
                     </div>
                 </section>
 
                 <!-- ============ ALAMAT PENGIRIMAN ============ -->
                 <section id="section-addresses" class="acc-section hidden">
                     <div class="acc-section-head">
-                        <h2><span class="acc-ico acc-ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span> Alamat Pengiriman</h2>
-                        <span class="acc-section-sub">Daftar alamat tersimpan <small>(maks. 3)</small> &mdash; checkout jadi lebih cepat.</span>
+                        <h2><span class="acc-ico acc-ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span> <span data-i18n="acc.sec.addr.t">Alamat Pengiriman</span></h2>
+                        <span class="acc-section-sub" data-i18n="acc.sec.addr.sub">Daftar alamat tersimpan <small>(maks. 3)</small> &mdash; checkout jadi lebih cepat.</span>
                     </div>
 
-                    <div id="address-list"><div class="acc-loading">Memuat alamat&hellip;</div></div>
+                    <div id="address-list"><div class="acc-loading" data-i18n="acc.loading.addr">Memuat alamat&hellip;</div></div>
 
-                    <button type="button" class="acc-btn-ghost" id="btn-toggle-addr-form" onclick="toggleAddrForm()">+ Tambah Alamat Baru</button>
+                    <button type="button" class="acc-btn-ghost" id="btn-toggle-addr-form" onclick="toggleAddrForm()" data-i18n="acc.addr.add">+ Tambah Alamat Baru</button>
 
                     <form id="acc-addr-form" class="acc-addr-form hidden" novalidate onsubmit="return accSaveAddress(event)">
                         <input type="hidden" id="acc-addr-edit-index" value="-1">
                         <div class="acc-form-row">
                             <label class="acc-field">
-                                <span>Nama Penerima</span>
-                                <input type="text" id="acc-addr-name" placeholder="Nama lengkap" maxlength="30" required>
+                                <span data-i18n="acc.f.name">Nama Penerima</span>
+                                <input type="text" id="acc-addr-name" placeholder="Nama lengkap" data-i18n-ph="acc.ph.name" maxlength="30" required>
                             </label>
                             <label class="acc-field">
-                                <span>Nomor WhatsApp</span>
+                                <span data-i18n="acc.f.wa">Nomor WhatsApp</span>
                                 <input type="tel" id="acc-addr-phone" placeholder="08xxxxxxxxxx" maxlength="12" inputmode="numeric" required>
                             </label>
                         </div>
                         <div class="acc-form-row">
                             <label class="acc-field">
-                                <span>Kelurahan <span class="req">*</span></span>
-                                <input type="text" id="acc-addr-kelurahan" placeholder="Nama kelurahan/desa" maxlength="80" required>
+                                <span><span data-i18n="acc.f.kel">Kelurahan</span> <span class="req">*</span></span>
+                                <input type="text" id="acc-addr-kelurahan" placeholder="Nama kelurahan/desa" data-i18n-ph="acc.ph.kel" maxlength="80" required>
                             </label>
                             <label class="acc-field">
-                                <span>Kecamatan <span class="req">*</span></span>
-                                <input type="text" id="acc-addr-kecamatan" placeholder="Nama kecamatan" maxlength="80" required>
+                                <span><span data-i18n="acc.f.kec">Kecamatan</span> <span class="req">*</span></span>
+                                <input type="text" id="acc-addr-kecamatan" placeholder="Nama kecamatan" data-i18n-ph="acc.ph.kec" maxlength="80" required>
                             </label>
                         </div>
                         <div class="acc-form-row">
                             <label class="acc-field">
-                                <span>Kota / Kabupaten <span class="req">*</span></span>
-                                <div class="acc-sel" id="acc-addr-city" data-label="Pilih kota/kabupaten">
+                                <span><span data-i18n="acc.f.city">Kota / Kabupaten</span> <span class="req">*</span></span>
+                                <div class="acc-sel" id="acc-addr-city" data-label="Pilih kota/kabupaten" data-label-key="acc.ph.city">
                                     <input type="hidden" id="acc-addr-city-val" value="">
                                     <button type="button" class="acc-sel-btn" onclick="toggleAccSel(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAccSel(this)}">
-                                        <span class="acc-sel-val placeholder">Pilih kota/kabupaten</span>
+                                        <span class="acc-sel-val placeholder" data-i18n="acc.ph.city">Pilih kota/kabupaten</span>
                                         <svg class="acc-sel-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                                     </button>
                                     <ul class="acc-sel-menu" role="listbox">
-                                        <li class="acc-sel-opt" role="option" data-val="jakarta-pusat" data-prov="jakarta" onclick="pickAccSel(this)">Jakarta Pusat <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
-                                        <li class="acc-sel-opt" role="option" data-val="jakarta-selatan" data-prov="jakarta" onclick="pickAccSel(this)">Jakarta Selatan <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
-                                        <li class="acc-sel-opt" role="option" data-val="jakarta-timur" data-prov="jakarta" onclick="pickAccSel(this)">Jakarta Timur <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
-                                        <li class="acc-sel-opt" role="option" data-val="jakarta-barat" data-prov="jakarta" onclick="pickAccSel(this)">Jakarta Barat <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
-                                        <li class="acc-sel-opt" role="option" data-val="jakarta-utara" data-prov="jakarta" onclick="pickAccSel(this)">Jakarta Utara <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
-                                        <li class="acc-sel-opt" role="option" data-val="kota-bekasi" data-prov="jawa-barat" onclick="pickAccSel(this)">Kota Bekasi <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
-                                        <li class="acc-sel-opt" role="option" data-val="kab-bekasi" data-prov="jawa-barat" onclick="pickAccSel(this)">Kabupaten Bekasi <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
-                                        <li class="acc-sel-opt" role="option" data-val="kota-bandung" data-prov="jawa-barat" onclick="pickAccSel(this)">Kota Bandung <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
-                                        <li class="acc-sel-opt" role="option" data-val="kab-bandung" data-prov="jawa-barat" onclick="pickAccSel(this)">Kabupaten Bandung <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
-                                        <li class="acc-sel-opt" role="option" data-val="kota-surabaya" data-prov="jawa-timur" onclick="pickAccSel(this)">Kota Surabaya <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                                        <li class="acc-sel-opt" role="option" data-val="jakarta-pusat" data-prov="jakarta" onclick="pickAccSel(this)"><span data-i18n="sel.city.jakarta-pusat">Jakarta Pusat</span> <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                                        <li class="acc-sel-opt" role="option" data-val="jakarta-selatan" data-prov="jakarta" onclick="pickAccSel(this)"><span data-i18n="sel.city.jakarta-selatan">Jakarta Selatan</span> <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                                        <li class="acc-sel-opt" role="option" data-val="jakarta-timur" data-prov="jakarta" onclick="pickAccSel(this)"><span data-i18n="sel.city.jakarta-timur">Jakarta Timur</span> <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                                        <li class="acc-sel-opt" role="option" data-val="jakarta-barat" data-prov="jakarta" onclick="pickAccSel(this)"><span data-i18n="sel.city.jakarta-barat">Jakarta Barat</span> <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                                        <li class="acc-sel-opt" role="option" data-val="jakarta-utara" data-prov="jakarta" onclick="pickAccSel(this)"><span data-i18n="sel.city.jakarta-utara">Jakarta Utara</span> <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                                        <li class="acc-sel-opt" role="option" data-val="kota-bekasi" data-prov="jawa-barat" onclick="pickAccSel(this)"><span data-i18n="sel.city.kota-bekasi">Kota Bekasi</span> <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                                        <li class="acc-sel-opt" role="option" data-val="kab-bekasi" data-prov="jawa-barat" onclick="pickAccSel(this)"><span data-i18n="sel.city.kab-bekasi">Kabupaten Bekasi</span> <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                                        <li class="acc-sel-opt" role="option" data-val="kota-bandung" data-prov="jawa-barat" onclick="pickAccSel(this)"><span data-i18n="sel.city.kota-bandung">Kota Bandung</span> <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                                        <li class="acc-sel-opt" role="option" data-val="kab-bandung" data-prov="jawa-barat" onclick="pickAccSel(this)"><span data-i18n="sel.city.kab-bandung">Kabupaten Bandung</span> <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                                        <li class="acc-sel-opt" role="option" data-val="kota-surabaya" data-prov="jawa-timur" onclick="pickAccSel(this)"><span data-i18n="sel.city.kota-surabaya">Kota Surabaya</span> <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
                                     </ul>
                                 </div>
                             </label>
                             <label class="acc-field">
-                                <span>Provinsi <span class="req">*</span></span>
+                                <span><span data-i18n="acc.f.prov">Provinsi</span> <span class="req">*</span></span>
                                 <div class="acc-sel" id="acc-addr-province" data-label="Pilih provinsi">
                                     <input type="hidden" id="acc-addr-province-val" value="">
                                     <button type="button" class="acc-sel-btn" onclick="toggleAccSel(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAccSel(this)}">
-                                        <span class="acc-sel-val placeholder">Pilih provinsi</span>
+                                        <span class="acc-sel-val placeholder" data-i18n="acc.ph.prov">Pilih provinsi</span>
                                         <svg class="acc-sel-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                                     </button>
                                     <ul class="acc-sel-menu" role="listbox">
-                                        <li class="acc-sel-opt" role="option" data-val="jakarta" onclick="pickAccSel(this)">DKI Jakarta <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
-                                        <li class="acc-sel-opt" role="option" data-val="jawa-barat" onclick="pickAccSel(this)">Jawa Barat <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
-                                        <li class="acc-sel-opt" role="option" data-val="jawa-timur" onclick="pickAccSel(this)">Jawa Timur <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                                        <li class="acc-sel-opt" role="option" data-val="jakarta" onclick="pickAccSel(this)"><span data-i18n="sel.prov.jakarta">DKI Jakarta</span> <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                                        <li class="acc-sel-opt" role="option" data-val="jawa-barat" onclick="pickAccSel(this)"><span data-i18n="sel.prov.jawa-barat">Jawa Barat</span> <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                                        <li class="acc-sel-opt" role="option" data-val="jawa-timur" onclick="pickAccSel(this)"><span data-i18n="sel.prov.jawa-timur">Jawa Timur</span> <svg class="acc-sel-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
                                     </ul>
                                 </div>
                             </label>
                         </div>
                         <label class="acc-field">
-                            <span>Kode Pos <span class="req">*</span></span>
+                            <span><span data-i18n="acc.f.zip">Kode Pos</span> <span class="req">*</span></span>
                             <input type="text" id="acc-addr-postal" placeholder="12345" maxlength="5" inputmode="numeric" required>
                         </label>
                         <label class="acc-field">
-                            <span>Alamat Lengkap (Jalan &amp; Nomor Rumah) <span class="req">*</span></span>
-                            <textarea id="acc-addr-address" placeholder="Jl. Contoh No. 10, RT 002/RW 005" rows="3" maxlength="300" required></textarea>
+                            <span><span data-i18n="acc.f.addr">Alamat Lengkap (Jalan &amp; Nomor Rumah)</span> <span class="req">*</span></span>
+                            <textarea id="acc-addr-address" placeholder="Jl. Contoh No. 10, RT 002/RW 005" data-i18n-ph="acc.ph.addr" rows="3" maxlength="300" required></textarea>
                         </label>
                         <div class="acc-form-actions">
-                            <button type="submit" class="btn-primary" id="btn-acc-addr-save">Simpan Alamat</button>
-                            <button type="button" class="acc-btn-ghost" onclick="resetAddrForm()">Batal</button>
+                            <button type="submit" class="btn-primary" id="btn-acc-addr-save" data-i18n="acc.btn.save">Simpan Alamat</button>
+                            <button type="button" class="acc-btn-ghost" onclick="resetAddrForm()" data-i18n="common.cancel">Batal</button>
                         </div>
                     </form>
                 </section>
@@ -195,40 +195,40 @@
                 <!-- ============ PROFIL SAYA ============ -->
                 <section id="section-profile" class="acc-section hidden">
                     <div class="acc-section-head">
-                        <h2><span class="acc-ico acc-ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Profil Saya</h2>
-                        <span class="acc-section-sub">Ubah nama tampilan &amp; foto profilmu.</span>
+                        <h2><span class="acc-ico acc-ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> <span data-i18n="acc.sec.profile.t">Profil Saya</span></h2>
+                        <span class="acc-section-sub" data-i18n="acc.sec.profile.sub">Ubah nama tampilan &amp; foto profilmu.</span>
                     </div>
 
                     <div id="prof-unavailable" class="acc-empty hidden">
                         <div class="acc-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-                        <p>Fitur edit profil belum aktif. Jalankan migrasi <code>supabase/profiles.sql</code> di Supabase SQL Editor dulu.</p>
+                        <p data-i18n="acc.prof.unavail">Fitur edit profil belum aktif. Jalankan migrasi <code>supabase/profiles.sql</code> di Supabase SQL Editor dulu.</p>
                     </div>
 
                     <form id="prof-form" class="acc-prof-form hidden" novalidate onsubmit="return saveProfile(event)">
                         <div class="acc-prof-top">
                             <div class="acc-prof-avatar" id="prof-avatar-preview"></div>
-                            <button type="button" class="acc-prof-edit-btn" onclick="profPickFile()">Ubah Foto</button>
+                            <button type="button" class="acc-prof-edit-btn" onclick="profPickFile()" data-i18n="acc.prof.change">Ubah Foto</button>
                             <div class="acc-prof-meta">
-                                <span class="acc-prof-badge" id="prof-source-badge">Foto Google</span>
-                                <span class="acc-prof-quota" id="prof-quota">Memuat kuota&hellip;</span>
+                                <span class="acc-prof-badge" id="prof-source-badge" data-i18n="acc.prof.google">Foto Google</span>
+                                <span class="acc-prof-quota" id="prof-quota" data-i18n="acc.prof.quota.loading">Memuat kuota&hellip;</span>
                             </div>
                         </div>
 
                         <label class="acc-field">
-                            <span>Nama Tampilan <span class="req">*</span></span>
-                            <input type="text" id="prof-name" placeholder="Nama kamu" maxlength="30" autocomplete="name">
-                            <small class="acc-prof-hint" id="prof-name-hint">Maksimal 30 karakter.</small>
+                            <span><span data-i18n="acc.prof.name">Nama Tampilan</span> <span class="req">*</span></span>
+                            <input type="text" id="prof-name" placeholder="Nama kamu" data-i18n-ph="acc.prof.name.ph" maxlength="30" autocomplete="name">
+                            <small class="acc-prof-hint" id="prof-name-hint" data-i18n="acc.prof.name.hint">Maksimal 30 karakter.</small>
                         </label>
 
                         <fieldset class="acc-prof-sources">
-                            <legend>Foto Profil</legend>
+                            <legend data-i18n="acc.prof.photo">Foto Profil</legend>
                             <label class="acc-prof-source" id="prof-opt-google">
                                 <input type="radio" name="prof-source" value="google" checked onchange="profPickSource('google')">
                                 <span class="acc-prof-src-body">
                                     <span class="acc-prof-src-thumb" id="prof-google-thumb"></span>
                                     <span class="acc-prof-src-text">
-                                        <strong>Foto Google</strong>
-                                        <small>Pakai foto dari akun Google kamu.</small>
+                                        <strong data-i18n="acc.prof.google">Foto Google</strong>
+                                        <small data-i18n="acc.prof.google.sub">Pakai foto dari akun Google kamu.</small>
                                     </span>
                                 </span>
                             </label>
@@ -237,20 +237,20 @@
                                 <span class="acc-prof-src-body">
                                     <span class="acc-prof-src-thumb" id="prof-upload-thumb"></span>
                                     <span class="acc-prof-src-text">
-                                        <strong>Upload dari Perangkat</strong>
-                                        <small>Gambar JPG/PNG, maksimal 5MB.</small>
+                                        <strong data-i18n="acc.prof.upload">Upload dari Perangkat</strong>
+                                        <small data-i18n="acc.prof.upload.sub">Gambar JPG/PNG, maksimal 5MB.</small>
                                     </span>
                                     <button type="button" class="acc-prof-src-edit hidden" id="prof-upload-edit"
-                                            onclick="event.preventDefault();event.stopPropagation();profEditUpload();">Ubah Foto</button>
+                                            onclick="event.preventDefault();event.stopPropagation();profEditUpload();" data-i18n="acc.prof.change">Ubah Foto</button>
                                 </span>
                             </label>
                         </fieldset>
                         <input type="file" id="prof-file" accept="image/*" class="hidden" onchange="profFilePicked(this)">
 
-                        <button type="button" class="acc-prof-reset-btn hidden" id="prof-reset-btn" onclick="profResetToDefault()">↺ Kembali ke Foto Default</button>
+                        <button type="button" class="acc-prof-reset-btn hidden" id="prof-reset-btn" onclick="profResetToDefault()">↺ <span data-i18n="acc.prof.reset">Kembali ke Foto Default</span></button>
 
                         <div class="acc-form-actions">
-                            <button type="submit" class="btn-primary" id="prof-save-btn">Simpan Perubahan</button>
+                            <button type="submit" class="btn-primary" id="prof-save-btn" data-i18n="acc.prof.save">Simpan Perubahan</button>
                         </div>
                     </form>
                 </section>
@@ -316,7 +316,7 @@
         <div class="rm-box">
             <button class="rm-close" onclick="closeAccEditModal()" aria-label="Tutup">&times;</button>
             <div id="acc-edit-view-form">
-                <h3 class="rm-title">Ubah Ulasan</h3>
+                <h3 class="rm-title" data-i18n="acc.edit.t">Ubah Ulasan</h3>
                 <div class="rm-card">
                     <img id="acc-edit-img" class="rm-card-img" src="Images/My Product.png" alt="">
                     <div class="rm-card-info">
@@ -324,30 +324,30 @@
                         <span id="acc-edit-order" class="rm-card-order"></span>
                     </div>
                 </div>
-                <div class="rm-verified"><span class="rm-check-sm">&#10003;</span> Pembelian terverifikasi</div>
-                <p class="rm-q">Rating kamu</p>
+                <div class="rm-verified"><span class="rm-check-sm">&#10003;</span> <span data-i18n="acc.edit.verified">Pembelian terverifikasi</span></div>
+                <p class="rm-q" data-i18n="acc.edit.rating">Rating kamu</p>
                 <div id="acc-edit-stars" class="rm-stars" style="pointer-events: none;"></div>
-                <p class="rm-q">Ulasan kamu</p>
-                <textarea id="acc-edit-msg" class="rm-textarea" maxlength="500" oninput="document.getElementById('acc-edit-count').textContent = this.value.length + '/500'" placeholder="Bagaimana rasa, aroma, dan produk ini?..."></textarea>
+                <p class="rm-q" data-i18n="acc.edit.review">Ulasan kamu</p>
+                <textarea id="acc-edit-msg" class="rm-textarea" maxlength="500" oninput="document.getElementById('acc-edit-count').textContent = this.value.length + '/500'" placeholder="Bagaimana rasa, aroma, dan produk ini?..." data-i18n-ph="acc.edit.ph"></textarea>
                 <div class="rm-helprow">
-                    <p class="rm-help">Ceritakan pengalamanmu agar membantu pembeli lain.</p>
+                    <p class="rm-help" data-i18n="acc.edit.help">Ceritakan pengalamanmu agar membantu pembeli lain.</p>
                     <span id="acc-edit-count" class="rm-charcount">0/500</span>
                 </div>
                 <label class="rm-anon" for="acc-edit-anon">
                     <input type="checkbox" id="acc-edit-anon">
-                    <span class="rm-anon-text">Tampilkan sebagai Anonim
-                        <small>Nama ditampilkan menyamar (misal: a*****p) &amp; tanpa foto profil.</small>
+                    <span class="rm-anon-text"><span data-i18n="acc.edit.anon">Tampilkan sebagai Anonim</span>
+                        <small data-i18n="acc.edit.anon.sub">Nama ditampilkan menyamar (misal: a*****p) &amp; tanpa foto profil.</small>
                     </span>
                 </label>
                 <div class="rm-actions">
-                    <button onclick="closeAccEditModal()" class="rm-btn rm-btn-cancel">Batal</button>
-                    <button id="acc-edit-save-btn" onclick="saveAccEditReview()" class="rm-btn rm-btn-submit">Simpan Perubahan</button>
+                    <button onclick="closeAccEditModal()" class="rm-btn rm-btn-cancel" data-i18n="common.cancel">Batal</button>
+                    <button id="acc-edit-save-btn" onclick="saveAccEditReview()" class="rm-btn rm-btn-submit" data-i18n="acc.prof.save">Simpan Perubahan</button>
                 </div>
             </div>
             <div id="acc-edit-view-loading" style="display:none;">
                 <div class="rm-spinner"></div>
-                <p class="rm-load-title">Menyimpan ulasan...</p>
-                <p class="rm-load-sub">Mohon tunggu sebentar.</p>
+                <p class="rm-load-title" data-i18n="acc.edit.saving">Menyimpan ulasan...</p>
+                <p class="rm-load-sub" data-i18n="acc.edit.please">Mohon tunggu sebentar.</p>
             </div>
             <div id="acc-edit-view-success" style="display:none; text-align:center;">
                 <div class="rm-bigcheck">
@@ -357,32 +357,25 @@
                         <path class="rm-check" fill="none" d="M18 34l9 9 20-20"/>
                     </svg>
                 </div>
-                <h3 class="rm-success-title">Ulasan Berhasil Diubah!</h3>
-                <p class="rm-success-sub">Perubahan ulasanmu sudah tersimpan.</p>
-                <button onclick="closeAccEditModal()" class="rm-btn rm-btn-submit rm-btn-full">Tutup</button>
+                <h3 class="rm-success-title" data-i18n="acc.edit.ok">Ulasan Berhasil Diubah!</h3>
+                <p class="rm-success-sub" data-i18n="acc.edit.ok.sub">Perubahan ulasanmu sudah tersimpan.</p>
+                <button onclick="closeAccEditModal()" class="rm-btn rm-btn-submit rm-btn-full" data-i18n="common.close">Tutup</button>
             </div>
         </div>
     </div>
 
-    <script src="app.js?v=1.0.186"></script>
+    <script src="app.js?v=1.0.187"></script>
     <script>
-        const CITY_LABELS = {
-            'jakarta-pusat': 'Jakarta Pusat', 'jakarta-selatan': 'Jakarta Selatan', 'jakarta-timur': 'Jakarta Timur',
-            'jakarta-barat': 'Jakarta Barat', 'jakarta-utara': 'Jakarta Utara',
-            'kota-bekasi': 'Kota Bekasi', 'kab-bekasi': 'Kabupaten Bekasi',
-            'kota-bandung': 'Kota Bandung', 'kab-bandung': 'Kabupaten Bandung',
-            'kota-surabaya': 'Kota Surabaya',
-            jakarta: 'Jakarta', bekasi: 'Bekasi', bandung: 'Bandung', surabaya: 'Surabaya', medan: 'Medan', bali: 'Bali'
-        };
-        const PROVINCE_LABELS = { 'jakarta': 'DKI Jakarta', 'jawa-barat': 'Jawa Barat', 'jawa-tengah': 'Jawa Tengah', 'jawa-timur': 'Jawa Timur', 'bali': 'Bali', 'sumut': 'Sumatera Utara' };
+        /* Label kota/provinsi mengikuti bahasa aktif (helper dari app.js:
+           shippingCityLabel / shippingProvinceLabel). */
         const STATUS_STYLES = {
-            PENDING:    { bg: '#fff3cd', fg: '#856404', label: 'Menunggu' },
-            CONFIRMED:  { bg: '#ffe5cc', fg: '#92400e', label: 'Diproses' },
-            PAID:       { bg: '#ffe5cc', fg: '#92400e', label: 'Diproses' },
-            SHIPPED:    { bg: '#d4edda', fg: '#155724', label: 'Dikirim' },
-            DELIVERED:  { bg: '#d1ecf1', fg: '#0c5460', label: 'Selesai' },
-            COMPLETED:  { bg: '#d1ecf1', fg: '#0c5460', label: 'Selesai' },
-            CANCELLED:  { bg: '#f8d7da', fg: '#721c24', label: 'Dibatalkan' }
+            PENDING:    { bg: '#fff3cd', fg: '#856404', label: 'acc.st.PENDING' },
+            CONFIRMED:  { bg: '#ffe5cc', fg: '#92400e', label: 'acc.st.CONFIRMED' },
+            PAID:       { bg: '#ffe5cc', fg: '#92400e', label: 'acc.st.PAID' },
+            SHIPPED:    { bg: '#d4edda', fg: '#155724', label: 'acc.st.SHIPPED' },
+            DELIVERED:  { bg: '#d1ecf1', fg: '#0c5460', label: 'acc.st.DELIVERED' },
+            COMPLETED:  { bg: '#d1ecf1', fg: '#0c5460', label: 'acc.st.COMPLETED' },
+            CANCELLED:  { bg: '#f8d7da', fg: '#721c24', label: 'acc.st.CANCELLED' }
         };
 
         /* Grup kategori filter pesanan (nilai DB -> tab) */
@@ -455,7 +448,7 @@
                 valEl.textContent = opt.textContent.trim();
                 valEl.classList.remove('placeholder');
             } else {
-                valEl.textContent = box.dataset.label || '';
+                valEl.textContent = box.dataset.labelKey ? t(box.dataset.labelKey) : (box.dataset.label || '');
                 valEl.classList.add('placeholder');
             }
             box.querySelectorAll('.acc-sel-opt').forEach(o => {
@@ -495,12 +488,12 @@
         function rp(v) { const d = String(v ?? '').replace(/[^\d]/g, ''); if (!d) return String(v ?? '-').trim() || '-'; return 'Rp ' + parseInt(d, 10).toLocaleString('id-ID'); }
         function fmtDate(iso) {
             if (!iso) return '—';
-            try { return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); }
+            try { return new Date(iso).toLocaleDateString(currentLang === 'en' ? 'en-US' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); }
             catch (e) { return iso; }
         }
         function statusChip(status) {
-            const s = STATUS_STYLES[status] || { bg: '#eee', fg: '#333', label: status || 'Diproses' };
-            return `<span class="acc-status-chip" style="background:${s.bg};color:${s.fg};">${esc(s.label)}</span>`;
+            const s = STATUS_STYLES[status] || { bg: '#eee', fg: '#333', label: status || 'acc.st.CONFIRMED' };
+            return `<span class="acc-status-chip" style="background:${s.bg};color:${s.fg};">${esc(t(s.label))}</span>`;
         }
 
         window.switchAccountSection = function (section, btn) {
@@ -539,18 +532,18 @@
             const rows = accOrders.map((o, i) => ({ o, i })).filter(r => orderInFilter(r.o));
             if (!rows.length) {
                 box.innerHTML = accOrders.length
-                    ? `<div class="acc-empty"><div class="acc-empty-icon">${accIco('package', 'acc-ico-flat')}</div><p>Tidak ada pesanan dengan kategori ini.</p><button class="acc-btn-ghost" onclick="filterOrders('all')">Tampilkan Semua</button></div>`
+                    ? `<div class="acc-empty"><div class="acc-empty-icon">${accIco('package', 'acc-ico-flat')}</div><p>${t('acc.order.nocat')}</p><button class="acc-btn-ghost" onclick="filterOrders('all')">${t('acc.order.showall')}</button></div>`
                     : `<div class="acc-empty">
                         <div class="acc-empty-icon">${accIco('package', 'acc-ico-flat')}</div>
-                        <p>Belum ada pesanan.</p>
-                        <a href="products.html" class="btn-primary">Mulai Belanja</a>
+                        <p>${t('acc.order.empty')}</p>
+                        <a href="products.html" class="btn-primary">${t('acc.order.startshop')}</a>
                     </div>`;
                 return;
             }
             box.innerHTML = rows.map(({ o, i }) => {
                 const items = (typeof parseTrackItems === 'function') ? parseTrackItems(o.items) : [];
                 const preview = items.slice(0, 2).map(it => `<span class="acc-item-line">${esc(it.name)}${it.qty > 1 ? ` ${it.qty}` : ''}</span>`).join('');
-                const more = items.length > 2 ? `<span class="acc-more">+${items.length - 2} lainnya</span>` : '';
+                const more = items.length > 2 ? `<span class="acc-more">${t('acc.order.more').replace('{n}', items.length - 2)}</span>` : '';
                 return `<div class="acc-order-card">
                     <div class="acc-order-top">
                         <div>
@@ -564,8 +557,8 @@
                         <span class="acc-order-total">${rp(o.total_amount)}</span>
                     </div>
                     <div class="acc-order-actions">
-                        <button class="acc-btn-ghost" onclick="toggleOrderDetail(${i}, this)">Lihat Detail</button>
-                        <a class="acc-btn-ghost" href="track.html?id=${encodeURIComponent(o.order_id)}">Lacak</a>
+                        <button class="acc-btn-ghost" onclick="toggleOrderDetail(${i}, this)">${t('acc.viewdetail')}</button>
+                        <a class="acc-btn-ghost" href="track.html?id=${encodeURIComponent(o.order_id)}">${t('acc.track')}</a>
                     </div>
                     <div class="acc-order-detail hidden" id="acc-order-detail-${i}"></div>
                 </div>`;
@@ -596,7 +589,7 @@
             } catch (e) {
                 console.error('Gagal memuat pesanan:', e);
                 bar.classList.add('hidden');
-                box.innerHTML = `<div class="acc-empty"><div class="acc-empty-icon">${accIco('alert', 'acc-ico-flat')}</div><p>Gagal memuat pesanan. Muat ulang halaman untuk coba lagi.</p></div>`;
+                box.innerHTML = `<div class="acc-empty"><div class="acc-empty-icon">${accIco('alert', 'acc-ico-flat')}</div><p>${t('acc.order.loadfail')}</p></div>`;
             }
         }
 
@@ -608,7 +601,7 @@
             const isOpen = !box.classList.contains('hidden');
             if (isOpen) {
                 box.classList.add('hidden');
-                if (btn) btn.textContent = 'Lihat Detail';
+                if (btn) btn.textContent = t('acc.viewdetail');
                 return;
             }
             const o = accOrders[idx];
@@ -618,13 +611,13 @@
             const statusUpper = String(o.status || '').toUpperCase();
             const isDone = (statusUpper === 'COMPLETED' || statusUpper === 'DELIVERED');
             const noteMap = {
-                PENDING: 'Pesananmu sedang menunggu verifikasi pembayaran dari tim kami.',
-                CONFIRMED: 'Pembayaran dikonfirmasi dan pesananmu sedang diproses.',
-                PAID: 'Pembayaran dikonfirmasi dan pesananmu sedang diproses.',
-                SHIPPED: 'Kabar baik! Kopimu sedang dalam perjalanan ke alamatmu.',
-                COMPLETED: 'Pesanan selesai. Semoga kamu suka Smart Drip Coffee-mu!',
-                DELIVERED: 'Pesanan selesai. Semoga kamu suka Smart Drip Coffee-mu!',
-                CANCELLED: 'Pesanan ini dibatalkan. Hubungi kami untuk info lebih lanjut.'
+                PENDING: 'acc.note.PENDING',
+                CONFIRMED: 'acc.note.CONFIRMED',
+                PAID: 'acc.note.PAID',
+                SHIPPED: 'acc.note.SHIPPED',
+                COMPLETED: 'acc.note.COMPLETED',
+                DELIVERED: 'acc.note.DELIVERED',
+                CANCELLED: 'acc.note.CANCELLED'
             };
 
             // Katalog untuk thumbnail & tombol beli lagi/ulasan
@@ -635,10 +628,10 @@
             let timeline = '';
             if (o.status !== 'CANCELLED') {
                 const steps = [
-                    { label: 'Pesanan Dibuat', icon: 'file' },
-                    { label: 'Diproses', icon: 'package' },
-                    { label: 'Dikirim', icon: 'truck' },
-                    { label: 'Selesai', icon: 'check' }
+                    { label: 'track.tl.1', icon: 'file' },
+                    { label: 'track.tl.2', icon: 'package' },
+                    { label: 'track.tl.3', icon: 'truck' },
+                    { label: 'track.tl.4', icon: 'check' }
                 ];
                 let doneCount = 1, currentIdx = 1;
                 if (o.status === 'CONFIRMED' || o.status === 'PAID') { doneCount = 2; currentIdx = 2; }
@@ -647,7 +640,7 @@
                 timeline = `<div class="acc-timeline">` + steps.map((s, si) => {
                     const cls = si < doneCount ? 'done' : (si === currentIdx ? 'current' : '');
                     const ico = (si < doneCount) ? 'check' : s.icon;
-                    return `<div class="acc-step ${cls}"><span class="acc-step-dot">${accIco(ico, 'acc-step-ico')}</span><span class="acc-step-label">${s.label}</span></div>`;
+                    return `<div class="acc-step ${cls}"><span class="acc-step-dot">${accIco(ico, 'acc-step-ico')}</span><span class="acc-step-label">${t(s.label)}</span></div>`;
                 }).join('') + `</div>`;
             }
 
@@ -673,8 +666,8 @@
                     </div>
                     <span class="acc-item-sub">${it.subtotal ? rp(it.subtotal) : rp(unit * (it.qty || 1))}</span>
                     <div class="acc-item-actions">
-                        <button class="acc-btn-rate" data-rate-item="${k}" onclick="accRateItem(${k}, this)">${accIco('star', 'acc-btn-ico')} Beri Ulasan</button>
-                        <button class="acc-btn-buy" onclick="accBuyItem(${k}, this)">${accIco('cart', 'acc-btn-ico')} Beli Lagi</button>
+                        <button class="acc-btn-rate" data-rate-item="${k}" onclick="accRateItem(${k}, this)">${accIco('star', 'acc-btn-ico')} ${t('rate.title')}</button>
+                        <button class="acc-btn-buy" onclick="accBuyItem(${k}, this)">${accIco('cart', 'acc-btn-ico')} ${t('track.reorder')}</button>
                     </div>
                 </div>`;
             }).join('');
@@ -682,31 +675,31 @@
             box.innerHTML = `
                 <div class="acc-detail-inner">
                     ${timeline}
-                    ${o.status === 'CANCELLED' ? `<div class="acc-note acc-note-danger">Pesanan ini dibatalkan. Hubungi kami untuk info lebih lanjut.</div>` : `<div class="acc-note">${esc(noteMap[o.status] || 'Pesanan sedang diproses.')}</div>`}
+                    ${o.status === 'CANCELLED' ? `<div class="acc-note acc-note-danger">${t('acc.note.CANCELLED')}</div>` : `<div class="acc-note">${esc(t(noteMap[o.status] || 'acc.note.default'))}</div>`}
                     <div class="acc-detail-grid">
                         <div class="acc-detail-box">
-                            <h4>${accIco('file')} Ringkasan Produk</h4>
-                            ${rows || '<p class="acc-muted">Tidak ada rincian produk.</p>'}
-                            <div class="acc-sum-row"><span>Subtotal</span><span>${rp(o.subtotal)}</span></div>
-                            <div class="acc-sum-row"><span>Ongkos Kirim</span><span>${rp(o.shipping_fee)}</span></div>
-                            <div class="acc-sum-row acc-sum-total"><span>Total</span><span>${rp(o.total_amount)}</span></div>
+                            <h4>${accIco('file')} ${t('acc.detail.summary')}</h4>
+                            ${rows || `<p class="acc-muted">${t('acc.detail.nosummary')}</p>`}
+                            <div class="acc-sum-row"><span>${t('cart.subtotal')}</span><span>${rp(o.subtotal)}</span></div>
+                            <div class="acc-sum-row"><span>${t('checkout.shipfee')}</span><span>${rp(o.shipping_fee)}</span></div>
+                            <div class="acc-sum-row acc-sum-total"><span>${t('cart.total')}</span><span>${rp(o.total_amount)}</span></div>
                         </div>
                         <div class="acc-detail-box">
-                            <h4>${accIco('truck')} Informasi Pengiriman</h4>
-                            <p><strong>Nama:</strong> ${esc(o.customer_name)}</p>
-                            <p><strong>Telepon:</strong> ${esc(o.customer_phone || '—')}</p>
-                            <p><strong>Alamat:</strong> ${esc(o.address || '—')}</p>
-                            <p><strong>Pengiriman:</strong> ${esc(o.delivery_method || '—')}</p>
-                            <p><strong>Pembayaran:</strong> ${esc(o.payment_method || '—')}</p>
-                            ${o.receipt_url ? `<div class="acc-receipt"><span>Bukti Pembayaran:</span><img src="${esc(o.receipt_url)}" alt="Bukti pembayaran" loading="lazy" onclick="window.open(this.src)"></div>` : ''}
+                            <h4>${accIco('truck')} ${t('acc.detail.ship')}</h4>
+                            <p><strong>${t('acc.lbl.name')}</strong> ${esc(o.customer_name)}</p>
+                            <p><strong>${t('acc.lbl.phone')}</strong> ${esc(o.customer_phone || '—')}</p>
+                            <p><strong>${t('acc.lbl.addr')}</strong> ${esc(o.address || '—')}</p>
+                            <p><strong>${t('acc.lbl.ship')}</strong> ${esc(o.delivery_method || '—')}</p>
+                            <p><strong>${t('acc.lbl.pay')}</strong> ${esc(o.payment_method || '—')}</p>
+                            ${o.receipt_url ? `<div class="acc-receipt"><span>${t('acc.receipt')}</span><img src="${esc(o.receipt_url)}" alt="${t('acc.receipt')}" loading="lazy" onclick="window.open(this.src)"></div>` : ''}
                         </div>
                     </div>
                     ${isDone ? `<div class="acc-detail-actions">
-                        <button class="acc-btn-ghost" onclick="accReorder(${idx}, this)">${accIco('repeat', 'acc-btn-ico')} Beli Lagi Semua</button>
+                        <button class="acc-btn-ghost" onclick="accReorder(${idx}, this)">${accIco('repeat', 'acc-btn-ico')} ${t('acc.buyall')}</button>
                     </div>` : ''}
                 </div>`;
             box.classList.remove('hidden');
-            if (btn) btn.textContent = 'Sembunyikan Detail';
+            if (btn) btn.textContent = t('acc.hidedetail');
             accOpenIdx = idx;
             if (isDone && items.length) markRatedOrderButtons(o.order_id, o.items, box);
         };
@@ -731,17 +724,17 @@
                 try { await fetchProducts(); } catch (e) {}
             }
             const p = findProductByName(it.name);
-            if (!p) return showAlertModal('Produk "' + it.name + '" sudah tidak ada di katalog.');
-            if (p.stock <= 0) return showAlertModal('Maaf, "' + p.name + '" sedang habis.');
+            if (!p) return showAlertModal(t('acc.gone').replace('{n}', it.name));
+            if (p.stock <= 0) return showAlertModal(t('acc.soldout').replace('{n}', p.name));
             const room = p.stock - (cart[p.id] || 0);
             const qty = Math.min(it.qty || 1, room);
-            if (qty <= 0) return showAlertModal('Stok tidak mencukupi (sudah penuh di keranjang).');
+            if (qty <= 0) return showAlertModal(t('acc.stockfull'));
             cart[p.id] = (cart[p.id] || 0) + qty;
             renderCart();
-            if (typeof showToast === 'function') showToast(`"${p.name}" × ${qty} ditambahkan ke keranjang`);
+            if (typeof showToast === 'function') showToast(t('acc.added').replace('{n}', p.name).replace('{m}', qty));
             if (btn) {
                 const orig = btn.innerHTML;
-                btn.innerHTML = '&#10003; Ditambahkan';
+                btn.innerHTML = t('acc.addedbtn');
                 btn.disabled = true;
                 setTimeout(() => { btn.innerHTML = orig; btn.disabled = false; }, 2000);
             }
@@ -789,9 +782,10 @@
         function accReviewCard(f, i, prodMap) {
             const p = f.product_id ? prodMap[f.product_id] : null;
             const img = p && p.image_url ? p.image_url : 'Images/My Product.png';
-            const pname = p ? p.name : 'Ulasan Umum';
+            const pname = p ? p.name : t('acc.rev.general');
             const rating = parseInt(f.rating || 0, 10);
             const stars = [1, 2, 3, 4, 5].map(n => `<span class="${n <= rating ? 'acc-star on' : 'acc-star'}">★</span>`).join('');
+            const left = 2 - (+f.edit_count || 0);
             return `<div class="acc-review-card">
                 <img class="acc-review-img" src="${esc(img)}" alt="${esc(pname)}" loading="lazy" onerror="this.src='Images/My Product.png'">
                 <div class="acc-review-body">
@@ -800,11 +794,11 @@
                         <span class="acc-review-date">${fmtDate(f.created_at)}</span>
                     </div>
                     <div class="acc-stars">${stars}</div>
-                    ${f.message ? `<p class="acc-review-msg">${esc(f.message)}</p>` : '<p class="acc-review-msg acc-muted">Tanpa komentar.</p>'}
+                    ${f.message ? `<p class="acc-review-msg">${esc(f.message)}</p>` : `<p class="acc-review-msg acc-muted">${t('acc.rev.nocomment')}</p>`}
                     <div class="acc-review-actions">
-                        ${(+f.edit_count || 0) >= 2 ? '' : `<button class="acc-btn-ghost" onclick="editReview(${i})">Ubah</button>`}
-                        <button class="acc-btn-danger" onclick="deleteReview(${i})">Hapus</button>
-                        <span class="acc-edit-left">${(+f.edit_count || 0) >= 2 ? 'Tidak bisa diubah lagi' : `Sisa ${2 - (+f.edit_count || 0)}× ubah`}</span>
+                        ${(+f.edit_count || 0) >= 2 ? '' : `<button class="acc-btn-ghost" onclick="editReview(${i})">${t('acc.rev.edit')}</button>`}
+                        <button class="acc-btn-danger" onclick="deleteReview(${i})">${t('acc.rev.delete')}</button>
+                        <span class="acc-edit-left">${(+f.edit_count || 0) >= 2 ? t('acc.edit.nomore') : t('acc.edit.left').replace('{n}', left)}</span>
                     </div>
                 </div>
             </div>`;
@@ -821,9 +815,9 @@
                         <span class="acc-review-date">${fmtDate(u.createdAt)}</span>
                     </div>
                     <div class="acc-stars">${stars}</div>
-                    <p class="acc-review-msg acc-muted">Belum dibintangi &middot; Order ${esc(u.orderId)}</p>
+                    <p class="acc-review-msg acc-muted">${t('acc.rev.unrated').replace('{n}', esc(u.orderId))}</p>
                     <div class="acc-review-actions">
-                        <button class="acc-btn-rate" onclick="accRateUnrated(${i}, this)">★ Beri Ulasan</button>
+                        <button class="acc-btn-rate" onclick="accRateUnrated(${i}, this)">★ ${t('rate.title')}</button>
                     </div>
                 </div>
             </div>`;
@@ -841,10 +835,10 @@
                 box.innerHTML = (!accReviews.length && !accUnrated.length)
                     ? `<div class="acc-empty">
                         <div class="acc-empty-icon">${accIco('star', 'acc-ico-flat')}</div>
-                        <p>Belum ada ulasan. Nilai pesananmu lewat halaman Track Order.</p>
-                        <a href="track.html" class="btn-primary">Beri Ulasan</a>
+                        <p>${t('acc.rev.empty')}</p>
+                        <a href="track.html" class="btn-primary">${t('rate.title')}</a>
                     </div>`
-                    : `<div class="acc-empty"><div class="acc-empty-icon">${accIco('star', 'acc-ico-flat')}</div><p>Tidak ada ulasan dengan kategori ini.</p><button class="acc-btn-ghost" onclick="filterReviews('all')">Tampilkan Semua</button></div>`;
+                    : `<div class="acc-empty"><div class="acc-empty-icon">${accIco('star', 'acc-ico-flat')}</div><p>${t('acc.rev.nocat')}</p><button class="acc-btn-ghost" onclick="filterReviews('all')">${t('acc.order.showall')}</button></div>`;
                 return;
             }
 
@@ -927,7 +921,7 @@
             } catch (e) {
                 console.error('Gagal memuat ulasan:', e);
                 bar.classList.add('hidden');
-                box.innerHTML = `<div class="acc-empty"><div class="acc-empty-icon">${accIco('alert', 'acc-ico-flat')}</div><p>Gagal memuat ulasan. Muat ulang halaman untuk coba lagi.</p></div>`;
+                box.innerHTML = `<div class="acc-empty"><div class="acc-empty-icon">${accIco('alert', 'acc-ico-flat')}</div><p>${t('acc.rev.loadfail')}</p></div>`;
             }
         }
 
@@ -936,7 +930,7 @@
         window.editReview = async function (idx) {
             const f = accReviews[idx];
             if (!f) return;
-            if ((+f.edit_count || 0) >= 2) return showAlertModal('Ulasan hanya bisa diubah maksimal 2 kali.');
+            if ((+f.edit_count || 0) >= 2) return showAlertModal(t('acc.edit.max'));
             _accEditIdx = idx;
             // Cari info produk untuk tampilan kartu
             if ((!DYNAMIC_PRODUCTS || !DYNAMIC_PRODUCTS.length) && typeof fetchProducts === 'function') {
@@ -946,11 +940,11 @@
             (DYNAMIC_PRODUCTS || []).forEach(p => { prodMap[p.id] = p; });
             const p = f.product_id ? prodMap[f.product_id] : null;
             const img = p && p.image_url ? p.image_url : 'Images/My Product.png';
-            const pname = p ? p.name : 'Ulasan Umum';
+            const pname = p ? p.name : t('acc.rev.general');
             const rating = parseInt(f.rating || 0, 10);
             document.getElementById('acc-edit-img').src = img;
             document.getElementById('acc-edit-pname').textContent = pname;
-            document.getElementById('acc-edit-order').textContent = f.order_id ? 'Order ' + f.order_id : '';
+            document.getElementById('acc-edit-order').textContent = f.order_id ? t('rate.order') + f.order_id : '';
             document.getElementById('acc-edit-stars').innerHTML = [1, 2, 3, 4, 5].map(n =>
                 `<span class="rate-star ${n <= rating ? 'lit' : 'dim'}">&#9733;</span>`
             ).join('');
@@ -985,7 +979,7 @@
             if (!f) return;
             const msg = document.getElementById('acc-edit-msg').value.trim();
             if (!msg) {
-                showAlertModal('Tulis komentar dulu sebelum menyimpan.');
+                showAlertModal(t('acc.edit.empty'));
                 return;
             }
             const btn = document.getElementById('acc-edit-save-btn');
@@ -1019,7 +1013,7 @@
                 document.getElementById('acc-edit-view-form').style.display = '';
                 document.getElementById('acc-edit-view-loading').style.display = 'none';
                 btn.disabled = false;
-                showAlertModal('Gagal mengubah ulasan: ' + (e.message || 'coba lagi nanti.'), { tone: 'danger' });
+                showAlertModal(t('acc.edit.fail').replace('{n}', e.message || t('acc.edit.trylater')), { tone: 'danger' });
             }
         };
 
@@ -1028,10 +1022,10 @@
             if (!f) return;
             const ok = await showConfirmModal({
                 icon: 'trash',
-                title: 'Hapus ulasan ini?',
-                message: 'Ulasan yang dihapus tidak bisa dikembalikan.',
-                noLabel: 'Batal',
-                yesLabel: 'Ya, Hapus'
+                title: t('acc.delrev.t'),
+                message: t('acc.delrev.m'),
+                noLabel: t('common.cancel'),
+                yesLabel: t('acc.delrev.yes')
             });
             if (!ok) return;
             try {
@@ -1039,7 +1033,7 @@
                 if (error) throw error;
                 loadReviews();
             } catch (e) {
-                showAlertModal('Gagal menghapus ulasan: ' + (e.message || 'coba lagi nanti.'), { tone: 'danger' });
+                showAlertModal(t('acc.delrev.fail').replace('{n}', e.message || t('acc.edit.trylater')), { tone: 'danger' });
             }
         };
 
@@ -1048,7 +1042,7 @@
             const box = document.getElementById('address-list');
             const book = getAddressBook();
             if (!book.length) {
-                box.innerHTML = `<div class="acc-empty acc-empty-compact"><div class="acc-empty-icon">${accIco('pin', 'acc-ico-flat')}</div><p>Belum ada alamat tersimpan.</p></div>`;
+                box.innerHTML = `<div class="acc-empty acc-empty-compact"><div class="acc-empty-icon">${accIco('pin', 'acc-ico-flat')}</div><p>${t('acc.addr.empty')}</p></div>`;
                 return;
             }
             box.innerHTML = book.map((b, i) => `
@@ -1057,11 +1051,11 @@
                         <strong>${esc(b.name)}</strong>
                         ${b.phone ? `<span class="acc-addr-phone">${esc(b.phone)}</span>` : ''}
                         <p>${esc(b.address)}</p>
-                        <span class="acc-addr-region">${[b.kelurahan ? 'Kel. ' + esc(b.kelurahan) : '', b.kecamatan ? 'Kec. ' + esc(b.kecamatan) : '', esc(CITY_LABELS[b.city] || b.city || ''), b.province ? esc(PROVINCE_LABELS[b.province] || b.province) : '', b.postalCode ? esc(b.postalCode) : ''].filter(Boolean).join(', ')}</span>
+                        <span class="acc-addr-region">${[(b.kelurahan ? t('acc.kel') + esc(b.kelurahan) : ''), (b.kecamatan ? t('acc.kec') + esc(b.kecamatan) : ''), esc(shippingCityLabel(b.city)), b.province ? esc(shippingProvinceLabel(b.province)) : '', b.postalCode ? esc(b.postalCode) : ''].filter(Boolean).join(', ')}</span>
                     </div>
                     <div class="acc-addr-actions">
-                        <button class="acc-btn-ghost" onclick="editAddress(${i})">Ubah</button>
-                        <button class="acc-btn-danger" onclick="deleteAddress(${i})">Hapus</button>
+                        <button class="acc-btn-ghost" onclick="editAddress(${i})">${t('acc.rev.edit')}</button>
+                        <button class="acc-btn-danger" onclick="deleteAddress(${i})">${t('acc.rev.delete')}</button>
                     </div>
                 </div>`).join('');
         }
@@ -1081,7 +1075,7 @@
             setAccSel('acc-addr-city', '');
             setAccSel('acc-addr-province', '');
             document.getElementById('acc-addr-edit-index').value = '-1';
-            document.getElementById('btn-acc-addr-save').textContent = 'Simpan Alamat';
+            document.getElementById('btn-acc-addr-save').textContent = t('acc.btn.save');
             form.classList.add('hidden');
         };
 
@@ -1097,7 +1091,7 @@
             setAccSel('acc-addr-province', b.province || '');
             document.getElementById('acc-addr-postal').value = b.postalCode || '';
             document.getElementById('acc-addr-address').value = b.address || '';
-            document.getElementById('btn-acc-addr-save').textContent = 'Simpan Perubahan';
+            document.getElementById('btn-acc-addr-save').textContent = t('acc.prof.save');
             const form = document.getElementById('acc-addr-form');
             form.classList.remove('hidden');
             form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1106,10 +1100,10 @@
         window.deleteAddress = async function (i) {
             const ok = await showConfirmModal({
                 icon: 'trash',
-                title: 'Hapus alamat ini?',
-                message: 'Alamat ini akan dihapus dari daftar alamat tersimpan.',
-                noLabel: 'Batal',
-                yesLabel: 'Ya, Hapus'
+                title: t('acc.addr.del.t'),
+                message: t('acc.addr.del.m'),
+                noLabel: t('common.cancel'),
+                yesLabel: t('acc.delrev.yes')
             });
             if (!ok) return;
             const book = getAddressBook();
@@ -1232,20 +1226,20 @@
             if (uploadThumb) uploadThumb.innerHTML = profPlusSvg();
             const googleThumb = document.getElementById('prof-google-thumb');
             if (googleThumb) googleThumb.innerHTML = profGoogleAvatar
-                ? `<img src="${esc(profGoogleAvatar)}" alt="Foto Google">`
+                ? `<img src="${esc(profGoogleAvatar)}" alt="${esc(t('acc.prof.google'))}">`
                 : profPlusSvg();
             profApplySource('google');
 
             const quota = document.getElementById('prof-quota');
             const saveBtn = document.getElementById('prof-save-btn');
-            if (quota) { quota.textContent = 'Sisa 2 perubahan hari ini'; quota.classList.remove('is-empty'); }
+            if (quota) { quota.textContent = t('acc.quota.left').replace('{n}', 2); quota.classList.remove('is-empty'); }
             if (saveBtn) saveBtn.disabled = false;
         }
 
         function profRenderAvatar(url, name) {
             const box = document.getElementById('prof-avatar-preview');
             if (!box) return;
-            if (url) box.innerHTML = `<img src="${esc(url)}" alt="${esc(name || 'Foto profil')}">`;
+            if (url) box.innerHTML = `<img src="${esc(url)}" alt="${esc(name || t('acc.prof.alt'))}">`;
             else box.innerHTML = profPlusSvg();
         }
 
@@ -1254,7 +1248,7 @@
             document.getElementById('prof-opt-google').classList.toggle('active', src === 'google');
             document.getElementById('prof-opt-upload').classList.toggle('active', src === 'upload');
             const badge = document.getElementById('prof-source-badge');
-            badge.textContent = src === 'google' ? 'Foto Google' : 'Foto Sendiri';
+            badge.textContent = src === 'google' ? t('acc.prof.google') : t('acc.prof.self');
             const resetBtn = document.getElementById('prof-reset-btn');
             if (resetBtn) resetBtn.classList.toggle('hidden', src !== 'upload');
             const editBtn = document.getElementById('prof-upload-edit');
@@ -1303,10 +1297,10 @@
         /* Konfirmasi setelah pilih foto via tombol Ubah Foto: simpan atau batalkan. */
         async function confirmSaveEditedPhoto() {
             const ok = await showConfirmModal({
-                title: 'Simpan Foto Baru',
-                message: 'Yakin mau ganti foto profil dengan foto ini? Perubahan akan disimpan (memakai kuota hari ini).',
-                yesLabel: 'Ya, Simpan',
-                noLabel: 'Batal',
+                title: t('acc.savephoto.t'),
+                message: t('acc.savephoto.m'),
+                yesLabel: t('acc.savephoto.yes'),
+                noLabel: t('common.cancel'),
                 icon: 'warning',
                 tone: 'warning'
             });
@@ -1325,10 +1319,10 @@
         /* Tombol "Kembali ke Foto Default": reset foto ke foto Google dengan konfirmasi. */
         window.profResetToDefault = async function () {
             const confirmed = await showConfirmModal({
-                title: 'Kembali ke Foto Default',
-                message: 'Kamu yakin mau kembali ke foto akun default (foto Google)?',
-                yesLabel: 'Ya, Kembali',
-                noLabel: 'Batal',
+                title: t('acc.resetphoto.t'),
+                message: t('acc.resetphoto.m'),
+                yesLabel: t('acc.resetphoto.yes'),
+                noLabel: t('common.cancel'),
                 icon: 'warning',
                 tone: 'warning'
             });
@@ -1349,8 +1343,8 @@
             const f = (input.files && input.files[0]) || null;
             input.value = '';
             if (!f) return;
-            if (!/^image\//.test(f.type)) return showAlertModal('File harus berupa gambar: ' + f.name);
-            if (f.size > 5 * 1024 * 1024) return showAlertModal('Ukuran foto maksimal 5MB: ' + f.name);
+            if (!/^image\//.test(f.type)) return showAlertModal(t('acc.file.type').replace('{n}', f.name));
+            if (f.size > 5 * 1024 * 1024) return showAlertModal(t('acc.file.size').replace('{n}', f.name));
             if (profLocalPreview) URL.revokeObjectURL(profLocalPreview);
             profFile = f;
             profFileUrl = '';
@@ -1380,10 +1374,10 @@
                 // Fallback lama: kalau belum migrasi, pakai avatar_url hanya saat sumbernya upload.
                 profFileUrl = (prof && prof.uploaded_avatar_url) || (source === 'upload' ? uploadUrl : '');
                 const uploadThumb = document.getElementById('prof-upload-thumb');
-                if (profFileUrl) uploadThumb.innerHTML = `<img src="${esc(profFileUrl)}" alt="Foto kamu">`;
+                if (profFileUrl) uploadThumb.innerHTML = `<img src="${esc(profFileUrl)}" alt="${esc(t('acc.prof.altyou'))}">`;
                 else uploadThumb.innerHTML = profPlusSvg();
                 const googleThumb = document.getElementById('prof-google-thumb');
-                if (profGoogleAvatar) googleThumb.innerHTML = `<img src="${esc(profGoogleAvatar)}" alt="Foto Google">`;
+                if (profGoogleAvatar) googleThumb.innerHTML = `<img src="${esc(profGoogleAvatar)}" alt="${esc(t('acc.prof.google'))}">`;
                 else googleThumb.innerHTML = profPlusSvg();
                 profApplySource(source);
             } catch (e) {
@@ -1394,11 +1388,11 @@
             const quota = document.getElementById('prof-quota');
             const saveBtn = document.getElementById('prof-save-btn');
             if (rem > 0) {
-                quota.textContent = `Sisa ${rem} perubahan hari ini`;
+                quota.textContent = t('acc.quota.left').replace('{n}', rem);
                 quota.classList.remove('is-empty');
                 saveBtn.disabled = false;
             } else {
-                quota.textContent = 'Kuota habis — kembali besok';
+                quota.textContent = t('acc.quota.out');
                 quota.classList.add('is-empty');
                 saveBtn.disabled = true;
             }
@@ -1410,7 +1404,7 @@
             if (!profReady || !accSession) return false;
             const saveBtn = document.getElementById('prof-save-btn');
             if (saveBtn.disabled) {
-                return showAlertModal('Kuota perubahan hari ini sudah habis. Kembali besok ya!');
+                return showAlertModal(t('acc.quota.empty'));
             }
 
             const nameInput = document.getElementById('prof-name');
@@ -1422,18 +1416,18 @@
             }
             const source = document.querySelector('input[name="prof-source"]:checked').value;
             if (source === 'upload' && !profFileUrl) {
-                if (!profFile) return showAlertModal('Pilih dulu foto yang mau diupload.');
+                if (!profFile) return showAlertModal(t('acc.pickfirst'));
             }
 
             saveBtn.disabled = true;
             const oldText = saveBtn.textContent;
-            saveBtn.textContent = 'Menyimpan…';
+            saveBtn.textContent = t('acc.saving');
             try {
                 let avatarUrl = '';
                 if (source === 'upload') {
                     if (profFile) {
                         avatarUrl = await rateUploadToCloudinary(profFile);
-                        if (!avatarUrl) throw new Error('Upload foto gagal.');
+                        if (!avatarUrl) throw new Error(t('acc.uploadfail'));
                         profFileUrl = avatarUrl;
                         profFile = null;
                     } else {
@@ -1460,9 +1454,9 @@
                 if (error) throw error;
                 if (!data || data.ok !== true) {
                     const code = data && data.error;
-                    if (code === 'limit') return showAlertModal('Kuota perubahan hari ini sudah habis. Kembali besok ya!');
-                    if (code === 'not_authenticated') return showAlertModal('Sesi kamu berakhir. Login ulang dulu.');
-                    throw new Error((data && data.error) || 'Gagal menyimpan.');
+                    if (code === 'limit') return showAlertModal(t('acc.quota.empty'));
+                    if (code === 'not_authenticated') return showAlertModal(t('acc.session.expired'));
+                    throw new Error((data && data.error) || t('acc.prof.savefail'));
                 }
 
                 if (profLocalPreview) {
@@ -1481,13 +1475,13 @@
                 if (typeof updateAuthUI === 'function') updateAuthUI(); // nav kanan atas ikut segar
 
                 if (data.error === 'no_change') {
-                    showAlertModal('Tidak ada perubahan untuk disimpan.', { tone: 'info' });
+                    showAlertModal(t('acc.nochanges'), { tone: 'info' });
                 } else {
-                    showAlertModal(`Profil tersimpan! Sisa ${data.remaining} perubahan hari ini.`, { tone: 'success' });
+                    showAlertModal(t('acc.prof.saved').replace('{n}', data.remaining), { tone: 'success' });
                 }
             } catch (err) {
                 console.error('Gagal simpan profil:', err);
-                const msg = err && err.message ? err.message : 'Gagal menyimpan profil.';
+                const msg = err && err.message ? err.message : t('acc.prof.fail');
                 showAlertModal(msg, { tone: 'danger' });
             } finally {
                 saveBtn.disabled = profRemaining((activeProfile && activeProfile.profile) || null) <= 0;
@@ -1543,13 +1537,50 @@
         function refreshAccountSidebar() {
             const p = (typeof activeProfile !== 'undefined' && activeProfile) || null;
             const meta = (accSession && accSession.user && accSession.user.user_metadata) || {};
-            const name = (p && p.name) || meta.full_name || 'Pengguna';
+            const name = (p && p.name) || meta.full_name || t('acc.user');
             const avatar = (p && p.avatar) || '';
             document.getElementById('acc-name').textContent = name;
             const av = document.getElementById('acc-avatar');
             if (avatar) av.innerHTML = `<img src="${esc(avatar)}" alt="${esc(name)}">`;
             else av.textContent = name.charAt(0).toUpperCase();
         }
+
+        /* ================= I18N ================= */
+        /* Re-render konten dinamis halaman akun saat bahasa berganti.
+           Dipanggil dari app.js (onLangChange). */
+        window.renderAccountForLang = function () {
+            try {
+                // 1) Pesanan (buka lagi detail yang sedang terbuka)
+                if (typeof renderOrders === 'function') renderOrders();
+                if (accOpenIdx >= 0) {
+                    const idx = accOpenIdx;
+                    accOpenIdx = -1;
+                    const btn = document.querySelector('#orders-list .acc-order-actions button');
+                    if (btn) toggleOrderDetail(idx, btn);
+                }
+                // 2) Ulasan
+                if (typeof renderReviews === 'function') renderReviews();
+                // 3) Alamat tersimpan
+                if (typeof renderAccAddresses === 'function') renderAccAddresses();
+                // 4) Profil (kuota, badge sumber foto, thumbnail)
+                try { profRender(); } catch (e) {}
+                // 5) Label dropdown terpilih ikut bahasa baru
+                document.querySelectorAll('.acc-sel').forEach(box => {
+                    const hidden = box.querySelector('input[type="hidden"]');
+                    const valEl = box.querySelector('.acc-sel-val');
+                    if (!hidden || !valEl) return;
+                    if (!hidden.value) { valEl.classList.add('placeholder'); return; }
+                    const opt = box.querySelector('.acc-sel-opt[data-val="' + CSS.escape(hidden.value) + '"]');
+                    if (opt) { valEl.textContent = opt.textContent.trim(); valEl.classList.remove('placeholder'); }
+                });
+                // 6) Label tombol form alamat (mode edit vs simpan)
+                const editIdx = document.getElementById('acc-addr-edit-index');
+                const saveAddrBtn = document.getElementById('btn-acc-addr-save');
+                if (editIdx && saveAddrBtn) saveAddrBtn.textContent = parseInt(editIdx.value, 10) >= 0 ? t('acc.prof.save') : t('acc.btn.save');
+            } catch (e) {
+                console.warn('renderAccountForLang gagal:', e);
+            }
+        };
 
         /* ================= INIT ================= */
         document.addEventListener('DOMContentLoaded', async () => {
@@ -1566,7 +1597,7 @@
                 if (typeof currentUserId !== 'undefined' && !currentUserId) currentUserId = session.user.id;
 
                 const meta = session.user.user_metadata || {};
-                const name = meta.full_name || session.user.email || 'Pengguna';
+                const name = meta.full_name || session.user.email || t('acc.user');
                 const avatar = meta.avatar_url;
                 document.getElementById('acc-name').textContent = name;
                 document.getElementById('acc-email').textContent = session.user.email || '';

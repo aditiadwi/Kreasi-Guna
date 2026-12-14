@@ -144,6 +144,7 @@ const I18N = {
         'prod.low': 'Tersisa {n}!',
         'prod.nodesc': 'Tidak ada deskripsi untuk produk ini.',
         'prod.stock': 'Stok: {n} unit',
+        'prod.loading': 'Memuat produk...',
         'prod.desc': 'Deskripsi',
         'prod.reviews': 'Ulasan Pembeli',
         'prod.seeall': 'Lihat semua ulasan ({n})',
@@ -214,7 +215,398 @@ const I18N = {
         'contact.err.msg': 'Pesan wajib diisi (min. 10 karakter).',
         'contact.btn.email': 'Kirim ke Email',
         'contact.btn.wa': 'Hubungi via WhatsApp',
-        'contact.admin.q': 'Mengelola brew house?'
+        'contact.admin.q': 'Mengelola brew house?',
+        'cart.title': 'Keranjang Belanja',
+        'cart.empty': 'Keranjang belanjamu kosong.',
+        'cart.browse': 'Lihat Produk',
+        'cart.continue': '&larr; Lanjut Belanja',
+        'cart.quickadd': 'Tambah Produk Lain',
+        'cart.hide': 'Sembunyikan',
+        'cart.show': 'Tampilkan',
+        'cart.seeall': 'Lihat Semua &rarr;',
+        'cart.summary': 'Ringkasan Pesanan',
+        'cart.subtotal': 'Subtotal',
+        'cart.total': 'Total',
+        'cart.checkout': 'Lanjut ke Checkout &rarr;',
+        'step.cart': 'Keranjang',
+        'step.details': 'Detail',
+        'step.pay': 'Bayar',
+        'gate.title': 'Checkout',
+        'gate.sub': 'Pilih cara untuk melanjutkan pesanan.',
+        'gate.google.t': 'Login dengan Google',
+        'gate.google.p': 'Lebih cepat dan mudah untuk memantau pesanan.',
+        'gate.google.btn': 'Login dengan Google',
+        'gate.guest.t': 'Lanjut sebagai Tamu',
+        'gate.guest.p': 'Tidak perlu login. Pesanan tetap dapat dilacak dengan nomor pesanan dan email.',
+        'gate.guest.btn': 'Lanjut sebagai Tamu',
+        'gate.info.t': 'Dengan melanjutkan sebagai tamu, kamu tetap bisa:',
+        'gate.info.1': 'Melakukan pembayaran',
+        'gate.info.2': 'Mendapatkan bukti pesanan melalui email',
+        'gate.info.3': 'Melacak pesanan menggunakan nomor pesanan + email',
+        'gate.back': '&larr; Kembali ke Keranjang',
+        'checkout.back': '&larr; Kembali ke Keranjang',
+        'checkout.title': 'Selesaikan Pesananmu',
+        'checkout.empty': 'Keranjang belanjamu kosong. <a href="products.html">Kembali ke toko</a>.',
+        'checkout.form.t': 'Data Penerima',
+        'checkout.autofill.q': 'Gunakan alamat pengiriman terakhir Anda?',
+        'checkout.autofill.btn': 'Isi Otomatis',
+        'checkout.name': 'Nama Lengkap *',
+        'checkout.name.err': 'Masukkan nama lengkap (min. 3 karakter).',
+        'checkout.wa': 'Nomor WhatsApp *',
+        'checkout.wa.err': 'Nomor WhatsApp harus diawali 08 atau 8 (maks 12 digit), contoh: 081234567890.',
+        'checkout.email': 'Email *',
+        'checkout.email.err': 'Masukkan email yang valid (harus berakhiran @gmail.com).',
+        'checkout.addr.t': 'Alamat Pengiriman',
+        'checkout.addr.l': 'Alamat Lengkap *',
+        'checkout.loc.now': 'Lokasi Terkini',
+        'checkout.loc.map': 'Pilih di Peta',
+        'checkout.addr.note': 'Catatan: Silakan tambahkan nomor rumah/blok/RT/RW secara lengkap.',
+        'checkout.addr.err': 'Masukkan alamat lengkap (min. 10 karakter).',
+        'checkout.prov': 'Provinsi *',
+        'checkout.prov.ph': 'Pilih provinsi',
+        'checkout.prov.err': 'Pilih provinsi.',
+        'checkout.city': 'Kota / Kabupaten *',
+        'checkout.city.ph': 'Pilih provinsi dulu',
+        'checkout.city.err': 'Pilih kota/kabupaten.',
+        'checkout.zip': 'Kode Pos *',
+        'checkout.zip.err': 'Kode pos 5 digit.',
+        'checkout.ship': 'Layanan Pengiriman *',
+        'checkout.ship.reg': 'Reguler (J&amp;T / JNE) &mdash; Rp 15.000',
+        'checkout.ship.sameday': 'GoSend Same Day &mdash; Rp 25.000',
+        'checkout.ship.instant': 'GoSend Instant &mdash; Rp 45.000',
+        'checkout.note': 'Catatan untuk Penjual (Opsional)',
+        'checkout.note.ph': 'Contoh: Extra bubble wrap...',
+        'checkout.saveaddr': 'Simpan alamat ini untuk pesanan berikutnya',
+        'checkout.final': 'Ringkasan Akhir',
+        'checkout.shipfee': 'Ongkos Kirim',
+        'checkout.pay.scan': 'Pindai dengan aplikasi Gojek / GoPay kamu.',
+        'checkout.pay.method': 'Metode Pembayaran',
+        'checkout.pay.transfer': 'Transfer Bank',
+        'checkout.pay.proof': 'Unggah Bukti Pembayaran',
+        'checkout.pay.pick': 'Pilih File',
+        'checkout.pay.nofile': 'Belum ada file dipilih',
+        'checkout.pay.submit': 'Kirim Pembayaran & Pesanan',
+        'checkout.proceed': 'Lanjut ke Pembayaran &rarr;',
+        'checkout.map.t': 'Geser Pin ke Rumah Anda',
+        'checkout.map.sub': 'Geser peta atau seret pin merah tepat ke lokasi rumah Anda agar alamat kurir akurat.',
+        'checkout.map.search.ph': 'Cari nama jalan, perumahan, atau gedung...',
+        'checkout.map.search': 'Cari',
+        'checkout.map.detail': 'Detail Nomor Rumah / Blok / RT-RW (Opsional):',
+        'checkout.map.detail.ph': 'Contoh: Blok H3 No. 22, RT 02/RW 05',
+        'checkout.map.use': 'Gunakan Lokasi Ini',
+        'common.cancel': 'Batal',
+        'common.close': 'Tutup',
+        'track.hero.t': 'Lacak Pesanan Anda',
+        'track.hero.p': 'Buka tautan lacak dari email pesananmu, atau masukkan ID pemesanan setelah login.',
+        'track.id.label': 'ID Pemesanan',
+        'track.id.ph': 'Contoh: ORD-1792475795722',
+        'track.hint': 'ID pemesanan dapat ditemukan pada struk pembelian.',
+        'track.btn': 'Lacak Pesanan',
+        'track.btn.search': 'Mencari...',
+        'track.recent': 'Pesanan Terakhir Anda di Perangkat Ini:',
+        'track.err.t': 'ID Pemesanan tidak ditemukan.',
+        'track.err.p': 'Silakan periksa kembali ID Anda atau hubungi kami via WhatsApp.',
+        'track.back': 'Kembali',
+        'track.result.t': 'Hasil Pelacakan Pesanan',
+        'track.print': 'Cetak Struk',
+        'track.k.id': 'ID Pesanan',
+        'track.k.date': 'Tanggal Pesanan',
+        'track.k.status': 'Status Pesanan',
+        'track.k.method': 'Metode Pembayaran',
+        'track.k.delivery': 'Pengiriman',
+        'track.k.total': 'Total Pembayaran',
+        'track.tl.1': 'Pesanan Dibuat',
+        'track.tl.2': 'Diproses',
+        'track.tl.3': 'Dikirim',
+        'track.tl.4': 'Selesai',
+        'track.panel.items': 'Produk dalam Pesanan',
+        'track.receipt.t': 'Bukti Pembayaran',
+        'track.receipt.hint': '(Klik untuk melihat ukuran penuh)',
+        'track.note': 'Pesanan Anda sedang diproses oleh tim kami.',
+        'track.reorder': 'Beli Lagi',
+        'track.noitems': 'Tidak ada item',
+        'track.rate': '★ Beri Ulasan',
+        'track.help.1.t': 'Di mana saya bisa menemukan ID pemesanan?',
+        'track.help.1.p': 'ID pemesanan tercetak pada struk pembayaran yang diterima setelah checkout.',
+        'track.help.2.t': 'Pesanan tidak ditemukan?',
+        'track.help.2.p': 'Pastikan ID diketik dengan benar atau hubungi kami dengan menyertakan bukti pembayaran.',
+        'track.help.wa': 'Hubungi Kami',
+        'acc.gate.t': 'Masuk ke Akunmu',
+        'acc.gate.p': 'Login untuk melihat pesanan, ulasan, dan alamat pengirimanmu.',
+        'acc.gate.btn': 'Masuk dengan Google',
+        'acc.gate.back': '&larr; Kembali ke Beranda',
+        'acc.menu.orders': 'Pesanan Saya',
+        'acc.menu.reviews': 'Ulasan Saya',
+        'acc.menu.addr': 'Alamat Pengiriman',
+        'acc.menu.profile': 'Profil Saya',
+        'acc.menu.logout': 'Keluar',
+        'acc.sec.orders.t': 'Pesanan Saya',
+        'acc.sec.orders.sub': 'Riwayat semua pesananmu di sini.',
+        'acc.sec.reviews.t': 'Ulasan Saya',
+        'acc.sec.reviews.sub': 'Bintang & komentar yang pernah kamu berikan.',
+        'acc.sec.addr.t': 'Alamat Pengiriman',
+        'acc.sec.addr.sub': 'Daftar alamat tersimpan <small>(maks. 3)</small> &mdash; checkout jadi lebih cepat.',
+        'acc.sec.profile.t': 'Profil Saya',
+        'acc.sec.profile.sub': 'Ubah nama tampilan &amp; foto profilmu.',
+        'acc.f.all': 'Semua',
+        'acc.f.pending': 'Menunggu',
+        'acc.f.processing': 'Diproses',
+        'acc.f.shipped': 'Dikirim',
+        'acc.f.completed': 'Selesai',
+        'acc.f.cancelled': 'Dibatalkan',
+        'acc.f.rated': 'Sudah Dibintangi',
+        'acc.f.unrated': 'Belum Dibintangi',
+        'acc.loading.orders': 'Memuat pesanan&hellip;',
+        'acc.loading.reviews': 'Memuat ulasan&hellip;',
+        'acc.loading.addr': 'Memuat alamat&hellip;',
+        'acc.addr.add': '+ Tambah Alamat Baru',
+        'acc.f.name': 'Nama Penerima',
+        'acc.ph.name': 'Nama lengkap',
+        'acc.f.wa': 'Nomor WhatsApp',
+        'acc.f.kel': 'Kelurahan',
+        'acc.ph.kel': 'Nama kelurahan/desa',
+        'acc.f.kec': 'Kecamatan',
+        'acc.ph.kec': 'Nama kecamatan',
+        'acc.f.city': 'Kota / Kabupaten',
+        'acc.ph.city': 'Pilih kota/kabupaten',
+        'acc.f.prov': 'Provinsi',
+        'acc.ph.prov': 'Pilih provinsi',
+        'acc.f.zip': 'Kode Pos',
+        'acc.f.addr': 'Alamat Lengkap (Jalan &amp; Nomor Rumah)',
+        'acc.ph.addr': 'Jl. Contoh No. 10, RT 002/RW 005',
+        'acc.btn.save': 'Simpan Alamat',
+        'acc.prof.unavail': 'Fitur edit profil belum aktif. Jalankan migrasi <code>supabase/profiles.sql</code> di Supabase SQL Editor dulu.',
+        'acc.prof.change': 'Ubah Foto',
+        'acc.prof.google': 'Foto Google',
+        'acc.prof.quota.loading': 'Memuat kuota&hellip;',
+        'acc.prof.name': 'Nama Tampilan',
+        'acc.prof.name.ph': 'Nama kamu',
+        'acc.prof.name.hint': 'Maksimal 30 karakter.',
+        'acc.prof.photo': 'Foto Profil',
+        'acc.prof.google.sub': 'Pakai foto dari akun Google kamu.',
+        'acc.prof.upload': 'Upload dari Perangkat',
+        'acc.prof.upload.sub': 'Gambar JPG/PNG, maksimal 5MB.',
+        'acc.prof.reset': 'Kembali ke Foto Default',
+        'acc.prof.save': 'Simpan Perubahan',
+        'acc.edit.t': 'Ubah Ulasan',
+        'acc.edit.verified': 'Pembelian terverifikasi',
+        'acc.edit.rating': 'Rating kamu',
+        'acc.edit.review': 'Ulasan kamu',
+        'acc.edit.ph': 'Bagaimana rasa, aroma, dan produk ini?...',
+        'acc.edit.help': 'Ceritakan pengalamanmu agar membantu pembeli lain.',
+        'acc.edit.anon': 'Tampilkan sebagai Anonim',
+        'acc.edit.anon.sub': 'Nama ditampilkan menyamar (misal: a*****p) &amp; tanpa foto profil.',
+        'acc.edit.saving': 'Menyimpan ulasan...',
+        'acc.edit.please': 'Mohon tunggu sebentar.',
+        'acc.edit.ok': 'Ulasan Berhasil Diubah!',
+        'acc.edit.ok.sub': 'Perubahan ulasanmu sudah tersimpan.',
+        'cart.viewcart': 'Lihat Keranjang',
+        'cart.item': 'Produk',
+        'cart.qty': 'Jml',
+        'common.ok': 'Mengerti',
+        'track.err.idfill.t': 'ID belum diisi',
+        'track.err.idfill.p': 'Masukkan ID Pemesanan terlebih dahulu.',
+        'track.err.token.t': 'Akses dibatasi',
+        'track.err.token.p': 'Tautan lacak ini tidak cocok dengan pesanan mana pun. Bila ini pesananmu, minta tautan baru ke penjual.',
+        'track.err.login.t': 'Login diperlukan',
+        'track.err.login.p': 'Demi melindungi data pemesan, lacak pesanan hanya bisa dilakukan setelah login. Masuk dengan akun yang dipakai saat memesan.',
+        'track.err.denied.p': 'ID pemesanan ini bukan milik akun yang sedang login, atau tidak ditemukan. Pesanan orang lain tidak dapat ditampilkan.',
+        'track.status.PENDING': 'Menunggu Pembayaran',
+        'track.status.CONFIRMED': 'Diproses',
+        'track.status.PAID': 'Diproses',
+        'track.status.SHIPPED': 'Dikirim',
+        'track.status.DELIVERED': 'Selesai',
+        'track.status.COMPLETED': 'Selesai',
+        'track.status.CANCELLED': 'Dibatalkan',
+        'track.note.PENDING': 'Pesanan Anda sedang menunggu verifikasi pembayaran.',
+        'track.note.CONFIRMED': 'Pembayaran dikonfirmasi dan pesanan sedang diproses.',
+        'track.note.PAID': 'Pembayaran dikonfirmasi dan pesanan sedang diproses.',
+        'track.note.SHIPPED': 'Pesanan telah dikirim. Terima kasih sudah menunggu!',
+        'track.note.DELIVERED': 'Pesanan telah sampai. Terima kasih telah berbelanja!',
+        'track.note.COMPLETED': 'Pesanan telah selesai. Terima kasih telah berbelanja!',
+        'track.note.CANCELLED': 'Pesanan ini telah dibatalkan.',
+        'track.note.unknown': 'Status pesanan: ',
+        'cart.remove.t': 'Hapus dari keranjang?',
+        'cart.remove.msg': 'Yakin ingin menghapus "{n}" dari keranjang?',
+        'cart.remove.yes': 'Ya, Hapus',
+        'logout.t': 'Keluar dari akun?',
+        'logout.msg': 'Sesi loginmu akan berakhir dan keranjang belanja di perangkat ini akan dikosongkan.',
+        'logout.yes': 'Ya, Keluar',
+        'alert.warning': 'Perhatian',
+        'alert.success': 'Berhasil',
+        'alert.danger': 'Gagal',
+        'alert.info': 'Info',
+        'common.okbtn': 'OK',
+        'order.ok.t': 'Pesanan Berhasil Dibuat!',
+        'order.ok.desc': 'Terima kasih telah berbelanja di Kreasi Guna. Detail pesanan telah dikirim ke email kamu.',
+        'order.ok.id': 'Nomor Pesanan',
+        'order.ok.pay': 'Metode Pembayaran',
+        'order.ok.total': 'Total Pembayaran',
+        'order.ok.date': 'Tanggal Pesanan',
+        'order.ok.track': 'Lihat Detail Pesanan',
+        'co.pay.qr': 'Pindai kode QR di atas dengan aplikasi Gojek / GoPay / QRIS apa pun.',
+        'co.pay.transfer.maint': 'Transfer Bank sedang dalam perawatan.',
+        'co.pay.transfer.soon': 'Segera Hadir! Gunakan QRIS untuk sementara.',
+        'co.pay.processing': 'Memproses Pesanan...',
+        'co.pay.receipt.first': 'Unggah bukti pembayaran dulu.',
+        'co.db.na': 'Layanan database tidak tersedia. Coba lagi sebentar.',
+        'co.order.fail': 'Pesanan gagal dikirim: ',
+        'co.note.base': 'Catatan: Silakan tambahkan nomor rumah/blok/RT/RW secara lengkap.',
+        'co.note.map': 'Catatan: Lokasi dari peta berhasil dipilih! Silakan tambahkan nomor rumah/blok/RT/RW jika belum lengkap.',
+        'co.note.gps': 'Catatan: Lokasi terkini berhasil diisi! Silakan tambahkan nomor rumah/blok/RT/RW secara manual.',
+        'co.note.approx': 'Catatan: Silakan lengkapi/ubah alamat ini dengan nomor rumah/blok Anda yang tepat. <span style="color:#d9381e;">(Terdeteksi sebagai lokasi perkiraan - Akurasi: ~{n}m)</span>',
+        'co.geo.outarea': 'Lokasi Anda terdeteksi di luar area pengiriman kami (Jakarta, Bekasi, Bandung, Surabaya — khusus Jawa). Silakan pilih kota pengiriman terdekat secara manual.',
+        'co.geo.searchfail': 'Gagal melakukan pencarian alamat. Silakan ketik alamat Anda secara manual.',
+        'co.geo.listfail': 'Gagal mencari lokasi. Periksa koneksi internet Anda.',
+        'co.geo.autoaddrfail': 'Gagal mengambil alamat otomatis. Silakan ketik alamat Anda secara manual.',
+        'co.geo.noloc': 'Gagal mendeteksi lokasi terkini.',
+        'co.geo.denied': 'Akses lokasi ditolak oleh browser/pengguna. Silakan isi alamat secara manual.',
+        'co.geo.gpsfail': 'Gagal mendeteksi lokasi otomatis. Peta akan dibuka di koordinat default (Jakarta), silakan geser pin ke lokasi Anda.',
+        'form.name.required': 'Nama wajib diisi.',
+        'form.name.min': 'Nama minimal 3 karakter.',
+        'form.name.max': 'Nama maksimal 30 karakter.',
+        'form.name.letters': 'Nama harus mengandung huruf.',
+        'form.phone.required': 'Nomor WhatsApp wajib diisi.',
+        'form.phone.format': 'Nomor WhatsApp harus diawali 08 atau 8 (maks 12 digit).',
+        'form.email.required': 'Email wajib diisi.',
+        'form.email.gmail': 'Email harus berakhiran @gmail.com.',
+        'form.email.invalid': 'Masukkan alamat email yang valid.',
+        'form.addr.min': 'Alamat minimal 10 karakter.',
+        'form.addr.max': 'Alamat maksimal 300 karakter.',
+        'form.zip.format': 'Kode pos 5 digit angka.',
+        'form.prov.pick': 'Pilih provinsi.',
+        'form.city.pick': 'Pilih kota/kabupaten.',
+        'form.kel.required': 'Kelurahan wajib diisi.',
+        'form.kel.min': 'Kelurahan minimal 2 karakter.',
+        'form.kel.max': 'Kelurahan maksimal 80 karakter.',
+        'form.kec.required': 'Kecamatan wajib diisi.',
+        'form.kec.min': 'Kecamatan minimal 2 karakter.',
+        'form.kec.max': 'Kecamatan maksimal 80 karakter.',
+        'form.msg.required': 'Pesan wajib diisi.',
+        'form.msg.min': 'Pesan minimal 10 karakter.',
+        'rate.title': 'Beri Ulasan',
+        'rate.title.prefix': 'Beri Ulasan: ',
+        'rate.q1': 'Bagaimana pengalamanmu?',
+        'rate.q2': 'Ulasan kamu (opsional)',
+        'rate.photo': 'Tambah foto (opsional, maksimal 3)',
+        'rate.submit': 'Kirim Ulasan ★',
+        'rate.sending': 'Mengirim ulasan...',
+        'rate.ok.t': 'Ulasan Berhasil Dikirim!',
+        'rate.ok.sub': 'Terima kasih telah berbagi pengalamanmu. Ulasanmu sangat berarti bagi kami dan pembeli lainnya.',
+        'rate.order': 'Pesanan ',
+        'rate.picked': 'Kamu memilih: ',
+        'rate.lbl.1': 'Sangat buruk',
+        'rate.lbl.2': 'Kurang baik',
+        'rate.lbl.3': 'Cukup',
+        'rate.lbl.4': 'Bagus',
+        'rate.lbl.5': 'Sangat puas',
+        'rate.fail': 'Gagal menyimpan rating. Coba lagi.',
+        'rate.sendfail': 'Gagal mengirim ulasan. Coba lagi.',
+        'acc.saved': 'Tersimpan ✓',
+        'confirm.t': 'Yakin?',
+        'common.yes': 'Ya',
+        'addrbook.title': 'Alamat Tersimpan',
+        'addrbook.max': '(maks. 3)',
+        'addrbook.save': '+ Simpan alamat ini',
+        'addrbook.empty': 'Belum ada alamat tersimpan. Isi form lalu simpan untuk checkout lebih cepat next time.',
+        'acc.viewdetail': 'Lihat Detail',
+        'acc.hidedetail': 'Sembunyikan Detail',
+        'acc.track': 'Lacak',
+        'acc.order.empty': 'Belum ada pesanan.',
+        'acc.order.startshop': 'Mulai Belanja',
+        'acc.order.nocat': 'Tidak ada pesanan dengan kategori ini.',
+        'acc.order.showall': 'Tampilkan Semua',
+        'acc.order.loadfail': 'Gagal memuat pesanan. Muat ulang halaman untuk coba lagi.',
+        'acc.order.more': '+{n} lainnya',
+        'acc.note.PENDING': 'Pesananmu sedang menunggu verifikasi pembayaran dari tim kami.',
+        'acc.note.CONFIRMED': 'Pembayaran dikonfirmasi dan pesananmu sedang diproses.',
+        'acc.note.PAID': 'Pembayaran dikonfirmasi dan pesananmu sedang diproses.',
+        'acc.note.SHIPPED': 'Kabar baik! Kopimu sedang dalam perjalanan ke alamatmu.',
+        'acc.note.COMPLETED': 'Pesanan selesai. Semoga kamu suka Smart Drip Coffee-mu!',
+        'acc.note.DELIVERED': 'Pesanan selesai. Semoga kamu suka Smart Drip Coffee-mu!',
+        'acc.note.CANCELLED': 'Pesanan ini dibatalkan. Hubungi kami untuk info lebih lanjut.',
+        'acc.note.default': 'Pesanan sedang diproses.',
+        'acc.detail.summary': 'Ringkasan Produk',
+        'acc.detail.nosummary': 'Tidak ada rincian produk.',
+        'acc.detail.ship': 'Informasi Pengiriman',
+        'acc.lbl.name': 'Nama:',
+        'acc.lbl.phone': 'Telepon:',
+        'acc.lbl.addr': 'Alamat:',
+        'acc.lbl.ship': 'Pengiriman:',
+        'acc.lbl.pay': 'Pembayaran:',
+        'acc.receipt': 'Bukti Pembayaran:',
+        'acc.buyall': 'Beli Lagi Semua',
+        'acc.gone': 'Produk "{n}" sudah tidak ada di katalog.',
+        'acc.soldout': 'Maaf, "{n}" sedang habis.',
+        'acc.stockfull': 'Stok tidak mencukupi (sudah penuh di keranjang).',
+        'acc.added': '"{n}" × {m} ditambahkan ke keranjang',
+        'acc.addedbtn': '✓ Ditambahkan',
+        'acc.rev.general': 'Ulasan Umum',
+        'acc.rev.nocomment': 'Tanpa komentar.',
+        'acc.rev.edit': 'Ubah',
+        'acc.rev.delete': 'Hapus',
+        'acc.edit.nomore': 'Tidak bisa diubah lagi',
+        'acc.edit.left': 'Sisa {n}× ubah',
+        'acc.rev.unrated': 'Belum dibintangi · Order {n}',
+        'acc.rev.empty': 'Belum ada ulasan. Nilai pesananmu lewat halaman Track Order.',
+        'acc.rev.nocat': 'Tidak ada ulasan dengan kategori ini.',
+        'acc.rev.loadfail': 'Gagal memuat ulasan. Muat ulang halaman untuk coba lagi.',
+        'acc.edit.max': 'Ulasan hanya bisa diubah maksimal 2 kali.',
+        'acc.edit.empty': 'Tulis komentar dulu sebelum menyimpan.',
+        'acc.edit.fail': 'Gagal mengubah ulasan: {n}',
+        'acc.edit.trylater': 'coba lagi nanti.',
+        'acc.delrev.t': 'Hapus ulasan ini?',
+        'acc.delrev.m': 'Ulasan yang dihapus tidak bisa dikembalikan.',
+        'acc.delrev.fail': 'Gagal menghapus ulasan: {n}',
+        'acc.delrev.yes': 'Ya, Hapus',
+        'acc.addr.empty': 'Belum ada alamat tersimpan.',
+        'acc.addr.del.t': 'Hapus alamat ini?',
+        'acc.addr.del.m': 'Alamat ini akan dihapus dari daftar alamat tersimpan.',
+        'acc.quota.left': 'Sisa {n} perubahan hari ini',
+        'acc.quota.out': 'Kuota habis — kembali besok',
+        'acc.quota.empty': 'Kuota perubahan hari ini sudah habis. Kembali besok ya!',
+        'acc.prof.self': 'Foto Sendiri',
+        'acc.prof.alt': 'Foto profil',
+        'acc.prof.altyou': 'Foto kamu',
+        'acc.savephoto.t': 'Simpan Foto Baru',
+        'acc.savephoto.m': 'Yakin mau ganti foto profil dengan foto ini? Perubahan akan disimpan (memakai kuota hari ini).',
+        'acc.savephoto.yes': 'Ya, Simpan',
+        'acc.resetphoto.t': 'Kembali ke Foto Default',
+        'acc.resetphoto.m': 'Kamu yakin mau kembali ke foto akun default (foto Google)?',
+        'acc.resetphoto.yes': 'Ya, Kembali',
+        'acc.file.type': 'File harus berupa gambar: {n}',
+        'acc.file.size': 'Ukuran foto maksimal 5MB: {n}',
+        'acc.pickfirst': 'Pilih dulu foto yang mau diupload.',
+        'acc.saving': 'Menyimpan…',
+        'acc.uploadfail': 'Upload foto gagal.',
+        'acc.session.expired': 'Sesi kamu berakhir. Login ulang dulu.',
+        'acc.nochanges': 'Tidak ada perubahan untuk disimpan.',
+        'acc.prof.saved': 'Profil tersimpan! Sisa {n} perubahan hari ini.',
+        'acc.prof.fail': 'Gagal menyimpan profil.',
+        'acc.prof.savefail': 'Gagal menyimpan.',
+        'acc.user': 'Pengguna',
+        'acc.st.PENDING': 'Menunggu',
+        'acc.st.CONFIRMED': 'Diproses',
+        'acc.st.PAID': 'Diproses',
+        'acc.st.SHIPPED': 'Dikirim',
+        'acc.st.DELIVERED': 'Selesai',
+        'acc.st.COMPLETED': 'Selesai',
+        'acc.st.CANCELLED': 'Dibatalkan',
+        'acc.kel': 'Kel. ',
+        'acc.kec': 'Kec. ',
+        'sel.city.jakarta-pusat': 'Jakarta Pusat',
+        'sel.city.jakarta-selatan': 'Jakarta Selatan',
+        'sel.city.jakarta-timur': 'Jakarta Timur',
+        'sel.city.jakarta-barat': 'Jakarta Barat',
+        'sel.city.jakarta-utara': 'Jakarta Utara',
+        'sel.city.kota-bekasi': 'Kota Bekasi',
+        'sel.city.kab-bekasi': 'Kabupaten Bekasi',
+        'sel.city.kota-bandung': 'Kota Bandung',
+        'sel.city.kab-bandung': 'Kabupaten Bandung',
+        'sel.city.kota-surabaya': 'Kota Surabaya',
+        'sel.prov.jakarta': 'DKI Jakarta',
+        'sel.prov.jawa-barat': 'Jawa Barat',
+        'sel.prov.jawa-timur': 'Jawa Timur'
     },
     en: {
         'nav.home': 'Home',
@@ -342,6 +734,7 @@ const I18N = {
         'prod.low': 'Only {n} left!',
         'prod.nodesc': 'No description available for this product.',
         'prod.stock': 'Stock: {n} units',
+        'prod.loading': 'Loading products...',
         'prod.desc': 'Description',
         'prod.reviews': 'Buyer Reviews',
         'prod.seeall': 'See all reviews ({n})',
@@ -412,7 +805,398 @@ const I18N = {
         'contact.err.msg': 'Message is required (min. 10 characters).',
         'contact.btn.email': 'Send to Email',
         'contact.btn.wa': 'Contact via WhatsApp',
-        'contact.admin.q': 'Managing the brew house?'
+        'contact.admin.q': 'Managing the brew house?',
+        'cart.title': 'Your Cart',
+        'cart.empty': 'Your cart is empty.',
+        'cart.browse': 'Browse Products',
+        'cart.continue': '&larr; Continue Shopping',
+        'cart.quickadd': 'Add More Products',
+        'cart.hide': 'Hide',
+        'cart.show': 'Show',
+        'cart.seeall': 'See All &rarr;',
+        'cart.summary': 'Order Summary',
+        'cart.subtotal': 'Subtotal',
+        'cart.total': 'Total',
+        'cart.checkout': 'Checkout Now &rarr;',
+        'step.cart': 'Cart',
+        'step.details': 'Details',
+        'step.pay': 'Pay',
+        'gate.title': 'Checkout',
+        'gate.sub': 'Choose how to continue your order.',
+        'gate.google.t': 'Login with Google',
+        'gate.google.p': 'Faster and easier to track your orders.',
+        'gate.google.btn': 'Login with Google',
+        'gate.guest.t': 'Continue as Guest',
+        'gate.guest.p': 'No login needed. Orders can still be tracked with order number and email.',
+        'gate.guest.btn': 'Continue as Guest',
+        'gate.info.t': 'By continuing as a guest, you can still:',
+        'gate.info.1': 'Make payments',
+        'gate.info.2': 'Receive order proof via email',
+        'gate.info.3': 'Track orders using order number + email',
+        'gate.back': '&larr; Back to Cart',
+        'checkout.back': '&larr; Back to Cart',
+        'checkout.title': 'Complete Your Order',
+        'checkout.empty': 'Your cart is empty. <a href="products.html">Go back to shop</a>.',
+        'checkout.form.t': 'Recipient Details',
+        'checkout.autofill.q': 'Use your last shipping address?',
+        'checkout.autofill.btn': 'Auto Fill',
+        'checkout.name': 'Full Name *',
+        'checkout.name.err': 'Enter your full name (min. 3 characters).',
+        'checkout.wa': 'WhatsApp Number *',
+        'checkout.wa.err': 'WhatsApp number must start with 08 or 8 (max 12 digits), e.g. 081234567890.',
+        'checkout.email': 'Email *',
+        'checkout.email.err': 'Enter a valid email (must end with @gmail.com).',
+        'checkout.addr.t': 'Shipping Address',
+        'checkout.addr.l': 'Full Address *',
+        'checkout.loc.now': 'Current Location',
+        'checkout.loc.map': 'Pick on Map',
+        'checkout.addr.note': 'Note: Please add your house number/block/RT/RW in full.',
+        'checkout.addr.err': 'Enter a complete address (min. 10 characters).',
+        'checkout.prov': 'Province *',
+        'checkout.prov.ph': 'Select province',
+        'checkout.prov.err': 'Select a province.',
+        'checkout.city': 'City / Regency *',
+        'checkout.city.ph': 'Select a province first',
+        'checkout.city.err': 'Select a city/regency.',
+        'checkout.zip': 'Postal Code *',
+        'checkout.zip.err': '5-digit postal code.',
+        'checkout.ship': 'Delivery Service *',
+        'checkout.ship.reg': 'Regular (J&amp;T / JNE) &mdash; Rp 15.000',
+        'checkout.ship.sameday': 'GoSend Same Day &mdash; Rp 25.000',
+        'checkout.ship.instant': 'GoSend Instant &mdash; Rp 45.000',
+        'checkout.note': 'Note for Seller (Optional)',
+        'checkout.note.ph': 'e.g. Extra bubble wrap...',
+        'checkout.saveaddr': 'Save this address for future orders',
+        'checkout.final': 'Final Summary',
+        'checkout.shipfee': 'Shipping Fee',
+        'checkout.pay.scan': 'Scan with your Gojek / GoPay app.',
+        'checkout.pay.method': 'Payment Method',
+        'checkout.pay.transfer': 'Bank Transfer',
+        'checkout.pay.proof': 'Upload Payment Proof',
+        'checkout.pay.pick': 'Choose File',
+        'checkout.pay.nofile': 'No file selected',
+        'checkout.pay.submit': 'Submit Payment & Order',
+        'checkout.proceed': 'Proceed to Payment &rarr;',
+        'checkout.map.t': 'Drag the Pin to Your Home',
+        'checkout.map.sub': 'Drag the map or drop the red pin exactly at your home location so the courier address is accurate.',
+        'checkout.map.search.ph': 'Search street, neighborhood, or building name...',
+        'checkout.map.search': 'Search',
+        'checkout.map.detail': 'House Number / Block / RT-RW Details (Optional):',
+        'checkout.map.detail.ph': 'e.g. Block H3 No. 22, RT 02/RW 05',
+        'checkout.map.use': 'Use This Location',
+        'common.cancel': 'Cancel',
+        'common.close': 'Close',
+        'track.hero.t': 'Track Your Order',
+        'track.hero.p': 'Open the tracking link from your order email, or enter your order ID after logging in.',
+        'track.id.label': 'Order ID',
+        'track.id.ph': 'e.g. ORD-1792475795722',
+        'track.hint': 'The order ID can be found on your purchase receipt.',
+        'track.btn': 'Track Order',
+        'track.btn.search': 'Searching...',
+        'track.recent': 'Your Recent Orders on This Device:',
+        'track.err.t': 'Order ID not found.',
+        'track.err.p': 'Please check your ID again or contact us via WhatsApp.',
+        'track.back': 'Back',
+        'track.result.t': 'Order Tracking Result',
+        'track.print': 'Print Receipt',
+        'track.k.id': 'Order ID',
+        'track.k.date': 'Order Date',
+        'track.k.status': 'Order Status',
+        'track.k.method': 'Payment Method',
+        'track.k.delivery': 'Delivery',
+        'track.k.total': 'Total Payment',
+        'track.tl.1': 'Order Placed',
+        'track.tl.2': 'Processing',
+        'track.tl.3': 'Shipped',
+        'track.tl.4': 'Completed',
+        'track.panel.items': 'Items in Order',
+        'track.receipt.t': 'Payment Proof',
+        'track.receipt.hint': '(Click to view full size)',
+        'track.note': 'Your order is being processed by our team.',
+        'track.reorder': 'Buy Again',
+        'track.noitems': 'No items',
+        'track.rate': '★ Rate & Review',
+        'track.help.1.t': 'Where can I find my order ID?',
+        'track.help.1.p': 'The order ID is printed on the payment receipt received after checkout.',
+        'track.help.2.t': 'Order not found?',
+        'track.help.2.p': 'Make sure the ID is typed correctly or contact us with your payment proof.',
+        'track.help.wa': 'Contact Us',
+        'acc.gate.t': 'Log in to Your Account',
+        'acc.gate.p': 'Log in to view your orders, reviews, and shipping addresses.',
+        'acc.gate.btn': 'Log in with Google',
+        'acc.gate.back': '&larr; Back to Home',
+        'acc.menu.orders': 'My Orders',
+        'acc.menu.reviews': 'My Reviews',
+        'acc.menu.addr': 'Shipping Addresses',
+        'acc.menu.profile': 'My Profile',
+        'acc.menu.logout': 'Logout',
+        'acc.sec.orders.t': 'My Orders',
+        'acc.sec.orders.sub': 'History of all your orders here.',
+        'acc.sec.reviews.t': 'My Reviews',
+        'acc.sec.reviews.sub': 'Stars & comments you have given.',
+        'acc.sec.addr.t': 'Shipping Addresses',
+        'acc.sec.addr.sub': 'Saved address list <small>(max 3)</small> &mdash; faster checkout.',
+        'acc.sec.profile.t': 'My Profile',
+        'acc.sec.profile.sub': 'Change your display name & profile photo.',
+        'acc.f.all': 'All',
+        'acc.f.pending': 'Pending',
+        'acc.f.processing': 'Processing',
+        'acc.f.shipped': 'Shipped',
+        'acc.f.completed': 'Completed',
+        'acc.f.cancelled': 'Cancelled',
+        'acc.f.rated': 'Rated',
+        'acc.f.unrated': 'Not Rated Yet',
+        'acc.loading.orders': 'Loading orders\u2026',
+        'acc.loading.reviews': 'Loading reviews\u2026',
+        'acc.loading.addr': 'Loading addresses\u2026',
+        'acc.addr.add': '+ Add New Address',
+        'acc.f.name': 'Recipient Name',
+        'acc.ph.name': 'Full name',
+        'acc.f.wa': 'WhatsApp Number',
+        'acc.f.kel': 'Village',
+        'acc.ph.kel': 'Village name',
+        'acc.f.kec': 'District',
+        'acc.ph.kec': 'District name',
+        'acc.f.city': 'City / Regency',
+        'acc.ph.city': 'Select city/regency',
+        'acc.f.prov': 'Province',
+        'acc.ph.prov': 'Select province',
+        'acc.f.zip': 'Postal Code',
+        'acc.f.addr': 'Full Address (Street & House Number)',
+        'acc.ph.addr': '123 Example St No. 10, RT 002/RW 005',
+        'acc.btn.save': 'Save Address',
+        'acc.prof.unavail': 'Profile editing is not enabled yet. Run the <code>supabase/profiles.sql</code> migration in Supabase SQL Editor first.',
+        'acc.prof.change': 'Change Photo',
+        'acc.prof.google': 'Google Photo',
+        'acc.prof.quota.loading': 'Loading quota\u2026',
+        'acc.prof.name': 'Display Name',
+        'acc.prof.name.ph': 'Your name',
+        'acc.prof.name.hint': 'Maximum 30 characters.',
+        'acc.prof.photo': 'Profile Photo',
+        'acc.prof.google.sub': 'Use the photo from your Google account.',
+        'acc.prof.upload': 'Upload from Device',
+        'acc.prof.upload.sub': 'JPG/PNG image, max 5MB.',
+        'acc.prof.reset': 'Back to Default Photo',
+        'acc.prof.save': 'Save Changes',
+        'acc.edit.t': 'Edit Review',
+        'acc.edit.verified': 'Verified purchase',
+        'acc.edit.rating': 'Your rating',
+        'acc.edit.review': 'Your review',
+        'acc.edit.ph': 'How do the taste, aroma, and product feel?...',
+        'acc.edit.help': 'Share your experience to help other buyers.',
+        'acc.edit.anon': 'Show as Anonymous',
+        'acc.edit.anon.sub': 'Name shown masked (e.g. a*****p) &amp; without profile photo.',
+        'acc.edit.saving': 'Saving review...',
+        'acc.edit.please': 'Please wait a moment.',
+        'acc.edit.ok': 'Review Updated!',
+        'acc.edit.ok.sub': 'Your review changes have been saved.',
+        'cart.viewcart': 'View Cart',
+        'cart.item': 'Item',
+        'cart.qty': 'Qty',
+        'common.ok': 'Got it',
+        'track.err.idfill.t': 'Order ID not entered',
+        'track.err.idfill.p': 'Please enter your Order ID first.',
+        'track.err.token.t': 'Access restricted',
+        'track.err.token.p': "This tracking link doesn't match any order. If this is your order, ask the seller for a new link.",
+        'track.err.login.t': 'Login required',
+        'track.err.login.p': 'To protect buyer data, order tracking is only available after login. Sign in with the account used to place the order.',
+        'track.err.denied.p': "This order ID doesn't belong to the signed-in account or was not found. Other people's orders cannot be shown.",
+        'track.status.PENDING': 'Awaiting Payment',
+        'track.status.CONFIRMED': 'Processing',
+        'track.status.PAID': 'Processing',
+        'track.status.SHIPPED': 'Shipped',
+        'track.status.DELIVERED': 'Completed',
+        'track.status.COMPLETED': 'Completed',
+        'track.status.CANCELLED': 'Cancelled',
+        'track.note.PENDING': 'Your order is awaiting payment verification.',
+        'track.note.CONFIRMED': 'Payment confirmed and your order is being processed.',
+        'track.note.PAID': 'Payment confirmed and your order is being processed.',
+        'track.note.SHIPPED': 'Your order has been shipped. Thank you for waiting!',
+        'track.note.DELIVERED': 'Your order has arrived. Thank you for shopping with us!',
+        'track.note.COMPLETED': 'Your order is complete. Thank you for shopping with us!',
+        'track.note.CANCELLED': 'This order has been cancelled.',
+        'track.note.unknown': 'Order status: ',
+        'cart.remove.t': 'Remove from cart?',
+        'cart.remove.msg': 'Are you sure you want to remove "{n}" from the cart?',
+        'cart.remove.yes': 'Yes, Remove',
+        'logout.t': 'Log out of your account?',
+        'logout.msg': 'Your login session will end and the shopping cart on this device will be cleared.',
+        'logout.yes': 'Yes, Log Out',
+        'alert.warning': 'Attention',
+        'alert.success': 'Success',
+        'alert.danger': 'Failed',
+        'alert.info': 'Info',
+        'common.okbtn': 'OK',
+        'order.ok.t': 'Order Placed Successfully!',
+        'order.ok.desc': 'Thank you for shopping at Kreasi Guna. Order details have been sent to your email.',
+        'order.ok.id': 'Order Number',
+        'order.ok.pay': 'Payment Method',
+        'order.ok.total': 'Total Payment',
+        'order.ok.date': 'Order Date',
+        'order.ok.track': 'View Order Details',
+        'co.pay.qr': 'Scan the QR code above with your Gojek / GoPay / Any QRIS app.',
+        'co.pay.transfer.maint': 'Direct Bank Transfer is currently under maintenance.',
+        'co.pay.transfer.soon': 'Coming Soon! Please use QRIS for now.',
+        'co.pay.processing': 'Processing Order...',
+        'co.pay.receipt.first': 'Upload your payment proof first.',
+        'co.db.na': 'Database service is unavailable. Please try again shortly.',
+        'co.order.fail': 'Failed to submit order: ',
+        'co.note.base': 'Note: Please add your house number / block / RT-RW in full.',
+        'co.note.map': 'Note: Location successfully picked from the map! Please add your house number / block / RT-RW if incomplete.',
+        'co.note.gps': 'Note: Current location successfully filled! Please add your house number / block / RT-RW manually.',
+        'co.note.approx': 'Note: Please complete/change this address with your exact house number / block. <span style="color:#d9381e;">(Detected as approximate location - Accuracy: ~{n}m)</span>',
+        'co.geo.outarea': 'Your location is detected outside our delivery area (Jakarta, Bekasi, Bandung, Surabaya — Java only). Please choose the nearest delivery city manually.',
+        'co.geo.searchfail': 'Address search failed. Please type your address manually.',
+        'co.geo.listfail': 'Location search failed. Check your internet connection.',
+        'co.geo.autoaddrfail': 'Failed to fetch the address automatically. Please type your address manually.',
+        'co.geo.noloc': 'Failed to detect your current location.',
+        'co.geo.denied': 'Location access was denied by the browser/user. Please fill in your address manually.',
+        'co.geo.gpsfail': 'Failed to detect location automatically. The map will open at the default coordinates (Jakarta) — please drag the pin to your location.',
+        'form.name.required': 'Name is required.',
+        'form.name.min': 'Name must be at least 3 characters.',
+        'form.name.max': 'Name must be at most 30 characters.',
+        'form.name.letters': 'Name must contain letters.',
+        'form.phone.required': 'WhatsApp number is required.',
+        'form.phone.format': 'WhatsApp number must start with 08 or 8 (max 12 digits).',
+        'form.email.required': 'Email is required.',
+        'form.email.gmail': 'Email must end with @gmail.com.',
+        'form.email.invalid': 'Enter a valid email address.',
+        'form.addr.min': 'Address must be at least 10 characters.',
+        'form.addr.max': 'Address must be at most 300 characters.',
+        'form.zip.format': 'Postal code must be 5 digits.',
+        'form.prov.pick': 'Choose a province.',
+        'form.city.pick': 'Choose a city/regency.',
+        'form.kel.required': 'Sub-district is required.',
+        'form.kel.min': 'Sub-district must be at least 2 characters.',
+        'form.kel.max': 'Sub-district must be at most 80 characters.',
+        'form.kec.required': 'District is required.',
+        'form.kec.min': 'District must be at least 2 characters.',
+        'form.kec.max': 'District must be at most 80 characters.',
+        'form.msg.required': 'Message is required.',
+        'form.msg.min': 'Message must be at least 10 characters.',
+        'rate.title': 'Write a Review',
+        'rate.title.prefix': 'Write a Review: ',
+        'rate.q1': 'How was your experience?',
+        'rate.q2': 'Your review (optional)',
+        'rate.photo': 'Add photos (optional, max 3)',
+        'rate.submit': 'Submit Review ★',
+        'rate.sending': 'Sending review...',
+        'rate.ok.t': 'Review Sent Successfully!',
+        'rate.ok.sub': 'Thank you for sharing your experience. Your review means a lot to us and other buyers.',
+        'rate.order': 'Order ',
+        'rate.picked': 'You picked: ',
+        'rate.lbl.1': 'Very poor',
+        'rate.lbl.2': 'Not great',
+        'rate.lbl.3': 'Average',
+        'rate.lbl.4': 'Good',
+        'rate.lbl.5': 'Very satisfied',
+        'rate.fail': 'Failed to save rating. Try again.',
+        'rate.sendfail': 'Failed to send review. Try again.',
+        'acc.saved': 'Saved ✓',
+        'confirm.t': 'Are you sure?',
+        'common.yes': 'Yes',
+        'addrbook.title': 'Saved Addresses',
+        'addrbook.max': '(max. 3)',
+        'addrbook.save': '+ Save this address',
+        'addrbook.empty': 'No saved addresses yet. Fill in the form and save for a faster checkout next time.',
+        'acc.viewdetail': 'View Details',
+        'acc.hidedetail': 'Hide Details',
+        'acc.track': 'Track',
+        'acc.order.empty': 'No orders yet.',
+        'acc.order.startshop': 'Start Shopping',
+        'acc.order.nocat': 'No orders in this category.',
+        'acc.order.showall': 'Show All',
+        'acc.order.loadfail': 'Failed to load orders. Reload the page to try again.',
+        'acc.order.more': '+{n} more',
+        'acc.note.PENDING': 'Your order is waiting for payment verification from our team.',
+        'acc.note.CONFIRMED': 'Payment confirmed and your order is being processed.',
+        'acc.note.PAID': 'Payment confirmed and your order is being processed.',
+        'acc.note.SHIPPED': 'Good news! Your coffee is on its way to your address.',
+        'acc.note.COMPLETED': 'Order complete. We hope you enjoy your Smart Drip Coffee!',
+        'acc.note.DELIVERED': 'Order complete. We hope you enjoy your Smart Drip Coffee!',
+        'acc.note.CANCELLED': 'This order was cancelled. Contact us for more information.',
+        'acc.note.default': 'Your order is being processed.',
+        'acc.detail.summary': 'Order Summary',
+        'acc.detail.nosummary': 'No product details available.',
+        'acc.detail.ship': 'Shipping Information',
+        'acc.lbl.name': 'Name:',
+        'acc.lbl.phone': 'Phone:',
+        'acc.lbl.addr': 'Address:',
+        'acc.lbl.ship': 'Shipping:',
+        'acc.lbl.pay': 'Payment:',
+        'acc.receipt': 'Payment Proof:',
+        'acc.buyall': 'Buy All Again',
+        'acc.gone': 'Product "{n}" is no longer in the catalog.',
+        'acc.soldout': 'Sorry, "{n}" is out of stock.',
+        'acc.stockfull': 'Not enough stock (cart is already full).',
+        'acc.added': '"{n}" × {m} added to cart',
+        'acc.addedbtn': '✓ Added',
+        'acc.rev.general': 'General Review',
+        'acc.rev.nocomment': 'No comment.',
+        'acc.rev.edit': 'Edit',
+        'acc.rev.delete': 'Delete',
+        'acc.edit.nomore': 'No more edits',
+        'acc.edit.left': '{n} edits left',
+        'acc.rev.unrated': 'Not rated yet · Order {n}',
+        'acc.rev.empty': 'No reviews yet. Rate your orders via the Track Order page.',
+        'acc.rev.nocat': 'No reviews in this category.',
+        'acc.rev.loadfail': 'Failed to load reviews. Reload the page to try again.',
+        'acc.edit.max': 'Reviews can be edited at most 2 times.',
+        'acc.edit.empty': 'Write a comment before saving.',
+        'acc.edit.fail': 'Failed to update review: {n}',
+        'acc.edit.trylater': 'try again later.',
+        'acc.delrev.t': 'Delete this review?',
+        'acc.delrev.m': 'Deleted reviews cannot be restored.',
+        'acc.delrev.fail': 'Failed to delete review: {n}',
+        'acc.delrev.yes': 'Yes, Delete',
+        'acc.addr.empty': 'No saved addresses yet.',
+        'acc.addr.del.t': 'Delete this address?',
+        'acc.addr.del.m': 'This address will be removed from your saved addresses.',
+        'acc.quota.left': '{n} changes left today',
+        'acc.quota.out': 'Quota used — come back tomorrow',
+        'acc.quota.empty': 'You have used all changes for today. Come back tomorrow!',
+        'acc.prof.self': 'Your Photo',
+        'acc.prof.alt': 'Profile photo',
+        'acc.prof.altyou': 'Your photo',
+        'acc.savephoto.t': 'Save New Photo',
+        'acc.savephoto.m': 'Change your profile photo to this one? The change will be saved (uses today\u2019s quota).',
+        'acc.savephoto.yes': 'Yes, Save',
+        'acc.resetphoto.t': 'Revert to Default Photo',
+        'acc.resetphoto.m': 'Revert to your default account photo (Google photo)?',
+        'acc.resetphoto.yes': 'Yes, Revert',
+        'acc.file.type': 'File must be an image: {n}',
+        'acc.file.size': 'Photo size max 5MB: {n}',
+        'acc.pickfirst': 'Choose the photo to upload first.',
+        'acc.saving': 'Saving\u2026',
+        'acc.uploadfail': 'Photo upload failed.',
+        'acc.session.expired': 'Your session expired. Please log in again.',
+        'acc.nochanges': 'No changes to save.',
+        'acc.prof.saved': 'Profile saved! {n} changes left today.',
+        'acc.prof.fail': 'Failed to save profile.',
+        'acc.prof.savefail': 'Failed to save.',
+        'acc.user': 'User',
+        'acc.st.PENDING': 'Pending',
+        'acc.st.CONFIRMED': 'Processing',
+        'acc.st.PAID': 'Processing',
+        'acc.st.SHIPPED': 'Shipped',
+        'acc.st.DELIVERED': 'Completed',
+        'acc.st.COMPLETED': 'Completed',
+        'acc.st.CANCELLED': 'Cancelled',
+        'acc.kel': 'Ward ',
+        'acc.kec': 'District ',
+        'sel.city.jakarta-pusat': 'Central Jakarta',
+        'sel.city.jakarta-selatan': 'South Jakarta',
+        'sel.city.jakarta-timur': 'East Jakarta',
+        'sel.city.jakarta-barat': 'West Jakarta',
+        'sel.city.jakarta-utara': 'North Jakarta',
+        'sel.city.kota-bekasi': 'Bekasi City',
+        'sel.city.kab-bekasi': 'Bekasi Regency',
+        'sel.city.kota-bandung': 'Bandung City',
+        'sel.city.kab-bandung': 'Bandung Regency',
+        'sel.city.kota-surabaya': 'Surabaya City',
+        'sel.prov.jakarta': 'DKI Jakarta',
+        'sel.prov.jawa-barat': 'West Java',
+        'sel.prov.jawa-timur': 'East Java'
     }
 };
 
@@ -440,6 +1224,12 @@ function t(key) {
     return (I18N[currentLang] && I18N[currentLang][key] !== undefined)
         ? I18N[currentLang][key]
         : key;
+}
+
+/* Alias t() untuk dipakai di scope yang mendeklarasikan variabel lokal `t`
+   (mis. FORM_VALIDATORS), supaya tidak ter-shadow. */
+function tr(key) {
+    return t(key);
 }
 
 function applyLang(lang) {
@@ -490,6 +1280,30 @@ window.onLangChange = function () {
         }
         const tg = document.getElementById('testimonials-grid');
         if (tg && tg.querySelector('.no-reviews')) renderTestimonials();
+
+        // Keranjang (halaman cart + preview dropdown di nav)
+        if (typeof renderCart === 'function') renderCart();
+        if (typeof renderCartPreview === 'function') renderCartPreview();
+
+        // Modal ulasan produk: kapasitas bintang + judul/kartu yang memakai nama produk
+        const rs = document.getElementById('rate-stars');
+        if (rs && rs.dataset.ready) { delete rs.dataset.ready; previewRateStars(0); }
+        const rt = document.getElementById('rate-modal-title');
+        if (rt && rt.dataset.pname) rt.innerText = t('rate.title.prefix') + rt.dataset.pname;
+        const ro = document.getElementById('rate-card-order');
+        if (ro && ro.dataset.orderid) ro.innerText = t('rate.order') + ro.dataset.orderid;
+
+        // Hasil lacak pesanan: render ulang agar status/catatan berganti bahasa
+        const trRes = document.getElementById('track-result');
+        if (trRes && !trRes.classList.contains('hidden') && window._trackOrderData
+            && typeof window.handleTrackOrder === 'function') {
+            const token = new URLSearchParams(window.location.search).get('token');
+            const ti = document.getElementById('track-id-input');
+            if (token || (ti && ti.value.trim())) window.handleTrackOrder();
+        }
+
+        // Halaman akun (render inline di account.html)
+        if (typeof window.renderAccountForLang === 'function') window.renderAccountForLang();
     } catch (e) { /* jangan sampai switch bahasa gagal karena render ulang */ }
 };
 
@@ -797,10 +1611,10 @@ window.handleLogout = async () => {
     if (!supabaseClient) return;
     const confirmed = await showConfirmModal({
         icon: 'logout',
-        title: 'Keluar dari akun?',
-        message: 'Sesi loginmu akan berakhir dan keranjang belanja di perangkat ini akan dikosongkan.',
-        noLabel: 'Batal',
-        yesLabel: 'Ya, Keluar',
+        title: t('logout.t'),
+        message: t('logout.msg'),
+        noLabel: t('common.cancel'),
+        yesLabel: t('logout.yes'),
         variant: 'primary'
     });
     if (!confirmed) return;
@@ -983,7 +1797,7 @@ function clearFormData() {
         if (el) el.value = '';
     });
     const helperText = document.getElementById('address-helper-text');
-    if (helperText) helperText.innerText = "Catatan: Silakan tambahkan nomor rumah/blok/RT/RW secara lengkap.";
+    if (helperText) helperText.innerText = t('co.note.base');
 }
 
 async function fetchProducts() {
@@ -1098,6 +1912,14 @@ const SHIPPING_CITY_LABELS = {
     'kota-surabaya': 'Kota Surabaya',
     jakarta: 'Jakarta', bekasi: 'Bekasi', bandung: 'Bandung', surabaya: 'Surabaya', medan: 'Medan', bali: 'Bali'
 };
+const SHIPPING_CITY_LABELS_EN = {
+    'jakarta-pusat': 'Central Jakarta', 'jakarta-selatan': 'South Jakarta', 'jakarta-timur': 'East Jakarta',
+    'jakarta-barat': 'West Jakarta', 'jakarta-utara': 'North Jakarta',
+    'kota-bekasi': 'Bekasi City', 'kab-bekasi': 'Bekasi Regency',
+    'kota-bandung': 'Bandung City', 'kab-bandung': 'Bandung Regency',
+    'kota-surabaya': 'Surabaya City',
+    jakarta: 'Jakarta', bekasi: 'Bekasi', bandung: 'Bandung', surabaya: 'Surabaya', medan: 'Medan', bali: 'Bali'
+};
 const SHIPPING_CITY_PROVINCE = {
     'jakarta-pusat': 'jakarta', 'jakarta-selatan': 'jakarta', 'jakarta-timur': 'jakarta', 'jakarta-barat': 'jakarta', 'jakarta-utara': 'jakarta',
     'kota-bekasi': 'jawa-barat', 'kab-bekasi': 'jawa-barat', 'kota-bandung': 'jawa-barat', 'kab-bandung': 'jawa-barat',
@@ -1115,7 +1937,16 @@ const SHIPPING_CITY_FEE = {
     'jakarta-pusat': 'jakarta', 'jakarta-selatan': 'jakarta', 'jakarta-timur': 'jakarta', 'jakarta-barat': 'jakarta', 'jakarta-utara': 'jakarta',
     'kota-bekasi': 'bekasi', 'kab-bekasi': 'bekasi', 'kota-bandung': 'bandung', 'kab-bandung': 'bandung', 'kota-surabaya': 'surabaya'
 };
-function shippingCityLabel(city) { return SHIPPING_CITY_LABELS[city] || city || ''; }
+function shippingCityLabel(city) { const m = currentLang === 'en' ? SHIPPING_CITY_LABELS_EN : SHIPPING_CITY_LABELS; return m[city] || city || ''; }
+const SHIPPING_PROVINCE_LABELS = {
+    jakarta: 'DKI Jakarta', 'jawa-barat': 'Jawa Barat', 'jawa-tengah': 'Jawa Tengah',
+    'jawa-timur': 'Jawa Timur', bali: 'Bali', sumut: 'Sumatera Utara'
+};
+const SHIPPING_PROVINCE_LABELS_EN = {
+    jakarta: 'DKI Jakarta', 'jawa-barat': 'West Java', 'jawa-tengah': 'Central Java',
+    'jawa-timur': 'East Java', bali: 'Bali', sumut: 'North Sumatra'
+};
+function shippingProvinceLabel(p) { const m = currentLang === 'en' ? SHIPPING_PROVINCE_LABELS_EN : SHIPPING_PROVINCE_LABELS; return m[p] || p || ''; }
 function shippingFeeTable(city) { const area = SHIPPING_CITY_FEE[city] || city; return (city && SHIPPING_FEES[area]) ? SHIPPING_FEES[area] : null; }
 
 // Isi ulang opsi kota mengikuti provinsi terpilih. Kota pertama dipilih otomatis;
@@ -1312,20 +2143,20 @@ function renderCartPreview() {
     if (!box) return;
     const ids = Object.keys(cart || {});
     if (ids.length === 0) {
-        box.innerHTML = '<div class="cart-preview-title">Your Cart</div><div class="cart-preview-empty">Your cart is empty.</div>';
+        box.innerHTML = `<div class="cart-preview-title">${t('cart.title')}</div><div class="cart-preview-empty">${t('cart.empty')}</div>`;
         return;
     }
     let sub = 0;
     const itemsHtml = ids.map((id) => {
         const qty = cart[id];
         const p = (typeof DYNAMIC_PRODUCTS !== 'undefined') ? DYNAMIC_PRODUCTS.find(prod => prod.id === id) : null;
-        if (!p) return `<div class="cart-preview-item"><div class="cart-preview-info"><h5>Item</h5><span>Qty: ${qty}</span></div></div>`;
+        if (!p) return `<div class="cart-preview-item"><div class="cart-preview-info"><h5>${t('cart.item')}</h5><span>${t('cart.qty')}: ${qty}</span></div></div>`;
         sub += p.price * qty;
         const img = p.image_url && p.image_url.trim() !== '' ? p.image_url : 'Images/My Product.png';
         const isMaxStock = qty >= p.stock;
         return `<div class="cart-preview-item"><img src="${img}" onerror="this.src='Images/My Product.png'" alt=""><div class="cart-preview-info"><h5>${p.name}</h5><span>${qty} x Rp ${parseInt(p.price).toLocaleString('id-ID')}</span></div><div class="preview-qty"><button class="btn-preview-qty" onclick="event.stopPropagation();updateQty('${id}',-1)">-</button><span>${qty}</span><button class="btn-preview-qty" onclick="event.stopPropagation();updateQty('${id}',1)" ${isMaxStock ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>+</button></div></div>`;
     }).join('');
-    box.innerHTML = `<div class="cart-preview-title">Your Cart (${Object.values(cart).reduce((a, b) => a + b, 0)})</div>${itemsHtml}<div class="cart-preview-footer"><div class="cart-preview-total">Rp ${sub.toLocaleString('id-ID')}</div><a href="cart.html" class="btn-preview-cart">View Cart</a></div>`;
+    box.innerHTML = `<div class="cart-preview-title">${t('cart.title')} (${Object.values(cart).reduce((a, b) => a + b, 0)})</div>${itemsHtml}<div class="cart-preview-footer"><div class="cart-preview-total">Rp ${sub.toLocaleString('id-ID')}</div><a href="cart.html" class="btn-preview-cart">${t('cart.viewcart')}</a></div>`;
 }
 
 function renderCart() {
@@ -1346,9 +2177,9 @@ function renderCart() {
         if (summaryEl) summaryEl.style.display = 'none';
         if (containerEl) containerEl.classList.add('cart-empty');
         if (isCartPage) {
-            cont.innerHTML = `<div class="empty-cart"><div class="empty-cart-icon"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div><p>Your cart is empty.</p><a href="products.html" class="btn-primary">Browse Products</a></div>`;
+            cont.innerHTML = `<div class="empty-cart"><div class="empty-cart-icon"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div><p>${t('cart.empty')}</p><a href="products.html" class="btn-primary">${t('cart.browse')}</a></div>`;
         } else {
-            cont.innerHTML = '<p class="empty-cart-msg">Your cart is empty. <a href="products.html">Go back to shop</a>.</p>';
+            cont.innerHTML = `<p class="empty-cart-msg">${t('checkout.empty')}</p>`;
         }
     } else {
         if (summaryEl) summaryEl.style.display = '';
@@ -1544,13 +2375,13 @@ function showConfirmModal(opts) {
     const o = opts || {};
     ensureRemoveConfirmModal();
     _confirmModalAlertMode = !!o.alertMode;
-    document.getElementById('confirm-modal-title').textContent = o.title || 'Are you sure?';
+    document.getElementById('confirm-modal-title').textContent = o.title || t('confirm.t');
     document.getElementById('confirm-modal-message').textContent = o.message || '';
     const cancel = document.getElementById('confirm-modal-cancel');
-    cancel.textContent = o.noLabel || 'Cancel';
+    cancel.textContent = o.noLabel || t('common.cancel');
     cancel.classList.toggle('hidden', _confirmModalAlertMode);
     const yes = document.getElementById('confirm-modal-yes');
-    yes.textContent = o.yesLabel || 'Yes';
+    yes.textContent = o.yesLabel || t('common.yes');
     yes.classList.toggle('btn-confirm-primary', o.variant === 'primary');
     const iconBox = document.getElementById('confirm-modal-icon');
     const iconPath = o.icon ? CONFIRM_ICONS[o.icon] : null;
@@ -1571,10 +2402,10 @@ function showConfirmModal(opts) {
 function showRemoveConfirm(productName) {
     return showConfirmModal({
         icon: 'trash',
-        title: 'Remove from cart?',
-        message: `Are you sure you want to remove "${productName}" from the cart?`,
-        noLabel: 'Cancel',
-        yesLabel: 'Yes, Remove'
+        title: t('cart.remove.t'),
+        message: t('cart.remove.msg').replace('{n}', productName),
+        noLabel: t('common.cancel'),
+        yesLabel: t('cart.remove.yes')
     });
 }
 
@@ -1592,14 +2423,14 @@ function closeRemoveConfirm(result) {
 function showAlertModal(message, opts) {
     const o = opts || {};
     const tone = o.tone || 'warning';
-    const titles = { warning: 'Perhatian', success: 'Berhasil', danger: 'Gagal', info: 'Info' };
+    const titles = { warning: 'alert.warning', success: 'alert.success', danger: 'alert.danger', info: 'alert.info' };
     return showConfirmModal({
         alertMode: true,
         icon: o.icon || tone,
         tone: tone,
-        title: o.title || titles[tone] || 'Info',
+        title: o.title || t(titles[tone] || 'alert.info'),
         message: message,
-        yesLabel: o.yesLabel || 'OK'
+        yesLabel: o.yesLabel || t('common.okbtn')
     });
 }
 
@@ -1618,28 +2449,28 @@ function ensureOrderSuccessModal() {
                     <path class="checkmark" fill="none" d="M18 34l9 9 20-20"/>
                 </svg>
             </div>
-            <h3>Pesanan Berhasil Dibuat!</h3>
-            <p class="order-success-desc">Terima kasih telah berbelanja di Kreasi Guna. Detail pesanan telah dikirim ke email kamu.</p>
+            <h3>${t('order.ok.t')}</h3>
+            <p class="order-success-desc">${t('order.ok.desc')}</p>
             <div class="order-success-details">
                 <div class="detail-row order-number-row">
-                    <span class="detail-label" style="font-weight: 700;">Nomor Pesanan</span>
+                    <span class="detail-label" style="font-weight: 700;">${t('order.ok.id')}</span>
                     <span class="detail-value" id="order-success-id" style="font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;" onclick="copyOrderIdFromModal()">KG-00000000-000<span class="copy-icon" style="font-size: 0.75em; opacity: 0.6;">⧉</span></span>
                 </div>
                 <div class="detail-row">
-                    <span class="detail-label">Metode Pembayaran</span>
+                    <span class="detail-label">${t('order.ok.pay')}</span>
                     <span class="detail-value" id="order-success-payment">QRIS</span>
                 </div>
                 <div class="detail-row">
-                    <span class="detail-label">Total Pembayaran</span>
+                    <span class="detail-label">${t('order.ok.total')}</span>
                     <span class="detail-value" id="order-success-total">Rp 0</span>
                 </div>
                 <div class="detail-row">
-                    <span class="detail-label">Tanggal Pesanan</span>
+                    <span class="detail-label">${t('order.ok.date')}</span>
                     <span class="detail-value" id="order-success-date">-</span>
                 </div>
             </div>
             <div class="order-success-actions">
-                <a href="#" class="btn-track-order" id="btn-goto-track">Lihat Detail Pesanan</a>
+                <a href="#" class="btn-track-order" id="btn-goto-track">${t('order.ok.track')}</a>
             </div>
         </div>
     </div>`;
@@ -2156,7 +2987,7 @@ window.reorderItemsList = async (rawItems, btn) => {
     if (typeof initSupabase === 'function') initSupabase();
     if (btn && !btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
     if ((!DYNAMIC_PRODUCTS || DYNAMIC_PRODUCTS.length === 0) && typeof fetchProducts === 'function') {
-        if (btn) { btn.disabled = true; btn.innerHTML = 'Memuat produk...'; }
+        if (btn) { btn.disabled = true; btn.innerHTML = t('prod.loading'); }
         await fetchProducts();
         if (btn) { btn.disabled = false; btn.innerHTML = btn.dataset.origHtml; }
     }
@@ -2188,7 +3019,8 @@ window.reorderTrackItems = (btn) => reorderItemsList(window._trackItemsRaw, btn)
 // ===== Modal rating produk terikat order (dipakai track.html & account.html) =====
 let _ratePending = null;
 let _rateValue = 0;
-const RATE_LABELS = ['', 'Sangat buruk', 'Kurang baik', 'Cukup', 'Bagus', 'Sangat puas'];
+const RATE_LABELS = ['', 'rate.lbl.1', 'rate.lbl.2', 'rate.lbl.3', 'rate.lbl.4', 'rate.lbl.5'];
+function rateLabel(i) { return t(RATE_LABELS[i] || ''); }
 let _ratePhotos = []; // { file, url } untuk foto yang dipilih
 
 function _rmEsc(s) {
@@ -2205,7 +3037,7 @@ function injectRateModal() {
 
             <!-- VIEW: FORM -->
             <div id="rate-view-form">
-                <h3 id="rate-modal-title" class="rm-title">Beri Ulasan</h3>
+                <h3 id="rate-modal-title" class="rm-title" data-i18n="rate.title">Beri Ulasan</h3>
                 <div id="rate-card" class="rm-card">
                     <img id="rate-card-img" class="rm-card-img" src="Images/My Product.png" alt="">
                     <div class="rm-card-info">
@@ -2214,41 +3046,41 @@ function injectRateModal() {
                         <span id="rate-card-price" class="rm-card-price"></span>
                     </div>
                 </div>
-                <div id="rate-verified" class="rm-verified"><span class="rm-check-sm">&#10003;</span> Pembelian terverifikasi</div>
+                <div id="rate-verified" class="rm-verified"><span class="rm-check-sm">&#10003;</span> <span data-i18n="acc.edit.verified">Pembelian terverifikasi</span></div>
 
-                <p class="rm-q">Bagaimana pengalamanmu?</p>
+                <p class="rm-q" data-i18n="rate.q1">Bagaimana pengalamanmu?</p>
                 <div id="rate-stars" class="rm-stars" onmouseleave="previewRateStars(0)"></div>
                 <div class="rm-pill-wrap"><span id="rate-label-pill" class="rm-pill"></span></div>
 
-                <p class="rm-q">Ulasan kamu (opsional)</p>
-                <textarea id="rate-message" class="rm-textarea" maxlength="500" oninput="rateCountChars()" placeholder="Bagaimana rasa, aroma, dan produk ini?..."></textarea>
+                <p class="rm-q" data-i18n="rate.q2">Ulasan kamu (opsional)</p>
+                <textarea id="rate-message" class="rm-textarea" maxlength="500" oninput="rateCountChars()" placeholder="Bagaimana rasa, aroma, dan produk ini?..." data-i18n-ph="acc.edit.ph"></textarea>
                 <div class="rm-helprow">
-                    <p class="rm-help">Ceritakan pengalamanmu agar membantu pembeli lain.</p>
+                    <p class="rm-help" data-i18n="acc.edit.help">Ceritakan pengalamanmu agar membantu pembeli lain.</p>
                     <span id="rate-charcount" class="rm-charcount">0/500</span>
                 </div>
 
-                <p class="rm-q" id="rate-photo-label">Tambah foto (opsional, maksimal 3)</p>
+                <p class="rm-q" id="rate-photo-label" data-i18n="rate.photo">Tambah foto (opsional, maksimal 3)</p>
                 <div id="rate-photos" class="rm-photos"></div>
                 <input type="file" id="rate-photo-input" accept="image/*" multiple style="display:none" onchange="rateAddPhoto(this)">
 
                 <label class="rm-anon" for="rate-anonymous">
                     <input type="checkbox" id="rate-anonymous">
-                    <span class="rm-anon-text">Tampilkan sebagai Anonim
-                        <small>Nama ditampilkan menyamar (misal: a*****p) &amp; tanpa foto profil.</small>
+                    <span class="rm-anon-text"><span data-i18n="acc.edit.anon">Tampilkan sebagai Anonim</span>
+                        <small data-i18n="acc.edit.anon.sub">Nama ditampilkan menyamar (misal: a*****p) &amp; tanpa foto profil.</small>
                     </span>
                 </label>
 
                 <div class="rm-actions">
-                    <button onclick="closeRateModal()" class="rm-btn rm-btn-cancel">Batal</button>
-                    <button id="rate-submit-btn" onclick="submitRateModal()" class="rm-btn rm-btn-submit" disabled>Kirim Ulasan &#9733;</button>
+                    <button onclick="closeRateModal()" class="rm-btn rm-btn-cancel" data-i18n="common.cancel">Batal</button>
+                    <button id="rate-submit-btn" onclick="submitRateModal()" class="rm-btn rm-btn-submit" disabled data-i18n="rate.submit">Kirim Ulasan &#9733;</button>
                 </div>
             </div>
 
             <!-- VIEW: LOADING -->
             <div id="rate-view-loading" style="display:none;">
                 <div class="rm-spinner"></div>
-                <p class="rm-load-title">Mengirim ulasan...</p>
-                <p class="rm-load-sub">Mohon tunggu sebentar.</p>
+                <p class="rm-load-title" data-i18n="rate.sending">Mengirim ulasan...</p>
+                <p class="rm-load-sub" data-i18n="acc.edit.please">Mohon tunggu sebentar.</p>
             </div>
 
             <!-- VIEW: SUCCESS -->
@@ -2260,13 +3092,14 @@ function injectRateModal() {
                         <path class="rm-check" fill="none" d="M18 34l9 9 20-20"/>
                     </svg>
                 </div>
-                <h3 class="rm-success-title">Ulasan Berhasil Dikirim!</h3>
-                <p class="rm-success-sub">Terima kasih telah berbagi pengalamanmu. Ulasanmu sangat berarti bagi kami dan pembeli lainnya.</p>
+                <h3 class="rm-success-title" data-i18n="rate.ok.t">Ulasan Berhasil Dikirim!</h3>
+                <p class="rm-success-sub" data-i18n="rate.ok.sub">Terima kasih telah berbagi pengalamanmu. Ulasanmu sangat berarti bagi kami dan pembeli lainnya.</p>
                 <div id="rate-success-body"></div>
-                <button onclick="closeRateModal()" class="rm-btn rm-btn-submit rm-btn-full">Tutup</button>
+                <button onclick="closeRateModal()" class="rm-btn rm-btn-submit rm-btn-full" data-i18n="common.close">Tutup</button>
             </div>
         </div>
     </div>`);
+    applyLang(currentLang);
 }
 
 function findProductByName(name) {
@@ -2285,7 +3118,7 @@ window.previewRateStars = function (n) {
         box.innerHTML = [1, 2, 3, 4, 5].map(i => `
             <div class="rm-star-col" data-col="${i}" onclick="setRateValue(${i})" onmouseenter="previewRateStars(${i})">
                 <span class="rate-star dim" data-val="${i}">&#9733;</span>
-                <span class="rm-star-cap">${RATE_LABELS[i]}</span>
+                <span class="rm-star-cap">${rateLabel(i)}</span>
             </div>`).join('');
         box.dataset.ready = '1';
     }
@@ -2299,13 +3132,13 @@ window.previewRateStars = function (n) {
     });
     const pill = document.getElementById('rate-label-pill');
     if (pill) {
-        if (_rateValue > 0) { pill.textContent = RATE_LABELS[_rateValue]; pill.classList.add('on'); }
+        if (_rateValue > 0) { pill.textContent = rateLabel(_rateValue); pill.classList.add('on'); }
         else { pill.textContent = ''; pill.classList.remove('on'); }
     }
     const sub = document.getElementById('rate-modal-sub');
     const sb = document.getElementById('rate-submit-btn');
     if (sb) sb.disabled = _rateValue < 1;
-    if (sub) sub.textContent = _rateValue > 0 ? 'Kamu memilih: ' + RATE_LABELS[_rateValue] : '';
+    if (sub) sub.textContent = _rateValue > 0 ? t('rate.picked') + rateLabel(_rateValue) : '';
 };
 
 window.setRateValue = function (i) {
@@ -2424,12 +3257,20 @@ window.rateOrderProduct = async function (orderId, itemsRaw, itemName, btn) {
     _ratePhotos.forEach(p => { if (p.url) URL.revokeObjectURL(p.url); });
     _ratePhotos = [];
 
-    document.getElementById('rate-modal-title').innerText = 'Beri Ulasan: ' + prod.name;
+    const rateTitleEl = document.getElementById('rate-modal-title');
+    if (rateTitleEl) {
+        rateTitleEl.dataset.pname = prod.name;
+        rateTitleEl.innerText = t('rate.title.prefix') + prod.name;
+    }
     const subEl = document.getElementById('rate-modal-sub');
     if (subEl) subEl.innerText = '';
     document.getElementById('rate-card-img').src = _ratePending.image;
     document.getElementById('rate-card-name').innerText = prod.name;
-    document.getElementById('rate-card-order').innerText = 'Order ' + orderId;
+    const rateOrderEl = document.getElementById('rate-card-order');
+    if (rateOrderEl) {
+        rateOrderEl.dataset.orderid = orderId;
+        rateOrderEl.innerText = t('rate.order') + orderId;
+    }
     document.getElementById('rate-card-price').innerText = 'Rp ' + unitPrice.toLocaleString('id-ID') + ' \u00d7 ' + qty;
     document.getElementById('rate-message').value = '';
     rateCountChars();
@@ -2542,7 +3383,7 @@ window.submitRateModal = async function () {
     } catch (err) {
         rateShowView('form');
         if (sb) sb.disabled = false;
-        showAlertModal('Gagal menyimpan rating. Coba lagi.', { tone: 'danger' });
+        showAlertModal(t('rate.fail'), { tone: 'danger' });
     }
 };
 
@@ -2606,7 +3447,7 @@ function renderCheckoutProductsList() {
     
     const products = DYNAMIC_PRODUCTS;
     if (products.length === 0) {
-        grid.innerHTML = '<p style="font-size: 0.8rem; color: #999;">Memuat produk...</p>';
+        grid.innerHTML = `<p style="font-size: 0.8rem; color: #999;">${t('prod.loading')}</p>`;
         return;
     }
     
@@ -2735,21 +3576,21 @@ window.updatePaymentDisplay = () => {
 
     if (method === 'gopay' || method === 'qris') {
         qrContainer.innerHTML = `<img src="Images/QR Merchant Gojek.jpeg" style="width: 250px; border-radius: 12px; box-shadow: var(--shadow-medium);">`;
-        instruction.innerText = "Scan the QR code above with your Gojek / GoPay / Any QRIS app.";
+        instruction.innerText = t('co.pay.qr');
     } else if (method === 'transfer') {
-        qrContainer.innerHTML = `<div style="padding: 40px; background: #eee; border-radius: 12px; font-weight: 700; color: #666;"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> BANK TRANSFER<br><br><span style="font-size: 0.9rem; font-weight: 400;">Coming Soon! Please use QRIS for now.</span></div>`;
-        instruction.innerText = "Direct Bank Transfer is currently under maintenance.";
+        qrContainer.innerHTML = `<div style="padding: 40px; background: #eee; border-radius: 12px; font-weight: 700; color: #666;"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> BANK TRANSFER<br><br><span style="font-size: 0.9rem; font-weight: 400;">${t('co.pay.transfer.soon')}</span></div>`;
+        instruction.innerText = t('co.pay.transfer.maint');
     }
 };
 
 window.handlePlaceOrder = async () => {
     const btn = document.getElementById('btn-place-order');
     const receiptFile = document.getElementById('payment-receipt').files[0];
-    if (!receiptFile) return showAlertModal("Unggah bukti pembayaran dulu.");
-    if (!supabaseClient) return showAlertModal("Layanan database tidak tersedia. Coba lagi sebentar.", { tone: "danger" });
+    if (!receiptFile) return showAlertModal(t('co.pay.receipt.first'));
+    if (!supabaseClient) return showAlertModal(t('co.db.na'), { tone: "danger" });
 
     btn.disabled = true;
-    btn.innerText = "Processing Order...";
+    btn.innerText = t('co.pay.processing');
 
     try {
         const formData = new FormData();
@@ -2953,10 +3794,10 @@ window.handlePlaceOrder = async () => {
 
     } catch (error) {
         console.error(error);
-        showAlertModal("Pesanan gagal dikirim: " + error.message, { tone: "danger" });
+        showAlertModal(t('co.order.fail') + error.message, { tone: "danger" });
     } finally {
         btn.disabled = false;
-        btn.innerText = "Submit Payment & Order";
+        btn.innerText = t('checkout.pay.submit');
     }
 };
 
@@ -3019,7 +3860,7 @@ window.submitDirectReview = async () => {
         showAlertModal("Terima kasih! Ulasanmu menunggu persetujuan admin.", { tone: "success" });
         renderTestimonials(); 
     } catch (err) {
-        showAlertModal("Gagal mengirim ulasan. Coba lagi.", { tone: "danger" });
+        showAlertModal(t('rate.sendfail'), { tone: "danger" });
     }
 };
 
@@ -3919,7 +4760,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             } catch (error) {
                 console.error(error);
-                searchResults.innerHTML = `<div style="padding: 10px 12px; font-size: 0.8rem; color: #d9381e;">Gagal mencari lokasi. Periksa koneksi internet Anda.</div>`;
+                searchResults.innerHTML = `<div style="padding: 10px 12px; font-size: 0.8rem; color: #d9381e;">${t('co.geo.listfail')}</div>`;
                 searchResults.style.display = 'block';
             } finally {
                 if (!isAutocomplete) {
@@ -4108,9 +4949,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         
                         if (helperText) {
                             if (accuracy > 100) {
-                                helperText.innerHTML = `Catatan: Silakan lengkapi/ubah alamat ini dengan nomor rumah/blok Anda yang tepat. <span style="color:#d9381e;">(Terdeteksi sebagai lokasi perkiraan - Akurasi: ~${Math.round(accuracy)}m)</span>`;
+                                helperText.innerHTML = t('co.note.approx').replace('{n}', Math.round(accuracy));
                             } else {
-                                helperText.innerHTML = "Catatan: Lokasi dari peta berhasil dipilih! Silakan tambahkan nomor rumah/blok/RT/RW jika belum lengkap.";
+                                helperText.innerHTML = t('co.note.map');
                             }
                         }
                         addressArea.dispatchEvent(new Event('input'));
@@ -4134,7 +4975,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             citySelect.classList.add('touched');
                         } else {
                             if (provSelect && matchedProvince) { provSelect.value = matchedProvince; populateShippingCities(matchedProvince, ''); }
-                            showAlertModal("Lokasi Anda terdeteksi di luar area pengiriman kami (Jakarta, Bekasi, Bandung, Surabaya — khusus Jawa). Silakan pilih kota pengiriman terdekat secara manual.", { tone: "info" });
+                            showAlertModal(t('co.geo.outarea'), { tone: "info" });
                         }
                         citySelect.dispatchEvent(new Event('change'));
                     }
@@ -4147,7 +4988,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             } catch (error) {
                 console.error(error);
-                showAlertModal("Gagal melakukan pencarian alamat. Silakan ketik alamat Anda secara manual.", { tone: "danger" });
+                showAlertModal(t('co.geo.searchfail'), { tone: "danger" });
             } finally {
                 if (btn) {
                     btn.disabled = false;
@@ -4299,9 +5140,9 @@ window.detectUserLocationDirect = () => {
                     
                     if (helperText) {
                         if (accuracy > 100) {
-                            helperText.innerHTML = `Catatan: Silakan lengkapi/ubah alamat ini dengan nomor rumah/blok Anda yang tepat. <span style="color:#d9381e;">(Terdeteksi sebagai lokasi perkiraan - Akurasi: ~${Math.round(accuracy)}m)</span>`;
+                            helperText.innerHTML = t('co.note.approx').replace('{n}', Math.round(accuracy));
                         } else {
-                            helperText.innerHTML = "Catatan: Lokasi terkini berhasil diisi! Silakan tambahkan nomor rumah/blok/RT/RW secara manual.";
+                            helperText.innerHTML = t('co.note.gps');
                         }
                     }
                     addressArea.dispatchEvent(new Event('input'));
@@ -4325,7 +5166,7 @@ window.detectUserLocationDirect = () => {
                         citySelect.classList.add('touched');
                     } else {
                         if (provSelect && matchedProvince) { provSelect.value = matchedProvince; populateShippingCities(matchedProvince, ''); }
-                        showAlertModal("Lokasi Anda terdeteksi di luar area pengiriman kami (Jakarta, Bekasi, Bandung, Surabaya — khusus Jawa). Silakan pilih kota pengiriman terdekat secara manual.", { tone: "info" });
+                        showAlertModal(t('co.geo.outarea'), { tone: "info" });
                     }
                     citySelect.dispatchEvent(new Event('change'));
                 }
@@ -4338,7 +5179,7 @@ window.detectUserLocationDirect = () => {
             }
         } catch (error) {
             console.error(error);
-            showAlertModal("Gagal mengambil alamat otomatis. Silakan ketik alamat Anda secara manual.", { tone: "danger" });
+            showAlertModal(t('co.geo.autoaddrfail'), { tone: "danger" });
         } finally {
             btn.disabled = false;
             btn.innerHTML = originalText;
@@ -4347,9 +5188,9 @@ window.detectUserLocationDirect = () => {
         console.error(error);
         btn.disabled = false;
         btn.innerHTML = originalText;
-        let msg = "Gagal mendeteksi lokasi terkini.";
+        let msg = t('co.geo.noloc');
         if (error.code === error.PERMISSION_DENIED) {
-            msg = "Akses lokasi ditolak oleh browser/pengguna. Silakan isi alamat secara manual.";
+            msg = t('co.geo.denied');
         }
         showAlertModal(msg, { tone: "danger" });
     }, {
@@ -4397,7 +5238,7 @@ window.detectUserLocationMap = () => {
         btn.disabled = false;
         btn.innerHTML = originalText;
         
-         showAlertModal("Gagal mendeteksi lokasi otomatis. Peta akan dibuka di koordinat default (Jakarta), silakan geser pin ke lokasi Anda.", { tone: "danger" });
+         showAlertModal(t('co.geo.gpsfail'), { tone: "danger" });
         
         // Buka modal peta dengan pusat default Jakarta
         const modal = document.getElementById('map-modal');
@@ -5035,63 +5876,63 @@ function isValidEmailLoose(raw) {
 const FORM_VALIDATORS = {
     name(v) {
         const t = String(v || '').trim();
-        if (!t) return 'Nama wajib diisi.';
-        if (t.length < 3) return 'Nama minimal 3 karakter.';
-        if (t.length > 30) return 'Nama maksimal 30 karakter.';
-        if (!/\p{L}/u.test(t)) return 'Nama harus mengandung huruf.';
+        if (!t) return tr('form.name.required');
+        if (t.length < 3) return tr('form.name.min');
+        if (t.length > 30) return tr('form.name.max');
+        if (!/\p{L}/u.test(t)) return tr('form.name.letters');
         return '';
     },
     phone(v) {
         const t = String(v || '').trim();
-        if (!t) return 'Nomor WhatsApp wajib diisi.';
-        if (!isValidPhoneLocal(t)) return 'Nomor WhatsApp harus diawali 08 atau 8 (maks 12 digit).';
+        if (!t) return tr('form.phone.required');
+        if (!isValidPhoneLocal(t)) return tr('form.phone.format');
         return '';
     },
     emailGmail(v) {
         const t = String(v || '').trim();
-        if (!t) return 'Email wajib diisi.';
-        if (!isValidEmailStrict(t)) return 'Email harus berakhiran @gmail.com.';
+        if (!t) return tr('form.email.required');
+        if (!isValidEmailStrict(t)) return tr('form.email.gmail');
         return '';
     },
     emailLoose(v) {
         const t = String(v || '').trim();
-        if (!t) return 'Email wajib diisi.';
-        if (!isValidEmailLoose(t)) return 'Masukkan alamat email yang valid.';
+        if (!t) return tr('form.email.required');
+        if (!isValidEmailLoose(t)) return tr('form.email.invalid');
         return '';
     },
     address(v) {
         const t = String(v || '').trim();
-        if (t.length < 10) return 'Alamat minimal 10 karakter.';
-        if (t.length > 300) return 'Alamat maksimal 300 karakter.';
+        if (t.length < 10) return tr('form.addr.min');
+        if (t.length > 300) return tr('form.addr.max');
         return '';
     },
     postal(v) {
-        return /^\d{5}$/.test(String(v || '').trim()) ? '' : 'Kode pos 5 digit angka.';
+        return /^\d{5}$/.test(String(v || '').trim()) ? '' : tr('form.zip.format');
     },
     province(v) {
-        return v ? '' : 'Pilih provinsi.';
+        return v ? '' : tr('form.prov.pick');
     },
     city(v) {
-        return v ? '' : 'Pilih kota/kabupaten.';
+        return v ? '' : tr('form.city.pick');
     },
     kelurahan(v) {
         const t = String(v || '').trim();
-        if (!t) return 'Kelurahan wajib diisi.';
-        if (t.length < 2) return 'Kelurahan minimal 2 karakter.';
-        if (t.length > 80) return 'Kelurahan maksimal 80 karakter.';
+        if (!t) return tr('form.kel.required');
+        if (t.length < 2) return tr('form.kel.min');
+        if (t.length > 80) return tr('form.kel.max');
         return '';
     },
     kecamatan(v) {
         const t = String(v || '').trim();
-        if (!t) return 'Kecamatan wajib diisi.';
-        if (t.length < 2) return 'Kecamatan minimal 2 karakter.';
-        if (t.length > 80) return 'Kecamatan maksimal 80 karakter.';
+        if (!t) return tr('form.kec.required');
+        if (t.length < 2) return tr('form.kec.min');
+        if (t.length > 80) return tr('form.kec.max');
         return '';
     },
     message(v) {
         const t = String(v || '').trim();
-        if (!t) return 'Pesan wajib diisi.';
-        if (t.length < 10) return 'Pesan minimal 10 karakter.';
+        if (!t) return tr('form.msg.required');
+        if (t.length < 10) return tr('form.msg.min');
         return '';
     }
 };
@@ -5262,21 +6103,23 @@ window.renderAddressBook = () => {
         section = document.createElement('div');
         section.id = 'address-book-section';
         section.innerHTML = `
-            <div class="address-book-title"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Alamat Tersimpan <small>(maks. 3)</small></div>
+            <div class="address-book-title"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> <span data-i18n="addrbook.title">Alamat Tersimpan</span> <small data-i18n="addrbook.max">(maks. 3)</small></div>
             <div id="address-book-list"></div>
-            <button type="button" class="btn-save-address" id="btn-save-address" onclick="saveCurrentFormAddress()">+ Simpan alamat ini</button>`;
+            <button type="button" class="btn-save-address" id="btn-save-address" data-i18n="addrbook.save" onclick="saveCurrentFormAddress()">+ Simpan alamat ini</button>`;
         const banner = document.getElementById('autofill-banner');
         if (banner && banner.parentElement === form) {
             form.insertBefore(section, banner);
         } else {
             form.insertBefore(section, form.firstChild);
         }
+        applyLang(currentLang);
     }
     const list = document.getElementById('address-book-list');
     if (!list) return;
     const book = getAddressBook();
     if (book.length === 0) {
-        list.innerHTML = '<div class="address-book-empty">Belum ada alamat tersimpan. Isi form lalu simpan untuk checkout lebih cepat next time.</div>';
+        list.innerHTML = '<div class="address-book-empty" data-i18n="addrbook.empty">Belum ada alamat tersimpan. Isi form lalu simpan untuk checkout lebih cepat next time.</div>';
+        applyLang(currentLang);
         return;
     }
     list.innerHTML = book.map((b, i) => `
@@ -5312,7 +6155,7 @@ window.checkoutSaveAddress = (btn) => {
     if (!btn || !window.saveCurrentFormAddress()) return;
     if (btn.dataset.t) clearTimeout(Number(btn.dataset.t));
     if (!btn.dataset.label) btn.dataset.label = btn.innerHTML;
-    btn.innerHTML = 'Tersimpan &#10003;';
+    btn.innerHTML = t('acc.saved');
     btn.style.background = 'var(--gold-premium)';
     btn.style.color = '#fff';
     btn.dataset.t = setTimeout(() => {
@@ -5429,9 +6272,9 @@ window.handleTrackOrder = async () => {
     if (!token && (!input || !input.value.trim())) {
         showConfirmModal({
             alertMode: true,
-            title: 'ID belum diisi',
-            message: 'Masukkan ID Pemesanan terlebih dahulu.',
-            yesLabel: 'Mengerti'
+            title: t('track.err.idfill.t'),
+            message: t('track.err.idfill.p'),
+            yesLabel: t('common.ok')
         });
         return;
     }
@@ -5441,7 +6284,7 @@ window.handleTrackOrder = async () => {
     if (trackResult) trackResult.classList.add('hidden');
     if (trackError) trackError.classList.add('hidden');
     if (trackBtn) trackBtn.disabled = true;
-    if (trackBtnText) trackBtnText.innerText = 'Mencari...';
+    if (trackBtnText) trackBtnText.innerText = t('track.btn.search');
 
     try {
         const sb = initSupabase();
@@ -5456,9 +6299,9 @@ window.handleTrackOrder = async () => {
                 showConfirmModal({
                     alertMode: true,
                     icon: 'lock',
-                    title: 'Akses dibatasi',
-                    message: 'Tautan lacak ini tidak cocok dengan pesanan mana pun. Bila ini pesananmu, minta tautan baru ke penjual.',
-                    yesLabel: 'Mengerti'
+                    title: t('track.err.token.t'),
+                    message: t('track.err.token.p'),
+                    yesLabel: t('common.ok')
                 });
                 return;
             }
@@ -5468,9 +6311,9 @@ window.handleTrackOrder = async () => {
                 showConfirmModal({
                     alertMode: true,
                     icon: 'lock',
-                    title: 'Login diperlukan',
-                    message: 'Demi melindungi data pemesan, lacak pesanan hanya bisa dilakukan setelah login. Masuk dengan akun yang dipakai saat memesan.',
-                    yesLabel: 'Mengerti'
+                    title: t('track.err.login.t'),
+                    message: t('track.err.login.p'),
+                    yesLabel: t('common.ok')
                 });
                 return;
             }
@@ -5487,9 +6330,9 @@ window.handleTrackOrder = async () => {
                 showConfirmModal({
                     alertMode: true,
                     icon: 'lock',
-                    title: 'Akses dibatasi',
-                    message: 'ID pemesanan ini bukan milik akun yang sedang login, atau tidak ditemukan. Pesanan orang lain tidak dapat ditampilkan.',
-                    yesLabel: 'Mengerti'
+                    title: t('track.err.token.t'),
+                    message: t('track.err.denied.p'),
+                    yesLabel: t('common.ok')
                 });
                 return;
             }
@@ -5514,7 +6357,9 @@ window.handleTrackOrder = async () => {
         $('tl-d1').innerText = dateStr;
 
         const statusEl = $('res-status');
-        statusEl.innerText = TRACK_STATUS_LABELS[rawStatus] || rawStatus;
+        statusEl.innerText = t('track.status.' + rawStatus) !== ('track.status.' + rawStatus)
+            ? t('track.status.' + rawStatus)
+            : (TRACK_STATUS_LABELS[rawStatus] || rawStatus);
         statusEl.className = 'status-badge ' + rawStatus.toLowerCase();
 
         $('res-method').innerText = data.payment_method || '-';
@@ -5537,20 +6382,20 @@ window.handleTrackOrder = async () => {
                     <span>Rp ${parseInt(it.price || 0).toLocaleString('id-ID')} &times; ${it.qty}</span>
                 </div>
                 <div class="tk-item-side">
-                    ${canRate ? `<button class="tk-rate-btn" data-rate-item="${idx}" onclick="rateTrackItem(${idx}, this)">★ Beri Ulasan</button>` : ''}
+                    ${canRate ? `<button class="tk-rate-btn" data-rate-item="${idx}" onclick="rateTrackItem(${idx}, this)">${t('track.rate')}</button>` : ''}
                     <span class="tk-item-sub">Rp ${parseInt(it.subtotal || 0).toLocaleString('id-ID')}</span>
                 </div>
             </div>
         `;
         const itemsHtml = items.map(renderItem).join('');
-        $('res-items-list').innerHTML = itemsHtml || '<p style="color:#999;font-size:0.9rem;">Tidak ada item</p>';
+        $('res-items-list').innerHTML = itemsHtml || `<p style="color:#999;font-size:0.9rem;">${t('track.noitems')}</p>`;
         if (canRate) markRatedOrderButtons(data.order_id, data.items, $('res-items-list'));
 
         const ship = rp(data.shipping_fee);
         $('res-summary').innerHTML = `
-            <div class="tk-summary-row"><span>Subtotal</span><span>${rp(data.subtotal)}</span></div>
-            <div class="tk-summary-row"><span>Ongkos Kirim</span><span>${ship}</span></div>
-            <div class="tk-summary-row grand"><span>Total</span><span>${rp(data.total_amount)}</span></div>
+            <div class="tk-summary-row"><span>${t('cart.subtotal')}</span><span>${rp(data.subtotal)}</span></div>
+            <div class="tk-summary-row"><span>${t('checkout.shipfee')}</span><span>${ship}</span></div>
+            <div class="tk-summary-row grand"><span>${t('cart.total')}</span><span>${rp(data.total_amount)}</span></div>
         `;
 
         // Thumbnail produk: cari gambar dari katalog berdasar nama item pertama
@@ -5583,16 +6428,8 @@ window.handleTrackOrder = async () => {
             receiptSection.classList.add('hidden');
         }
 
-        const statusText = {
-            'PENDING': 'Pesanan Anda sedang menunggu verifikasi pembayaran.',
-            'CONFIRMED': 'Pembayaran dikonfirmasi dan pesanan sedang diproses.',
-            'PAID': 'Pembayaran dikonfirmasi dan pesanan sedang diproses.',
-            'SHIPPED': 'Pesanan telah dikirim. Terima kasih sudah menunggu!',
-            'DELIVERED': 'Pesanan telah sampai. Terima kasih telah berbelanja!',
-            'COMPLETED': 'Pesanan telah selesai. Terima kasih telah berbelanja!',
-            'CANCELLED': 'Pesanan ini telah dibatalkan.'
-        };
-        $('res-note').innerText = statusText[rawStatus] || 'Status pesanan: ' + rawStatus;
+        const noteKey = 'track.note.' + rawStatus;
+        $('res-note').innerText = t(noteKey) !== noteKey ? t(noteKey) : (t('track.note.unknown') + rawStatus);
 
         trackResult.classList.remove('hidden');
         trackResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -5602,7 +6439,7 @@ window.handleTrackOrder = async () => {
         if (trackError) trackError.classList.remove('hidden');
     } finally {
         if (trackBtn) trackBtn.disabled = false;
-        if (trackBtnText) trackBtnText.innerText = 'Lacak Pesanan';
+        if (trackBtnText) trackBtnText.innerText = t('track.btn');
     }
 };
 

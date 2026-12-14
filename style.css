@@ -31,6 +31,7 @@
 html { 
     scroll-behavior: smooth; 
     height: 100%;
+    overflow-x: hidden;
     background-color: var(--coffee-dark);
 }
 body { 
@@ -1527,7 +1528,7 @@ body.menu-open {
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
     }
     .product-modal-image img {
-        max-height: 30dvh; /* HK: lebih ruang untuk deskripsi segera terbaca */
+        width: auto; max-height: 30dvh; margin: 0 auto; display: block;
     }
     .product-modal-details {
         padding: 25px;
@@ -2018,7 +2019,7 @@ footer { position: relative; overflow: hidden; margin-top: auto; padding: 0 0 ca
 
 @media (max-width: 992px) {
     .hero h1 { font-size: 3.5rem; }
-    .checkout-container { grid-template-columns: 1fr; }
+    .checkout-container { grid-template-columns: 1fr; gap: 20px; }
     .order-summary { position: static; max-height: none; overflow: visible; }
     /* Checkout HP: rapatkan gap atas & legakan konten kiri-kanan (tidak terhimpit) */
     .checkout-section { padding-top: 24px; }
