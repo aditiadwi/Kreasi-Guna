@@ -218,6 +218,9 @@ const I18N = {
         'contact.admin.q': 'Mengelola brew house?',
         'cart.title': 'Keranjang Belanja',
         'cart.empty': 'Keranjang belanjamu kosong.',
+        'cart.missing': 'Produk tidak tersedia lagi',
+        'stock.out': 'Stok produk ini habis.',
+        'stock.max': 'Jumlah sudah mencapai batas stok.',
         'cart.browse': 'Lihat Produk',
         'cart.continue': '&larr; Lanjut Belanja',
         'cart.quickadd': 'Tambah Produk Lain',
@@ -808,6 +811,9 @@ const I18N = {
         'contact.admin.q': 'Managing the brew house?',
         'cart.title': 'Your Cart',
         'cart.empty': 'Your cart is empty.',
+        'cart.missing': 'Product no longer available',
+        'stock.out': 'This product is out of stock.',
+        'stock.max': 'Quantity has reached the stock limit.',
         'cart.browse': 'Browse Products',
         'cart.continue': '&larr; Continue Shopping',
         'cart.quickadd': 'Add More Products',
@@ -1488,6 +1494,33 @@ async function updateAuthUI() {
         } else {
             currentUserId = null;
         }
+
+        // Login (null -> uid): pindahkan isi keranjang tamu 'coffee_cart' ke
+        // 'coffee_cart_<uid>' supaya barang yang ditambahkan sebelum login tidak hilang.
+        if (currentUserId && !oldUserId) {
+            try {
+                const guestRaw = localStorage.getItem('coffee_cart');
+                const guestCart = guestRaw ? JSON.parse(guestRaw) : null;
+                const userKey = `coffee_cart_${currentUserId}`;
+                if (guestCart && typeof guestCart === 'object') {
+                    const userCart = JSON.parse(localStorage.getItem(userKey) || '{}') || {};
+                    let merged = false;
+                    Object.keys(guestCart).forEach(k => {
+                        const q = parseInt(guestCart[k], 10);
+                        if (!k || !(q > 0)) return;
+                        userCart[k] = (parseInt(userCart[k], 10) || 0) + q;
+                        merged = true;
+                    });
+                    if (merged) {
+                        localStorage.setItem(userKey, JSON.stringify(userCart));
+                        cart = userCart;
+                    }
+                }
+                localStorage.removeItem('coffee_cart');
+            } catch (e) {
+                console.warn('Gagal memindahkan keranjang tamu ke keranjang user:', e);
+            }
+        }
         
         if (currentUserId !== oldUserId || isFirstAuthCheck) {
             isFirstAuthCheck = false;
@@ -1755,6 +1788,14 @@ document.addEventListener('click', (e) => {
 });
 
 let DYNAMIC_PRODUCTS = [];
+
+// Cari produk dengan id apa pun (string/number) — kunci di Object.keys(cart) & onclick selalu string,
+// sedangkan id dari Supabase bisa number. Strict === membuat produk "tidak ditemukan" (silent return).
+function findProductById(id) {
+    if (id === null || id === undefined) return null;
+    const key = String(id);
+    return DYNAMIC_PRODUCTS.find(p => p !== null && p !== undefined && String(p.id) === key) || null;
+}
 
 // EMAILJS CONFIGURATION
 const EMAILJS_SERVICE_ID = 'service_k151d3t';
@@ -2063,13 +2104,13 @@ return `
 }
 
 window.addToCart = (id) => {
-    const p = DYNAMIC_PRODUCTS.find(prod => prod.id === id);
+    const p = findProductById(id);
     if (!p) return;
-    if ((cart[id] || 0) >= p.stock) return showAlertModal("Stok produk ini habis.");
+    if ((cart[id] || 0) >= p.stock) return showAlertModal(t('stock.out'));
     cart[id] = (cart[id] || 0) + 1;
     renderCart();
     updateCartBadge();
-    showToast(`"${p.name}" added to cart`);
+    showToast(t('acc.added').replace('{n}', p.name).replace('{m}', 1));
 };
 
 function showToast(message) {
@@ -2089,10 +2130,10 @@ function showToast(message) {
 }
 
 window.updateQty = (id, delta) => {
-    const p = DYNAMIC_PRODUCTS.find(prod => prod.id === id);
+    const p = findProductById(id);
     if (!p) return;
     const next = (cart[id] || 0) + delta;
-    if (next > p.stock) return showAlertModal("Jumlah sudah mencapai batas stok.");
+    if (next > p.stock) return showAlertModal(t('stock.max'));
     if (next < 1) return;
     cart[id] = next;
     renderCart();
@@ -2149,7 +2190,7 @@ function renderCartPreview() {
     let sub = 0;
     const itemsHtml = ids.map((id) => {
         const qty = cart[id];
-        const p = (typeof DYNAMIC_PRODUCTS !== 'undefined') ? DYNAMIC_PRODUCTS.find(prod => prod.id === id) : null;
+        const p = (typeof DYNAMIC_PRODUCTS !== 'undefined') ? findProductById(id) : null;
         if (!p) return `<div class="cart-preview-item"><div class="cart-preview-info"><h5>${t('cart.item')}</h5><span>${t('cart.qty')}: ${qty}</span></div></div>`;
         sub += p.price * qty;
         const img = p.image_url && p.image_url.trim() !== '' ? p.image_url : 'Images/My Product.png';
@@ -2185,8 +2226,34 @@ function renderCart() {
         if (summaryEl) summaryEl.style.display = '';
         if (containerEl) containerEl.classList.remove('cart-empty');
         cont.innerHTML = ids.map(id => {
-            const p = DYNAMIC_PRODUCTS.find(prod => prod.id === id);
-            if (!p) return '';
+            const p = findProductById(id);
+            if (!p) {
+                // Produk sudah tidak ada di katalog — tetap tampilkan baris agar keranjang
+                // tidak dianggap kosong, dan user masih bisa menghapusnya.
+                const missTrash = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`;
+                if (isCartPage) {
+                    return `
+                        <div class="cart-row">
+                            <div class="cart-row-reveal">
+                                <button class="btn-trash" onclick="removeFromCart('${id}')" aria-label="${t('cart.missing')}">${missTrash}</button>
+                            </div>
+                            <div class="cart-page-item">
+                                <div class="cart-item-image">
+                                    <img src="Images/My Product.png" alt="">
+                                </div>
+                                <div class="cart-item-info">
+                                    <h4>${t('cart.missing')}</h4>
+                                    <div class="cart-item-price">${t('cart.qty')}: ${cart[id]}</div>
+                                </div>
+                                <div class="cart-item-controls">
+                                    <button class="btn-trash btn-trash-inline" onclick="removeFromCart('${id}')" aria-label="${t('cart.missing')}">${missTrash}</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                return `<div class="cart-item"><div class="cart-item-main"><img class="cart-item-thumb" src="Images/My Product.png" alt=""><div><h4>${t('cart.missing')}</h4><span>${t('cart.qty')}: ${cart[id]}</span></div></div><button class="btn-trash" onclick="removeFromCart('${id}')" aria-label="${t('cart.missing')}">${missTrash}</button></div>`;
+            }
             sub += p.price * cart[id];
             const isMaxStock = cart[id] >= p.stock;
             const imagePath = p.image_url && p.image_url.trim() !== '' ? p.image_url : 'Images/My Product.png';
@@ -2271,7 +2338,7 @@ window.toggleQuickAdd = () => {
 };
 
 window.removeFromCart = (id) => {
-    const p = DYNAMIC_PRODUCTS.find(prod => prod.id === id);
+    const p = findProductById(id);
     const name = p ? p.name : 'this item';
     showRemoveConfirm(name).then((confirmed) => {
         if (!confirmed) return;
@@ -3434,9 +3501,9 @@ window.markRatedOrderButtons = async function (orderId, itemsRaw, container) {
 };
 
 window.addToCartCheckout = (id) => {
-    const p = DYNAMIC_PRODUCTS.find(prod => prod.id === id);
+    const p = findProductById(id);
     if (!p) return;
-    if ((cart[id] || 0) >= p.stock) return showAlertModal("Stok produk habis!");
+    if ((cart[id] || 0) >= p.stock) return showAlertModal(t('stock.out'));
     cart[id] = (cart[id] || 0) + 1;
     renderCart();
 };
@@ -3613,7 +3680,7 @@ window.handlePlaceOrder = async () => {
         
         // Detailed Items List
         const itemsList = Object.keys(cart).map(id => {
-            const prod = DYNAMIC_PRODUCTS.find(p => p.id === id);
+            const prod = findProductById(id);
             const priceStr = prod ? `Rp ${parseInt(prod.price).toLocaleString('id-ID')}` : 'Rp 0';
             return prod ? `${prod.name} (x${cart[id]}) [${priceStr}]` : `Unknown Item (x${cart[id]})`;
         }).join(', ');
@@ -3644,7 +3711,7 @@ window.handlePlaceOrder = async () => {
         `;
 
         Object.keys(cart).forEach(id => {
-            const prod = DYNAMIC_PRODUCTS.find(p => p.id === id);
+            const prod = findProductById(id);
             if (prod) {
                 const price = parseInt(prod.price);
                 const qty = cart[id];
@@ -3723,7 +3790,7 @@ window.handlePlaceOrder = async () => {
             date: new Date().toLocaleString('id-ID'),
             customerName, customerPhone, customerEmail, location,
             items: Object.keys(cart).map(id => {
-                const prod = DYNAMIC_PRODUCTS.find(p => p.id === id);
+                const prod = findProductById(id);
                 const qty = cart[id];
                 const price = prod ? parseInt(prod.price) : 0;
                 return { name: prod ? prod.name : 'Unknown Item', qty, price, subtotal: price * qty };
@@ -3755,7 +3822,7 @@ window.handlePlaceOrder = async () => {
         // --- AUTOMATIC STOCK REDUCTION ---
         for (const productId in cart) {
             const qtyOrdered = cart[productId];
-            const product = DYNAMIC_PRODUCTS.find(p => p.id === productId);
+            const product = findProductById(productId);
             if (product) {
                 const newStock = Math.max(0, product.stock - qtyOrdered);
                 await supabaseClient.from('products').update({ stock: newStock }).eq('id', productId);

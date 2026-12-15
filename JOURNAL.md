@@ -1192,6 +1192,22 @@ Konteks: laporan user — (1) menu/footer di halaman checkout menempel ke tombol
 - **Verifikasi**: `node --check app.js` OK; skrip cek kunci `437 keys / ALL OK`; cek inline script semua halaman OK; `npm run check:assets` OK (v=1.0.187, 11 halaman).
 - **Bump cache** `v=1.0.186` → `v=1.0.187` (style.css + app.js) di 11 HTML.
 
+### **97. Catatan 15 Desember 2026 (bug keranjang: produk tidak bisa dimasukkan / checkout bilang kosong)**
+
+Konteks: laporan user — (1) barang ditambah via quick-add "Tambah Produk Lain" di `cart.html` → di `checkout.html` dibilang kosong, (2) di `products.html` tombol Add to Cart tidak memasukkan apa pun, baik sebelum maupun setelah login.
+
+Diagnosis kode (2 cacat nyata yang saling melengkapi):
+
+- **Cacat utama — perbandingan `id` produk pakai `===` ketat.** Kunci di `Object.keys(cart)` dan nilai yang dikirim `onclick="addToCart('${p.id}')"` **selalu string**, sedangkan `id` dari Supabase bisa `number`. Akibatnya `DYNAMIC_PRODUCTS.find(p => p.id === id)` selalu gagal → `if (!p) return;` **diam-diam** (tanpa toast, tanpa badge) di `addToCart`, `addToCartCheckout`, `updateQty`, `removeFromCart`, dan `renderCart` (`if (!p) return ''` → daftar baris jadi kosong → subtotal Rp 0 → checkout bilang "keranjang kosong"). Konsisten dengan laporan: kegagalan terjadi **sebelum dan sesudah login** (tidak bergantung sesi), dan quick-add di cart juga ikut gagal sehingga checkout memang tidak pernah menerima barang. Pencocokan yang `id`-nya berasal dari Supabase langsung (mis. stok, feedback) tetap jalan — hanya jalur yang lewat `Object.keys`/`onclick` yang patah.
+  - **Fix**: helper baru `findProductById(id)` (app.js, tepat setelah `let DYNAMIC_PRODUCTS`) yang mencocokkan `String(p.id) === String(id)`. Semua 10 pemakaian `DYNAMIC_PRODUCTS.find(...)` yang membandingkan id diganti ke helper ini.
+- **Cacat kedua — keranjang tamu tidak pernah dipindah ke keranjang user saat login.** Kunci storage: `coffee_cart` (tamu) vs `coffee_cart_<uid>` (login) via `getCartStorageKey()`, **tanpa migrasi**; `loadUserSpecificState()` menimpa `cart` dari kunci sesuai sesi saat ini, dan `handleLogout()` malah menghapus `coffee_cart`. Jadi barang yang ditambahkan sebelum login hilang saat sesi terbentuk (gejala: keranjang terisi → sesaat kemudian kosong).
+  - **Fix**: di `updateAuthUI()`, tepat setelah `currentUserId` diisi, cabang `currentUserId && !oldUserId` menggabungkan isi `coffee_cart` ke `coffee_cart_<uid>` (jumlah dijumlahkan, kunci invalid dibuang), menulisnya balik ke storage, menimpa `cart`, lalu `localStorage.removeItem('coffee_cart')`.
+- **Baris produk hilang dari katalog**: `renderCart()` dulu `return ''` untuk item yang tidak ditemukan → keranjang terlihat kosong tanpa penjelasan. Kini dirender sebagai baris "Produk tidak tersedia lagi / Product no longer available" (kunci `cart.missing`) dengan tombol hapus, untuk halaman cart **dan** tampilan checkout.
+- **Terjemahan pesan di alur yang sama**: `addToCart` kini pakai `t('acc.added')`; modal stok pakai kunci baru `stock.out` & `stock.max` (ID+EN).
+- **Verifikasi**: `node --check app.js` OK; skrip cek kunci `441 keys / ALL OK`; `npm run check:assets` OK (v=1.0.188, 11 halaman).
+- **Bump cache** `v=1.0.187` → `v=1.0.188` (style.css + app.js) di 11 HTML.
+- **Belum terjawab dari user**: apakah tombol Add to Cart menampilkan toast + badge ikut naik (kalau tidak → memang kena cacat id di atas). Kalau masih gagal setelah fix ini, langkah berikutnya: cek `p.stock` (bisa `null`/string dari form admin) dan pastikan produk benar-benar `enabled`/ada di tabel `products`.
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer + nav desktop kini sama-sama Bahasa Indonesia dan ikut toggle ID/EN (#95).
