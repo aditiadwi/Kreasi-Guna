@@ -1521,7 +1521,18 @@ async function updateAuthUI() {
                 console.warn('Gagal memindahkan keranjang tamu ke keranjang user:', e);
             }
         }
-        
+
+        // Muat ulang keranjang dari key yang benar SEKARANG (sinkron, sebelum await
+        // getActiveProfile). Tanpa ini, renderCart yang jalan di sela await akan
+        // menulis isi `cart` lama (baca key tamu = kosong) ke `coffee_cart_<uid>`
+        // sehingga keranjang user terhapus (race condition: add produk lalu cart kosong).
+        try {
+            cart = JSON.parse(localStorage.getItem(getCartStorageKey()) || '{}');
+        } catch (e) {
+            console.warn("Gagal membaca keranjang per user:", e);
+            cart = {};
+        }
+
         if (currentUserId !== oldUserId || isFirstAuthCheck) {
             isFirstAuthCheck = false;
             if (currentUserId !== oldUserId) invalidateProfileCache();

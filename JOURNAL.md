@@ -1208,6 +1208,30 @@ Diagnosis kode (2 cacat nyata yang saling melengkapi):
 - **Bump cache** `v=1.0.187` → `v=1.0.188` (style.css + app.js) di 11 HTML.
 - **Belum terjawab dari user**: apakah tombol Add to Cart menampilkan toast + badge ikut naik (kalau tidak → memang kena cacat id di atas). Kalau masih gagal setelah fix ini, langkah berikutnya: cek `p.stock` (bisa `null`/string dari form admin) dan pastikan produk benar-benar `enabled`/ada di tabel `products`.
 
+### **98. Catatan 15 Desember 2026 (bug keranjang lanjutan: login → cart & checkout kosong padahal sudah diisi)**
+
+Konteks: user melaporkan **saat login**, produk yang ditambah via `products.html` tidak muncul di `cart.html`, dan quick-add di `cart.html` tidak muncul di `checkout.html`. Fix #97 (`findProductById` + migrasi keranjang tamu) sudah terdeploy (terverifikasi `app.js` live punya helper & HTML live pakai `?v=1.0.188`), sehingga cacat id bukan penyebabnya. Flow tamu terbukti normal lewat reproduksi headless Chrome (products → cart → gate → checkout semua tampil).
+
+**Diagnosis — race condition di `updateAuthUI()` (app.js):**
+
+1. `DOMContentLoaded` membaca keranjang dengan `getCartStorageKey()` saat `currentUserId` **masih null** → `cart` = isi key tamu (`coffee_cart`, umumnya kosong) — baris 5454.
+2. `updateAuthUI()` mengisi `currentUserId = uid` (sinkron, sesudah `await getSession`), lalu merge tamu→user (tamu kosong → `cart` **tetap `{}`**), lalu `await getActiveProfile(session)` (query jaringan profiles) — baris 1493–1531.
+3. **Di jendela await itu**, callback `fetchProducts().then(() => renderCart())` (cart baris 5518, checkout baris 5482) dapat berjalan lebih dulu. `renderCart()` baris pertama selalu `localStorage.setItem(getCartStorageKey(), JSON.stringify(cart))` — dengan `currentUserId` sudah `uid`, ia **menulis `{}` ke `coffee_cart_<uid>` → data keranjang user terhapus permanen**.
+4. `loadUserSpecificState()` (sesudah await) membaca key yang sudah hancur → `cart = {}` → halaman tampil "Keranjang belanjamu kosong" / badge 0.
+
+Ini menjelaskan kedua gejala: add di products lalu buka cart = kosong; quick-add di cart lalu buka checkout = kosong (checkout mengalami race yang sama).
+
+**Bukti reproduksi deterministik** (Chrome headless + stub sesi login + tunda query profiles 3 detik + preload `coffee_cart_<uid>` = `{produk: 2}`):
+
+- Tanpa fix: di t=1.0s/2.2s/5.2s → `userKey` = `{}`, tampil "Keranjang belanjamu kosong", badge 0 (**bug tereplikasi persis**).
+- Dengan fix: `userKey` tetap `{produk: 2}` di semua titik waktu, baris item & badge tampil.
+
+**Fix**: di `updateAuthUI()`, tepat setelah merge tamu→user dan **sebelum** `await getActiveProfile` pertama, tambah pembacaan sinkron `cart = JSON.parse(localStorage.getItem(getCartStorageKey()) || '{}')`. Karena tidak ada titik `await` antara pengisian `currentUserId` dan blok ini, `renderCart` yang jalan selama jendela race selalu menulis isi keranjang yang benar (bukan `{}` dari key tamu).
+
+**Verifikasi**: `node run7.js` (skenario race) lulus dengan fix; uji regresi flow tamu penuh (run4: products → cart → gate → guest → checkout, subtotal Rp 40.000) tidak berubah; `npm run check:assets` OK.
+
+**Bump cache** `v=1.0.188` → `v=1.0.189` (style.css + app.js) di 11 HTML — memaksa browser memuat `app.js` baru.
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer + nav desktop kini sama-sama Bahasa Indonesia dan ikut toggle ID/EN (#95).
