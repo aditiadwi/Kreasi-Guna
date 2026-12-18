@@ -1232,6 +1232,18 @@ Ini menjelaskan kedua gejala: add di products lalu buka cart = kosong; quick-add
 
 **Bump cache** `v=1.0.188` → `v=1.0.189` (style.css + app.js) di 11 HTML — memaksa browser memuat `app.js` baru.
 
+### **99. Catatan 15 Desember 2026 (tombol bahasa masih di tengah header HP — selector salah)**
+
+Konteks: laporan user + screenshot (`Images/Contoh tampilan Lokasi Tombol Bahasa Yang Harus Diperbaiki supaya berdampingan dengan tombol burger menu.png`) — di layar HP tombol toggle bahasa (`EN`/`IDN`) terlihat **di tengah** header, bukan menempel di kiri tombol burger.
+
+Diagnosis (diukur langsung via CDP di viewport 411px): `order` lang-toggle = `0` dan `margin-left` = `10px` — artinya rule media query **tidak pernah terpakai**, padahal di `style.css` sudah ada `.nav.container .lang-toggle { order: 2; margin-left: auto; }` (fix lama, dicatat di entri sebelumnya). Penyebabnya: **selector `.nav.container` salah**. Elemen header adalah `<nav class="container">` (tag `nav` + class `container`), sedangkan `.nav.container` mencari *elemen dengan dua class* `nav` dan `container` — tidak ada elemen yang cocok, jadi bloknya mati total akibat satu titik salah ketik (`.nav` vs `nav`). Akibatnya `space-between` membagi rata 3 item terlihat (logo, lang-toggle, burger) → lang-toggle jatuh di tengah, persis seperti screenshot.
+
+**Fix** (`style.css`, `@media (max-width: 1200px)`): selector diganti `nav.container .lang-toggle` (tag+class) + tambah `margin-right: 14px` biar ada jarak ke burger. Urutan flex kini: logo (order 0) → lang-toggle (order 2, `margin-left: auto` menyerap ruang sisa) → burger (order 3): logo di kiri, [toggle bahasa + burger] menempel di ujung kanan.
+
+**Verifikasi**: ukur ulang CDP 411px — `order: 2`, `margin-left: auto` (≈78px), jarak toggle→burger 14px, burger nempel di tepi kanan; screenshot header memastikan tampilan sesuai permintaan. Desktop (>1200px) tidak tersentuh (rule ada di dalam media query). `npm run check:assets` OK.
+
+**Bump cache** `v=1.0.189` → `v=1.0.190` (style.css + app.js) di 11 HTML.
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer + nav desktop kini sama-sama Bahasa Indonesia dan ikut toggle ID/EN (#95).

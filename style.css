@@ -804,10 +804,13 @@ nav { display: flex; justify-content: space-between; align-items: center; }
 
     /* Nav lama diganti drawer mobile baru (#mm-drawer) */
     .nav-links { display: none !important; }
-    .nav.container .lang-toggle { 
+    /* Elemen = <nav class="container"> → pakai nav.container (tag+class),
+       BUKAN .nav.container (itu mencari class "nav" yang tidak ada). */
+    nav.container .lang-toggle { 
         display: inline-flex !important; 
         order: 2;
         margin-left: auto;
+        margin-right: 14px;
     }
     .mobile-menu-toggle { order: 3; }
 
