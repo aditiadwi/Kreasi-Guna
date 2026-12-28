@@ -4466,14 +4466,14 @@ a:active {
     padding: 3px 10px; white-space: nowrap; text-align: right;
 }
 .pd-radar-wrap { display: flex; justify-content: center; margin-bottom: 8px; }
-.pd-radar-wrap svg { width: 100%; max-width: 340px; height: auto; }
+.pd-radar-wrap svg { width: 100%; max-width: 380px; height: auto; }
 .pd-stat-list { display: flex; flex-direction: column; gap: 8px; }
 .pd-stat-row {
     display: flex; align-items: flex-start; gap: 8px;
     font-size: 0.82rem; line-height: 1.45;
 }
 .pd-stat-row .pd-stat-label {
-    font-weight: 700; color: var(--coffee-dark); flex-shrink: 0; min-width: 90px;
+    font-weight: 700; color: var(--coffee-dark); flex-shrink: 0; min-width: 110px;
 }
 .pd-stat-grade {
     display: inline-flex; align-items: center; justify-content: center;

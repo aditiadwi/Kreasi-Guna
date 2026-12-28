@@ -6960,7 +6960,7 @@ function pdDeriveStats(p) {
 
 /* ===== Radar chart SVG (hexagon 6 sumbu) ===== */
 function pdBuildRadar(stats) {
-    const W = 340, H = 280, cx = W / 2, cy = H / 2 + 4, R = 82;
+    const W = 380, H = 280, cx = W / 2, cy = H / 2 + 4, R = 78;
     const n = stats.length;
     const angle = i => (-Math.PI / 2) + (i * 2 * Math.PI / n);
     const pt = (i, r) => [cx + r * Math.cos(angle(i)), cy + r * Math.sin(angle(i))];
