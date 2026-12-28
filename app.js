@@ -153,6 +153,21 @@ const I18N = {
         'prod.shopnow': 'Belanja Sekarang',
         'prod.featnone': 'Belum ada produk unggulan saat ini.',
         'prod.norating': 'Belum ada rating',
+        'pd.stocklabel': 'Stok:',
+        'pd.unit': 'unit',
+        'pd.taste': 'Taste Profile',
+        'pd.netweight': 'Berat Bersih',
+        'pd.note': '*Cupping SCAA standard. Cara brewing menentukan taste profile.',
+        'pd.stat': 'Stat Kopi',
+        'pd.statbadge': 'Berdasarkan Taste Profile (SCAA Standard)',
+        'pd.aroma': 'Aroma',
+        'pd.acidity': 'Acidity',
+        'pd.body': 'Body',
+        'pd.aftertaste': 'Aftertaste',
+        'pd.complexity': 'Flavor Complexity',
+        'pd.balance': 'Balance',
+        'pd.notfound': 'Produk tidak ditemukan.',
+        'pd.back': 'Kembali ke Produk',
         'brew.title': 'Langkah Penyeduhan',
         'brew.s1.t': '1. Siapkan',
         'brew.s1.p': 'Gunakan cangkir 150-180ml. Panaskan air hingga <strong>91&ndash;96&deg;C</strong>.',
@@ -746,6 +761,21 @@ const I18N = {
         'prod.shopnow': 'Shop Now',
         'prod.featnone': 'No featured products right now.',
         'prod.norating': 'No rating yet',
+        'pd.stocklabel': 'Stock:',
+        'pd.unit': 'units',
+        'pd.taste': 'Taste Profile',
+        'pd.netweight': 'Net Weight',
+        'pd.note': '*Cupping SCAA standard. Brewing method determines taste profile.',
+        'pd.stat': 'Coffee Stats',
+        'pd.statbadge': 'Based on Taste Profile (SCAA Standard)',
+        'pd.aroma': 'Aroma',
+        'pd.acidity': 'Acidity',
+        'pd.body': 'Body',
+        'pd.aftertaste': 'Aftertaste',
+        'pd.complexity': 'Flavor Complexity',
+        'pd.balance': 'Balance',
+        'pd.notfound': 'Product not found.',
+        'pd.back': 'Back to Products',
         'brew.title': 'Brewing Steps',
         'brew.s1.t': '1. Prepare',
         'brew.s1.p': 'Use a 150-180ml cup. Heat water to <strong>91&ndash;96&deg;C</strong>.',
@@ -6692,13 +6722,13 @@ window.renderProductDetail = async () => {
     const urlParams = new URLSearchParams(window.location.search);
     const id = urlParams.get('id');
     if (!id) {
-        grid.innerHTML = '<div class="pd-notfound"><p>Produk tidak ditemukan.</p><a href="products.html" class="btn-primary">Kembali ke Produk</a></div>';
+        grid.innerHTML = `<div class="pd-notfound"><p>${t('pd.notfound')}</p><a href="products.html" class="btn-primary">${t('pd.back')}</a></div>`;
         return;
     }
     const products = await fetchProducts();
     const p = products.find(x => String(x.id) === String(id));
     if (!p) {
-        grid.innerHTML = '<div class="pd-notfound"><p>Produk tidak ditemukan.</p><a href="products.html" class="btn-primary">Kembali ke Produk</a></div>';
+        grid.innerHTML = `<div class="pd-notfound"><p>${t('pd.notfound')}</p><a href="products.html" class="btn-primary">${t('pd.back')}</a></div>`;
         return;
     }
 
@@ -6736,8 +6766,10 @@ window.renderProductDetail = async () => {
 
     // Stat Kopi (radar)
     const stats = pdDeriveStats(p);
-    const radarSVG = pdBuildRadar(stats);
-    const statList = stats.map(s => `
+    const statLabels = { 'Aroma': t('pd.aroma'), 'Acidity': t('pd.acidity'), 'Body': t('pd.body'), 'Aftertaste': t('pd.aftertaste'), 'Flavor Complexity': t('pd.complexity'), 'Balance': t('pd.balance') };
+    const statsL = stats.map(s => ({ ...s, label: statLabels[s.label] || s.label }));
+    const radarSVG = pdBuildRadar(statsL);
+    const statList = statsL.map(s => `
         <div class="pd-stat-row">
             <span class="pd-stat-label">${s.label}</span>
             <span class="pd-stat-grade g${s.grade}">${s.grade}</span>
@@ -6758,20 +6790,20 @@ window.renderProductDetail = async () => {
             ${ratingHTML}
             <div class="pd-stock ${out ? 'out' : ''}">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                <span>Stok: <strong class="${out ? '' : 'ok'}">${out ? t('prod.soldout') : p.stock + ' unit'}</strong></span>
+                <span>${t('pd.stocklabel')} <strong class="${out ? '' : 'ok'}">${out ? t('prod.soldout') : p.stock + ' ' + t('pd.unit')}</strong></span>
             </div>
             ${hasTaste ? `
             <div class="pd-taste">
-                <h4>Taste Profile</h4>
+                <h4>${t('pd.taste')}</h4>
                 <div class="pd-taste-grid">
                     ${tpFields.map(f => `<div class="pd-taste-row"><span class="pd-taste-label">${f[0]}</span><span class="pd-taste-val">${f[1]}</span></div>`).join('')}
-                    ${netWeight ? `<div class="pd-taste-row"><span class="pd-taste-label">Net Weight</span><span class="pd-taste-val">${netWeight}</span></div>` : ''}
+                    ${netWeight ? `<div class="pd-taste-row"><span class="pd-taste-label">${t('pd.netweight')}</span><span class="pd-taste-val">${netWeight}</span></div>` : ''}
                 </div>
-                <p class="pd-taste-note">*Cupping SCAA standard. Cara brewing menentukan taste profile.</p>
+                <p class="pd-taste-note">${t('pd.note')}</p>
             </div>` : (netWeight ? `
             <div class="pd-taste">
                 <div class="pd-taste-grid">
-                    <div class="pd-taste-row"><span class="pd-taste-label">Net Weight</span><span class="pd-taste-val">${netWeight}</span></div>
+                    <div class="pd-taste-row"><span class="pd-taste-label">${t('pd.netweight')}</span><span class="pd-taste-val">${netWeight}</span></div>
                 </div>
             </div>` : '')}
             <div class="pd-actions">
@@ -6788,8 +6820,8 @@ window.renderProductDetail = async () => {
         </div>
         <div class="pd-stat">
             <div class="pd-stat-header">
-                <h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg> Stat Kopi</h4>
-                <span class="pd-stat-badge">Berdasarkan Taste Profile (SCAA Standard)</span>
+                <h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg> ${t('pd.stat')}</h4>
+                <span class="pd-stat-badge">${t('pd.statbadge')}</span>
             </div>
             <div class="pd-radar-wrap">${radarSVG}</div>
             <div class="pd-stat-list">${statList}</div>
