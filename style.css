@@ -4321,8 +4321,8 @@ a:active {
 
 .pd-grid {
     display: grid;
-    grid-template-columns: minmax(0, 280px) minmax(0, 1fr) minmax(0, 320px);
-    gap: 28px;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr) minmax(0, 360px);
+    gap: 24px;
     align-items: start;
 }
 .pd-loading, .pd-notfound {
@@ -4360,11 +4360,11 @@ a:active {
 .pd-price {
     font-family: 'Playfair Display', serif; font-weight: 700;
     font-size: clamp(1.5rem, 3vw, 2rem); color: var(--wood-warm);
-    margin-bottom: 14px;
+    margin-bottom: 10px;
 }
 .pd-stock {
     display: flex; align-items: center; gap: 8px;
-    font-size: 0.95rem; color: var(--text-main); margin-bottom: 22px;
+    font-size: 0.95rem; color: var(--text-main); margin-bottom: 16px;
 }
 .pd-stock svg { color: var(--wood-warm); flex-shrink: 0; }
 .pd-stock strong.ok { color: #2e7d32; }
@@ -4372,7 +4372,7 @@ a:active {
 
 .pd-desc-block {
     background: #fdfdfd; border: 1px solid var(--border-light);
-    border-radius: 14px; padding: 20px 22px; margin-bottom: 22px;
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 16px;
 }
 .pd-desc-block h4 {
     display: flex; align-items: center; gap: 8px;
@@ -4386,17 +4386,17 @@ a:active {
 /* Taste Profile */
 .pd-taste {
     background: #fdf5e6; border: 1px solid #f0e6d0;
-    border-radius: 14px; padding: 20px 22px; margin-bottom: 24px;
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 18px;
 }
 .pd-taste h4 {
     font-family: 'Montserrat', sans-serif; font-weight: 700;
     font-size: 0.95rem; color: var(--coffee-dark);
-    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
 }
-.pd-taste-grid { display: flex; flex-direction: column; gap: 10px; }
+.pd-taste-grid { display: flex; flex-direction: column; gap: 8px; }
 .pd-taste-row {
     display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
-    padding-bottom: 8px; border-bottom: 1px dashed #e8dcc8;
+    padding-bottom: 6px; border-bottom: 1px dashed #e8dcc8;
 }
 .pd-taste-row:last-child { border-bottom: none; padding-bottom: 0; }
 .pd-taste-label {
@@ -4458,7 +4458,7 @@ a:active {
 /* Stat Kopi (radar chart) */
 .pd-stat {
     background: #fdf5e6; border: 1px solid #f0e6d0;
-    border-radius: 16px; padding: 20px 18px;
+    border-radius: 16px; padding: 16px 16px;
 }
 .pd-stat-header {
     display: flex; align-items: flex-start; justify-content: space-between;
