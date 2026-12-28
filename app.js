@@ -168,6 +168,34 @@ const I18N = {
         'pd.balance': 'Balance',
         'pd.notfound': 'Produk tidak ditemukan.',
         'pd.back': 'Kembali ke Produk',
+        'pd.flavor': 'Flavor Notes',
+        'pd.acid': 'Acidity',
+        'pd.bdy': 'Body',
+        'pd.aft': 'Aftertaste',
+        'pd.statdesc.aroma': 'Aroma khas dengan paduan rempah dan kayu manis.',
+        'pd.statdesc.acidity': 'Tingkat keasaman sedang, segar dan seimbang.',
+        'pd.statdesc.body': 'Body sedang, tidak terlalu ringan maupun berat.',
+        'pd.statdesc.aftertaste': 'Aftertaste bersih (clean) dan nyaman.',
+        'pd.statdesc.complexity': 'Kompleksitas rasa sedang: spices, cinnamon, lemon zest.',
+        'pd.statdesc.balance': 'Keseimbangan rasa cukup baik antar elemen.',
+        'pd.sa.aromaA': 'Aroma kompleks dengan berbagai lapisan rempah dan kayu manis.',
+        'pd.sa.aromaB': 'Aroma khas dengan paduan rempah dan kayu manis.',
+        'pd.sa.aromaC': 'Aroma sederhana dan bersih.',
+        'pd.sa.acidA': 'Keasaman tinggi, segar dan vibrant.',
+        'pd.sa.acidB': 'Tingkat keasaman sedang, segar dan seimbang.',
+        'pd.sa.acidC': 'Keasaman rendah, lembut dan tidak menyengat.',
+        'pd.sa.bodyA': 'Body penuh, tebal dan memuaskan di lidah.',
+        'pd.sa.bodyB': 'Body sedang, tidak terlalu ringan maupun berat.',
+        'pd.sa.bodyC': 'Body ringan, lembut dan mudah diminum.',
+        'pd.sa.aftA': 'Aftertaste bersih (clean) dan nyaman.',
+        'pd.sa.aftB': 'Aftertaste panjang, bertahan lama di lidah.',
+        'pd.sa.aftC': 'Aftertaste singkat dan ringan.',
+        'pd.sa.cxA': 'Kompleksitas rasa tinggi: {n}.',
+        'pd.sa.cxB': 'Kompleksitas rasa sedang: {n}.',
+        'pd.sa.cxC': 'Rasa sederhana dan mudah dinikmati.',
+        'pd.sa.balA': 'Perpaduan rasa yang seimbang dan harmonis.',
+        'pd.sa.balB': 'Keseimbangan rasa cukup baik antar elemen.',
+        'pd.sa.balC': 'Keseimbangan rasa masih perlu penyesuaian.',
         'brew.title': 'Langkah Penyeduhan',
         'brew.s1.t': '1. Siapkan',
         'brew.s1.p': 'Gunakan cangkir 150-180ml. Panaskan air hingga <strong>91&ndash;96&deg;C</strong>.',
@@ -776,6 +804,34 @@ const I18N = {
         'pd.balance': 'Balance',
         'pd.notfound': 'Product not found.',
         'pd.back': 'Back to Products',
+        'pd.flavor': 'Flavor Notes',
+        'pd.acid': 'Acidity',
+        'pd.bdy': 'Body',
+        'pd.aft': 'Aftertaste',
+        'pd.statdesc.aroma': 'Distinct aroma with a blend of spices and cinnamon.',
+        'pd.statdesc.acidity': 'Medium acidity, fresh and balanced.',
+        'pd.statdesc.body': 'Medium body, neither too light nor too heavy.',
+        'pd.statdesc.aftertaste': 'Clean and pleasant aftertaste.',
+        'pd.statdesc.complexity': 'Medium flavor complexity: spices, cinnamon, lemon zest.',
+        'pd.statdesc.balance': 'Good balance between flavor elements.',
+        'pd.sa.aromaA': 'Complex aroma with various layers of spices and cinnamon.',
+        'pd.sa.aromaB': 'Distinct aroma with a blend of spices and cinnamon.',
+        'pd.sa.aromaC': 'Simple and clean aroma.',
+        'pd.sa.acidA': 'High acidity, fresh and vibrant.',
+        'pd.sa.acidB': 'Medium acidity, fresh and balanced.',
+        'pd.sa.acidC': 'Low acidity, smooth and mild.',
+        'pd.sa.bodyA': 'Full body, thick and satisfying on the palate.',
+        'pd.sa.bodyB': 'Medium body, neither too light nor too heavy.',
+        'pd.sa.bodyC': 'Light body, smooth and easy to drink.',
+        'pd.sa.aftA': 'Clean and pleasant aftertaste.',
+        'pd.sa.aftB': 'Long aftertaste, lingering on the palate.',
+        'pd.sa.aftC': 'Short and light aftertaste.',
+        'pd.sa.cxA': 'High flavor complexity: {n}.',
+        'pd.sa.cxB': 'Medium flavor complexity: {n}.',
+        'pd.sa.cxC': 'Simple and easy to enjoy flavors.',
+        'pd.sa.balA': 'Well-balanced and harmonious flavor blend.',
+        'pd.sa.balB': 'Good balance between flavor elements.',
+        'pd.sa.balC': 'Flavor balance needs adjustment.',
         'brew.title': 'Brewing Steps',
         'brew.s1.t': '1. Prepare',
         'brew.s1.p': 'Use a 150-180ml cup. Heat water to <strong>91&ndash;96&deg;C</strong>.',
@@ -6756,10 +6812,10 @@ window.renderProductDetail = async () => {
 
     // Taste profile (opsional, tampil jika ada datanya)
     const tpFields = [
-        ['Flavor Notes', p.flavor_notes],
-        ['Acidity', p.acidity],
-        ['Body', p.body],
-        ['Aftertaste', p.aftertaste]
+        [t('pd.flavor'), p.flavor_notes],
+        [t('pd.acid'), p.acidity],
+        [t('pd.bdy'), p.body],
+        [t('pd.aft'), p.aftertaste]
     ].filter(f => f[1] && String(f[1]).trim() !== '');
     const hasTaste = tpFields.length > 0;
     const netWeight = p.net_weight && String(p.net_weight).trim() !== '' ? p.net_weight : '';
@@ -6855,63 +6911,39 @@ function pdDeriveStats(p) {
     const at = (p.aftertaste || '').toLowerCase();
     const parts = fn ? fn.split(',').map(s => s.trim()).filter(Boolean) : [];
 
-    // Aroma: jumlah flavor notes
+    // Aroma
     const aromaG = parts.length >= 4 ? 'A' : parts.length >= 2 ? 'B' : 'C';
-    const aromaDesc = parts.length >= 4
-        ? 'Aroma kompleks dengan berbagai lapisan rempah dan kayu manis.'
-        : parts.length >= 2
-            ? 'Aroma khas dengan paduan rempah dan kayu manis.'
-            : 'Aroma sederhana dan bersih.';
+    const aromaDesc = parts.length >= 4 ? t('pd.sa.aromaA') : parts.length >= 2 ? t('pd.sa.aromaB') : t('pd.sa.aromaC');
 
     // Acidity
     const acG = ac === 'high' ? 'A' : ac === 'medium' ? 'B' : 'C';
-    const acDesc = ac === 'high'
-        ? 'Keasaman tinggi, segar dan vibrant.'
-        : ac === 'medium'
-            ? 'Tingkat keasaman sedang, segar dan seimbang.'
-            : 'Keasaman rendah, lembut dan tidak menyengat.';
+    const acDesc = ac === 'high' ? t('pd.sa.acidA') : ac === 'medium' ? t('pd.sa.acidB') : t('pd.sa.acidC');
 
     // Body
     const bdG = (bd === 'full' || bd === 'heavy') ? 'A' : bd === 'medium' ? 'B' : 'C';
-    const bdDesc = (bd === 'full' || bd === 'heavy')
-        ? 'Body penuh, tebal dan memuaskan di lidah.'
-        : bd === 'medium'
-            ? 'Body sedang, tidak terlalu ringan maupun berat.'
-            : 'Body ringan, lembut dan mudah diminum.';
+    const bdDesc = (bd === 'full' || bd === 'heavy') ? t('pd.sa.bodyA') : bd === 'medium' ? t('pd.sa.bodyB') : t('pd.sa.bodyC');
 
     // Aftertaste
     const atG = at === 'clean' ? 'A' : at === 'long' || at === 'lingering' ? 'B' : 'C';
-    const atDesc = at === 'clean'
-        ? 'Aftertaste bersih (clean) dan nyaman.'
-        : at === 'long' || at === 'lingering'
-            ? 'Aftertaste panjang, bertahan lama di lidah.'
-            : 'Aftertaste singkat dan ringan.';
+    const atDesc = at === 'clean' ? t('pd.sa.aftA') : (at === 'long' || at === 'lingering') ? t('pd.sa.aftB') : t('pd.sa.aftC');
 
     // Flavor Complexity
     const cxG = parts.length >= 4 ? 'A' : parts.length >= 2 ? 'B' : 'C';
-    const cxDesc = parts.length >= 4
-        ? `Kompleksitas rasa tinggi: ${parts.slice(0, 4).join(', ')}.`
-        : parts.length >= 2
-            ? `Kompleksitas rasa sedang: ${parts.join(', ')}.`
-            : 'Rasa sederhana dan mudah dinikmati.';
+    const cxDesc = parts.length >= 4 ? t('pd.sa.cxA').replace('{n}', parts.slice(0, 4).join(', ')) : parts.length >= 2 ? t('pd.sa.cxB').replace('{n}', parts.join(', ')) : t('pd.sa.cxC');
 
-    // Balance: rata-rata grade lain
+    // Balance
     const gVal = g => g === 'A' ? 3 : g === 'B' ? 2 : 1;
     const avg = (gVal(acG) + gVal(bdG) + gVal(atG) + gVal(cxG)) / 4;
     const balG = avg >= 2.5 ? 'A' : avg >= 1.5 ? 'B' : 'C';
-    const balDesc = balG === 'A'
-        ? 'Perpaduan rasa yang seimbang dan harmonis.'
-        : balG === 'B'
-            ? 'Keseimbangan rasa cukup baik antar elemen.'
-            : 'Keseimbangan rasa masih perlu penyesuaian.';
+    const balDesc = balG === 'A' ? t('pd.sa.balA') : balG === 'B' ? t('pd.sa.balB') : t('pd.sa.balC');
 
     return [
-        { label: 'Aroma', sub: 'Rempah & Kayu Manis', grade: aromaG, desc: aromaDesc },
-        { label: 'Acidity', sub: 'Keasaman', grade: acG, desc: acDesc },
-        { label: 'Body', sub: 'Kekentalan', grade: bdG, desc: bdDesc },
-        { label: 'Aftertaste', sub: 'Sisa Rasa', grade: atG, desc: atDesc },
-        { label: 'Flavor Complexity', sub: 'Kompleksitas Rasa', grade: cxG, desc: cxDesc },
-        { label: 'Balance', sub: 'Keseimbangan', grade: balG, desc: balDesc }
+        { label: 'Aroma', sub: '', grade: aromaG, desc: aromaDesc },
+        { label: 'Acidity', sub: '', grade: acG, desc: acDesc },
+        { label: 'Body', sub: '', grade: bdG, desc: bdDesc },
+        { label: 'Aftertaste', sub: '', grade: atG, desc: atDesc },
+        { label: 'Flavor Complexity', sub: '', grade: cxG, desc: cxDesc },
+        { label: 'Balance', sub: '', grade: balG, desc: balDesc }
     ];
 }
 
