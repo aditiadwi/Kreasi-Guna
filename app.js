@@ -6717,9 +6717,12 @@ window.renderProductDetail = async () => {
         ratingHTML = `<div class="product-rating">${'★'.repeat(rounded)}${'☆'.repeat(5 - rounded)} (${avg} · ${rating.count})</div>`;
     }
 
-    // Breadcrumb nama
+    // Breadcrumb nama + kategori
     const bcName = document.getElementById('pd-bc-name');
     if (bcName) bcName.textContent = p.name;
+    const catLabel = p.name.includes('BOX') ? 'Drip Box' : (p.name.includes('POUCH') || p.name.includes('EPEPO') ? 'Espresso Pouch' : 'Drip Bag');
+    const bcCat = document.getElementById('pd-bc-cat');
+    if (bcCat) bcCat.textContent = catLabel;
 
     // Taste profile (opsional, tampil jika ada datanya)
     const tpFields = [

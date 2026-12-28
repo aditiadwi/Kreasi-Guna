@@ -4315,7 +4315,7 @@ a:active {
 .pd-breadcrumb a { color: var(--wood-warm); text-decoration: none; }
 .pd-breadcrumb a:hover { color: var(--gold-premium); }
 .pd-bc-sep { color: #bbb; }
-.pd-bc-sep, #pd-bc-name { color: var(--text-main); }
+.pd-bc-sep, #pd-bc-name, #pd-bc-cat { color: var(--text-main); }
 #pd-bc-name { font-weight: 600; }
 
 .pd-grid {
@@ -4331,7 +4331,7 @@ a:active {
 .pd-notfound a { display: inline-block; margin-top: 16px; }
 
 /* Kiri: gambar */
-.pd-left { position: sticky; top: 90px; }
+.pd-left { min-width: 0; }
 .pd-mid { min-width: 0; }
 .pd-img-box {
     position: relative;
@@ -4458,7 +4458,6 @@ a:active {
 @media (max-width: 768px) {
     .pd-section { padding-top: 20px; padding-bottom: 44px; }
     .pd-grid { grid-template-columns: 1fr; gap: 24px; }
-    .pd-left { position: static; }
     .pd-img-box { max-width: 320px; margin: 0 auto; }
     .pd-name { font-size: 1.4rem; }
     .pd-price { font-size: 1.5rem; }
