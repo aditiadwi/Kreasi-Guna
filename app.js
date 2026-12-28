@@ -6750,12 +6750,6 @@ window.renderProductDetail = async () => {
                 <img id="pd-img" src="${imagePath}" alt="${p.name}" onerror="this.src='Images/My Product.png'">
                 ${low ? `<div class="stock-urgency">${t('prod.low').replace('{n}', p.stock)}</div>` : ''}
             </div>
-            <div class="pd-thumbs" id="pd-thumbs">
-                ${pdGetThumbs(p, imagePath).map((src, i) => `
-                    <button type="button" class="pd-thumb${i === 0 ? ' active' : ''}" onclick="pdSwapImg('${src}', this)" aria-label="Gambar ${i + 1}">
-                        <img src="${src}" alt="" onerror="this.src='Images/My Product.png'">
-                    </button>`).join('')}
-            </div>
         </div>
         <div class="pd-mid">
             <span class="pd-cat-badge">${p.name.includes('BOX') ? 'Drip Box' : (p.name.includes('POUCH') || p.name.includes('EPEPO') ? 'Espresso Pouch' : 'Drip Bag')}</span>
@@ -6824,31 +6818,6 @@ function pdRenderReviews(rating) {
         return `<div class="pm-review"><div class="pm-rhead"><span class="pm-name">${name}</span><span class="pm-stars">${'★'.repeat(r)}${'☆'.repeat(5 - r)}</span></div><span class="pm-msg">${s.message || ''}</span>${date ? `<span class="ra-date">${date}</span>` : ''}</div>`;
     }).join('');
 }
-
-/* ===== Galeri thumbnail ===== */
-function pdGetThumbs(p, mainImg) {
-    const name = (p.name || '').toUpperCase();
-    let extras = [];
-    if (name.includes('ARABICA') || name.includes('ARABIK')) {
-        extras = ['Images/Arabika Sachet.png', 'Images/Arabika Drip Box.png', 'Images/Kopi Sachet Arabika.png'];
-    } else if (name.includes('ROBUSTA')) {
-        extras = ['Images/Robusta Sachet.png', 'Images/Robusta Drip Box.png', 'Images/Kopi Sachet Robusta.png'];
-    } else if (name.includes('POUCH') || name.includes('EPEPO') || name.includes('ESPRESSO')) {
-        extras = ['Images/Espresso Pouch.png', 'Images/How to enjoy Espresso Pouch.png'];
-    } else {
-        extras = ['Images/My Product.png'];
-    }
-    // Gabung main + extras, hapus duplikat, maks 4
-    const all = [mainImg, ...extras].filter((v, i, a) => v && a.indexOf(v) === i);
-    return all.slice(0, 4);
-}
-
-window.pdSwapImg = (src, btn) => {
-    const img = document.getElementById('pd-img');
-    if (img) img.src = src;
-    document.querySelectorAll('.pd-thumb').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-};
 
 /* ===== Stat Kopi: derive grades dari taste profile ===== */
 function pdDeriveStats(p) {
