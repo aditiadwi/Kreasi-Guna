@@ -1396,6 +1396,11 @@ window.onLangChange = function () {
 
         // Halaman akun (render inline di account.html)
         if (typeof window.renderAccountForLang === 'function') window.renderAccountForLang();
+
+        // Halaman detail produk (product.html?id=...)
+        if (typeof window.renderProductDetail === 'function' && document.getElementById('pd-grid')) {
+            window.renderProductDetail();
+        }
     } catch (e) { /* jangan sampai switch bahasa gagal karena render ulang */ }
 };
 
