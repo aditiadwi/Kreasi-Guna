@@ -6889,7 +6889,7 @@ function pdDeriveStats(p) {
 
 /* ===== Radar chart SVG (hexagon 6 sumbu) ===== */
 function pdBuildRadar(stats) {
-    const W = 280, H = 260, cx = W / 2, cy = H / 2 + 4, R = 88;
+    const W = 340, H = 280, cx = W / 2, cy = H / 2 + 4, R = 82;
     const n = stats.length;
     const angle = i => (-Math.PI / 2) + (i * 2 * Math.PI / n);
     const pt = (i, r) => [cx + r * Math.cos(angle(i)), cy + r * Math.sin(angle(i))];
@@ -6913,11 +6913,11 @@ function pdBuildRadar(stats) {
     // Labels
     let labels = '';
     stats.forEach((s, i) => {
-        const [lx, ly] = pt(i, R + 24);
+        const [lx, ly] = pt(i, R + 28);
         const anchor = Math.abs(lx - cx) < 8 ? 'middle' : lx > cx ? 'start' : 'end';
         labels += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle" font-size="11" font-weight="700" fill="#4a2c1a">${s.label}</text>`;
         // Grade badge
-        const [bx, by] = pt(i, R + 10);
+        const [bx, by] = pt(i, R + 12);
         labels += `<circle cx="${bx}" cy="${by}" r="10" fill="${s.grade === 'A' ? '#2e7d32' : s.grade === 'B' ? '#f5a623' : '#999'}"/><text x="${bx}" y="${by}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="700" fill="#fff">${s.grade}</text>`;
     });
 
