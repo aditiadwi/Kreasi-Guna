@@ -2106,7 +2106,7 @@ return `
                 ${badge}
                 <div class="product-price">Rp ${parseInt(p.price).toLocaleString('id-ID')}</div>
                   <div class="card-actions">
-                    <button class="btn-details" data-i18n="prod.details" onclick='openProductModal(${JSON.stringify(p).replace(/'/g, "'")})'>${t('prod.details')}</button>
+                    <a href="product.html?id=${encodeURIComponent(p.id)}" class="btn-details" data-i18n="prod.details">${t('prod.details')}</a>
                     <button class="btn-primary w-100" data-i18n="${out ? 'prod.soldout' : 'prod.add'}" onclick="addToCart('${p.id}')" ${out ? 'disabled' : ''}>${out ? t('prod.soldout') : t('prod.add')}</button>
                 </div>
             </div>
@@ -4505,7 +4505,7 @@ initSupabase();
                 ${productRatingBadge(p.id)}
                 <div class="product-price">Rp ${parseInt(p.price).toLocaleString('id-ID')}</div>
                  <div class="card-actions">
-                    <button class="btn-details" data-i18n="prod.details" onclick='openProductModal(${JSON.stringify(p).replace(/'/g, "&#39;")})'>${t('prod.details')}</button>
+                    <a href="product.html?id=${encodeURIComponent(p.id)}" class="btn-details" data-i18n="prod.details">${t('prod.details')}</a>
                     <a href="products.html" class="btn-primary w-100" data-i18n="prod.shopnow">${t('prod.shopnow')}</a>
                 </div>
             </div>
@@ -5523,6 +5523,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
     else if (page === 'products') { initShop(); renderCart(); }
+    else if (page === 'product') { fetchProducts().then(() => { renderProductDetail(); renderCart(); }); }
     else if (page === 'cart') {
         const needsProducts = true;
         if (needsProducts && sb) {
@@ -6680,4 +6681,139 @@ window.openReviewsAllModal = (productId) => {
 window.closeReviewsAllModal = () => {
     const modal = document.getElementById('reviews-all-modal');
     if (modal) modal.classList.add('hidden');
+};
+
+/* ===== Halaman Detail Produk (product.html?id=...) ===== */
+let pdQty = 1;
+
+window.renderProductDetail = async () => {
+    const grid = document.getElementById('pd-grid');
+    if (!grid) return;
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
+    if (!id) {
+        grid.innerHTML = '<div class="pd-notfound"><p>Produk tidak ditemukan.</p><a href="products.html" class="btn-primary">Kembali ke Produk</a></div>';
+        return;
+    }
+    const products = await fetchProducts();
+    const p = products.find(x => String(x.id) === String(id));
+    if (!p) {
+        grid.innerHTML = '<div class="pd-notfound"><p>Produk tidak ditemukan.</p><a href="products.html" class="btn-primary">Kembali ke Produk</a></div>';
+        return;
+    }
+
+    pdQty = 1;
+    const imagePath = p.image_url && p.image_url.trim() !== '' ? p.image_url : 'Images/My Product.png';
+    const out = p.stock <= 0;
+    const low = !out && p.stock <= 5;
+    const price = parseInt(p.price).toLocaleString('id-ID');
+
+    await fetchProductRatings();
+    const rating = PRODUCT_RATINGS && PRODUCT_RATINGS[p.id];
+    let ratingHTML = `<div class="product-rating" style="color:#bbb;">☆ ${t('prod.norating')}</div>`;
+    if (rating && rating.count) {
+        const avg = (rating.total / rating.count).toFixed(1);
+        const rounded = Math.min(5, Math.round(rating.total / rating.count));
+        ratingHTML = `<div class="product-rating">${'★'.repeat(rounded)}${'☆'.repeat(5 - rounded)} (${avg} · ${rating.count})</div>`;
+    }
+
+    // Breadcrumb nama
+    const bcName = document.getElementById('pd-bc-name');
+    if (bcName) bcName.textContent = p.name;
+
+    // Taste profile (opsional, tampil jika ada datanya)
+    const tpFields = [
+        ['Flavor Notes', p.flavor_notes],
+        ['Acidity', p.acidity],
+        ['Body', p.body],
+        ['Aftertaste', p.aftertaste]
+    ].filter(f => f[1] && String(f[1]).trim() !== '');
+    const hasTaste = tpFields.length > 0;
+    const netWeight = p.net_weight && String(p.net_weight).trim() !== '' ? p.net_weight : '';
+
+    grid.innerHTML = `
+        <div class="pd-left">
+            <div class="pd-img-box">
+                <img id="pd-img" src="${imagePath}" alt="${p.name}" onerror="this.src='Images/My Product.png'">
+                ${low ? `<div class="stock-urgency">${t('prod.low').replace('{n}', p.stock)}</div>` : ''}
+            </div>
+        </div>
+        <div class="pd-mid">
+            <span class="pd-cat-badge">${p.name.includes('BOX') ? 'Drip Box' : (p.name.includes('POUCH') ? 'Espresso Pouch' : 'Drip Bag')}</span>
+            <h1 class="pd-name">${p.name}</h1>
+            <div class="pd-price">Rp ${price}</div>
+            ${ratingHTML}
+            <div class="pd-stock ${out ? 'out' : ''}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                <span>Stok: <strong class="${out ? '' : 'ok'}">${out ? t('prod.soldout') : p.stock + ' unit'}</strong></span>
+            </div>
+            <div class="pd-desc-block">
+                <h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg> ${t('prod.desc')}</h4>
+                <p>${p.description || t('prod.nodesc')}</p>
+            </div>
+            ${hasTaste ? `
+            <div class="pd-taste">
+                <h4>Taste Profile</h4>
+                <div class="pd-taste-grid">
+                    ${tpFields.map(f => `<div class="pd-taste-row"><span class="pd-taste-label">${f[0]}</span><span class="pd-taste-val">${f[1]}</span></div>`).join('')}
+                    ${netWeight ? `<div class="pd-taste-row"><span class="pd-taste-label">Net Weight</span><span class="pd-taste-val">${netWeight}</span></div>` : ''}
+                </div>
+                <p class="pd-taste-note">*Cupping SCAA standard. Cara brewing menentukan taste profile.</p>
+            </div>` : (netWeight ? `
+            <div class="pd-taste">
+                <div class="pd-taste-grid">
+                    <div class="pd-taste-row"><span class="pd-taste-label">Net Weight</span><span class="pd-taste-val">${netWeight}</span></div>
+                </div>
+            </div>` : '')}
+            <div class="pd-actions">
+                <div class="pd-qty">
+                    <button type="button" class="pd-qty-btn" onclick="pdChangeQty(-1)" aria-label="Kurangi">&minus;</button>
+                    <input type="number" id="pd-qty-input" value="1" min="1" readonly aria-label="Jumlah">
+                    <button type="button" class="pd-qty-btn" onclick="pdChangeQty(1)" aria-label="Tambah">+</button>
+                </div>
+                <button class="pd-add-btn" id="pd-add-btn" ${out ? 'disabled' : ''} onclick="pdAddToCart('${p.id}')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    ${out ? t('prod.soldout') : t('prod.add')}
+                </button>
+            </div>
+        </div>
+        <div class="pd-reviews">
+            <h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> ${t('prod.reviews')} ${rating ? `(${rating.count})` : ''}</h4>
+            <div id="pd-reviews-list">${pdRenderReviews(rating)}</div>
+        </div>
+    `;
+
+    // Judul halaman
+    document.title = p.name + ' | KG — Smart Drip Coffee';
+};
+
+function pdRenderReviews(rating) {
+    if (!rating || !rating.count) return `<p class="pm-empty">${t('prod.empty')}</p>`;
+    const all = rating.all || [];
+    return all.map(s => {
+        const r = Math.max(0, Math.min(5, Number(s.rating) || 0));
+        const date = reviewDateStr(s.created_at);
+        const name = s.is_anonymous ? maskAnonymousName(s.customer_name) : (s.customer_name || 'Anonymous');
+        return `<div class="pm-review"><div class="pm-rhead"><span class="pm-name">${name}</span><span class="pm-stars">${'★'.repeat(r)}${'☆'.repeat(5 - r)}</span></div><span class="pm-msg">${s.message || ''}</span>${date ? `<span class="ra-date">${date}</span>` : ''}</div>`;
+    }).join('');
+}
+
+window.pdChangeQty = (delta) => {
+    const input = document.getElementById('pd-qty-input');
+    if (!input) return;
+    const urlParams = new URLSearchParams(window.location.search);
+    const p = (DYNAMIC_PRODUCTS || []).find(x => String(x.id) === String(urlParams.get('id')));
+    const max = p ? p.stock : 99;
+    pdQty = Math.max(1, Math.min(max || 1, pdQty + delta));
+    input.value = pdQty;
+};
+
+window.pdAddToCart = (id) => {
+    const p = findProductById(id);
+    if (!p) return;
+    if ((cart[id] || 0) + pdQty > p.stock) return showAlertModal(t('stock.max'));
+    cart[id] = (cart[id] || 0) + pdQty;
+    renderCart();
+    updateCartBadge();
+    showToast(t('acc.added').replace('{n}', p.name).replace('{m}', pdQty));
 };
