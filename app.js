@@ -6734,6 +6734,16 @@ window.renderProductDetail = async () => {
     const hasTaste = tpFields.length > 0;
     const netWeight = p.net_weight && String(p.net_weight).trim() !== '' ? p.net_weight : '';
 
+    // Stat Kopi (radar)
+    const stats = pdDeriveStats(p);
+    const radarSVG = pdBuildRadar(stats);
+    const statList = stats.map(s => `
+        <div class="pd-stat-row">
+            <span class="pd-stat-label">${s.label}</span>
+            <span class="pd-stat-grade g${s.grade}">${s.grade}</span>
+            <span class="pd-stat-desc">${s.desc}</span>
+        </div>`).join('');
+
     grid.innerHTML = `
         <div class="pd-left">
             <div class="pd-img-box">
@@ -6742,7 +6752,7 @@ window.renderProductDetail = async () => {
             </div>
         </div>
         <div class="pd-mid">
-            <span class="pd-cat-badge">${p.name.includes('BOX') ? 'Drip Box' : (p.name.includes('POUCH') ? 'Espresso Pouch' : 'Drip Bag')}</span>
+            <span class="pd-cat-badge">${p.name.includes('BOX') ? 'Drip Box' : (p.name.includes('POUCH') || p.name.includes('EPEPO') ? 'Espresso Pouch' : 'Drip Bag')}</span>
             <h1 class="pd-name">${p.name}</h1>
             <div class="pd-price">Rp ${price}</div>
             ${ratingHTML}
@@ -6780,6 +6790,14 @@ window.renderProductDetail = async () => {
                 </button>
             </div>
         </div>
+        <div class="pd-stat">
+            <div class="pd-stat-header">
+                <h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg> Stat Kopi</h4>
+                <span class="pd-stat-badge">Berdasarkan Taste Profile (SCAA Standard)</span>
+            </div>
+            <div class="pd-radar-wrap">${radarSVG}</div>
+            <div class="pd-stat-list">${statList}</div>
+        </div>
         <div class="pd-reviews">
             <h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> ${t('prod.reviews')} ${rating ? `(${rating.count})` : ''}</h4>
             <div id="pd-reviews-list">${pdRenderReviews(rating)}</div>
@@ -6799,6 +6817,111 @@ function pdRenderReviews(rating) {
         const name = s.is_anonymous ? maskAnonymousName(s.customer_name) : (s.customer_name || 'Anonymous');
         return `<div class="pm-review"><div class="pm-rhead"><span class="pm-name">${name}</span><span class="pm-stars">${'★'.repeat(r)}${'☆'.repeat(5 - r)}</span></div><span class="pm-msg">${s.message || ''}</span>${date ? `<span class="ra-date">${date}</span>` : ''}</div>`;
     }).join('');
+}
+
+/* ===== Stat Kopi: derive grades dari taste profile ===== */
+function pdDeriveStats(p) {
+    const fn = (p.flavor_notes || '').toLowerCase();
+    const ac = (p.acidity || '').toLowerCase();
+    const bd = (p.body || '').toLowerCase();
+    const at = (p.aftertaste || '').toLowerCase();
+    const parts = fn ? fn.split(',').map(s => s.trim()).filter(Boolean) : [];
+
+    // Aroma: jumlah flavor notes
+    const aromaG = parts.length >= 4 ? 'A' : parts.length >= 2 ? 'B' : 'C';
+    const aromaDesc = parts.length >= 4
+        ? 'Aroma kompleks dengan berbagai lapisan rempah dan kayu manis.'
+        : parts.length >= 2
+            ? 'Aroma khas dengan paduan rempah dan kayu manis.'
+            : 'Aroma sederhana dan bersih.';
+
+    // Acidity
+    const acG = ac === 'high' ? 'A' : ac === 'medium' ? 'B' : 'C';
+    const acDesc = ac === 'high'
+        ? 'Keasaman tinggi, segar dan vibrant.'
+        : ac === 'medium'
+            ? 'Tingkat keasaman sedang, segar dan seimbang.'
+            : 'Keasaman rendah, lembut dan tidak menyengat.';
+
+    // Body
+    const bdG = (bd === 'full' || bd === 'heavy') ? 'A' : bd === 'medium' ? 'B' : 'C';
+    const bdDesc = (bd === 'full' || bd === 'heavy')
+        ? 'Body penuh, tebal dan memuaskan di lidah.'
+        : bd === 'medium'
+            ? 'Body sedang, tidak terlalu ringan maupun berat.'
+            : 'Body ringan, lembut dan mudah diminum.';
+
+    // Aftertaste
+    const atG = at === 'clean' ? 'A' : at === 'long' || at === 'lingering' ? 'B' : 'C';
+    const atDesc = at === 'clean'
+        ? 'Aftertaste bersih (clean) dan nyaman.'
+        : at === 'long' || at === 'lingering'
+            ? 'Aftertaste panjang, bertahan lama di lidah.'
+            : 'Aftertaste singkat dan ringan.';
+
+    // Flavor Complexity
+    const cxG = parts.length >= 4 ? 'A' : parts.length >= 2 ? 'B' : 'C';
+    const cxDesc = parts.length >= 4
+        ? `Kompleksitas rasa tinggi: ${parts.slice(0, 4).join(', ')}.`
+        : parts.length >= 2
+            ? `Kompleksitas rasa sedang: ${parts.join(', ')}.`
+            : 'Rasa sederhana dan mudah dinikmati.';
+
+    // Balance: rata-rata grade lain
+    const gVal = g => g === 'A' ? 3 : g === 'B' ? 2 : 1;
+    const avg = (gVal(acG) + gVal(bdG) + gVal(atG) + gVal(cxG)) / 4;
+    const balG = avg >= 2.5 ? 'A' : avg >= 1.5 ? 'B' : 'C';
+    const balDesc = balG === 'A'
+        ? 'Perpaduan rasa yang seimbang dan harmonis.'
+        : balG === 'B'
+            ? 'Keseimbangan rasa cukup baik antar elemen.'
+            : 'Keseimbangan rasa masih perlu penyesuaian.';
+
+    return [
+        { label: 'Aroma', sub: 'Rempah & Kayu Manis', grade: aromaG, desc: aromaDesc },
+        { label: 'Acidity', sub: 'Keasaman', grade: acG, desc: acDesc },
+        { label: 'Body', sub: 'Kekentalan', grade: bdG, desc: bdDesc },
+        { label: 'Aftertaste', sub: 'Sisa Rasa', grade: atG, desc: atDesc },
+        { label: 'Flavor Complexity', sub: 'Kompleksitas Rasa', grade: cxG, desc: cxDesc },
+        { label: 'Balance', sub: 'Keseimbangan', grade: balG, desc: balDesc }
+    ];
+}
+
+/* ===== Radar chart SVG (hexagon 6 sumbu) ===== */
+function pdBuildRadar(stats) {
+    const W = 280, H = 260, cx = W / 2, cy = H / 2 + 4, R = 88;
+    const n = stats.length;
+    const angle = i => (-Math.PI / 2) + (i * 2 * Math.PI / n);
+    const pt = (i, r) => [cx + r * Math.cos(angle(i)), cy + r * Math.sin(angle(i))];
+    const gVal = g => g === 'A' ? 1 : g === 'B' ? 0.66 : 0.33;
+
+    // Grid hexagon (3 level)
+    let grid = '';
+    for (let lvl = 1; lvl <= 3; lvl++) {
+        const r = R * lvl / 3;
+        const pts = Array.from({ length: n }, (_, i) => pt(i, r).join(',')).join(' ');
+        grid += `<polygon points="${pts}" fill="none" stroke="#e0d0b8" stroke-width="1"/>`;
+    }
+    // Axis lines
+    let axes = '';
+    for (let i = 0; i < n; i++) {
+        const [x, y] = pt(i, R);
+        axes += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e0d0b8" stroke-width="1"/>`;
+    }
+    // Data polygon
+    const dataPts = stats.map((s, i) => pt(i, R * gVal(s.grade)).join(',')).join(' ');
+    // Labels
+    let labels = '';
+    stats.forEach((s, i) => {
+        const [lx, ly] = pt(i, R + 24);
+        const anchor = Math.abs(lx - cx) < 8 ? 'middle' : lx > cx ? 'start' : 'end';
+        labels += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle" font-size="11" font-weight="700" fill="#4a2c1a">${s.label}</text>`;
+        // Grade badge
+        const [bx, by] = pt(i, R + 10);
+        labels += `<circle cx="${bx}" cy="${by}" r="10" fill="${s.grade === 'A' ? '#2e7d32' : s.grade === 'B' ? '#f5a623' : '#999'}"/><text x="${bx}" y="${by}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="700" fill="#fff">${s.grade}</text>`;
+    });
+
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${grid}${axes}<polygon points="${dataPts}" fill="rgba(245,166,35,0.35)" stroke="#f5a623" stroke-width="2"/>${stats.map((s, i) => { const [dx, dy] = pt(i, R * gVal(s.grade)); return `<circle cx="${dx}" cy="${dy}" r="4" fill="#f5a623" stroke="#fff" stroke-width="1.5"/>`; }).join('')}${labels}</svg>`;
 }
 
 window.pdChangeQty = (delta) => {
