@@ -4347,95 +4347,96 @@ a:active {
 
 /* Tengah: info produk */
 .pd-cat-badge {
-    display: inline-block; padding: 5px 14px; border-radius: 999px;
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
     background: var(--latte-accent); color: var(--coffee-dark);
-    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px;
-    text-transform: uppercase; margin-bottom: 14px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px;
+    text-transform: uppercase; margin-bottom: 10px;
 }
 .pd-name {
     font-family: 'Montserrat', sans-serif; font-weight: 800;
-    font-size: clamp(1.6rem, 3.5vw, 2.3rem); line-height: 1.15;
-    color: var(--coffee-dark); margin-bottom: 10px; text-transform: uppercase;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem); line-height: 1.15;
+    color: var(--coffee-dark); margin-bottom: 6px; text-transform: uppercase;
 }
 .pd-price {
     font-family: 'Playfair Display', serif; font-weight: 700;
-    font-size: clamp(1.5rem, 3vw, 2rem); color: var(--wood-warm);
-    margin-bottom: 10px;
+    font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--wood-warm);
+    margin-bottom: 6px;
 }
 .pd-stock {
-    display: flex; align-items: center; gap: 8px;
-    font-size: 0.95rem; color: var(--text-main); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.88rem; color: var(--text-main); margin-bottom: 12px;
 }
-.pd-stock svg { color: var(--wood-warm); flex-shrink: 0; }
+.pd-stock svg { color: var(--wood-warm); flex-shrink: 0; width: 16px; height: 16px; }
 .pd-stock strong.ok { color: #2e7d32; }
 .pd-stock.out strong { color: #c0392b; }
+.pd-mid .product-rating { font-size: 0.88rem; margin-bottom: 8px; }
 
 .pd-desc-block {
     background: #fdfdfd; border: 1px solid var(--border-light);
-    border-radius: 14px; padding: 16px 18px; margin-bottom: 16px;
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;
 }
 .pd-desc-block h4 {
-    display: flex; align-items: center; gap: 8px;
+    display: flex; align-items: center; gap: 6px;
     font-family: 'Montserrat', sans-serif; font-weight: 700;
-    font-size: 0.95rem; color: var(--coffee-dark);
-    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+    font-size: 0.82rem; color: var(--coffee-dark);
+    text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px;
 }
-.pd-desc-block h4 svg { color: var(--wood-warm); }
-.pd-desc-block p { font-size: 0.95rem; line-height: 1.7; color: var(--text-main); }
+.pd-desc-block h4 svg { color: var(--wood-warm); width: 15px; height: 15px; }
+.pd-desc-block p { font-size: 0.88rem; line-height: 1.5; color: var(--text-main); }
 
 /* Taste Profile */
 .pd-taste {
     background: #fdf5e6; border: 1px solid #f0e6d0;
-    border-radius: 14px; padding: 16px 18px; margin-bottom: 18px;
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
 }
 .pd-taste h4 {
     font-family: 'Montserrat', sans-serif; font-weight: 700;
-    font-size: 0.95rem; color: var(--coffee-dark);
-    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+    font-size: 0.82rem; color: var(--coffee-dark);
+    text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px;
 }
-.pd-taste-grid { display: flex; flex-direction: column; gap: 8px; }
+.pd-taste-grid { display: flex; flex-direction: column; gap: 6px; }
 .pd-taste-row {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
-    padding-bottom: 6px; border-bottom: 1px dashed #e8dcc8;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    padding-bottom: 5px; border-bottom: 1px dashed #e8dcc8;
 }
 .pd-taste-row:last-child { border-bottom: none; padding-bottom: 0; }
 .pd-taste-label {
-    font-weight: 600; font-size: 0.88rem; color: var(--coffee-dark);
+    font-weight: 600; font-size: 0.82rem; color: var(--coffee-dark);
     flex-shrink: 0;
 }
-.pd-taste-val { font-size: 0.9rem; color: var(--text-main); text-align: right; }
+.pd-taste-val { font-size: 0.82rem; color: var(--text-main); text-align: right; }
 .pd-taste-note {
-    margin-top: 14px; font-size: 0.8rem; color: var(--text-muted); font-style: italic;
+    margin-top: 8px; font-size: 0.72rem; color: var(--text-muted); font-style: italic;
 }
 
 /* Aksi: qty + add to cart */
-.pd-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pd-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .pd-qty {
     display: flex; align-items: center; gap: 0;
-    border: 1.5px solid var(--coffee-dark); border-radius: 12px; overflow: hidden;
+    border: 1.5px solid var(--coffee-dark); border-radius: 10px; overflow: hidden;
     background: #fff;
 }
 .pd-qty-btn {
-    width: 42px; height: 46px; border: none; background: transparent;
-    font-size: 1.2rem; cursor: pointer; color: var(--coffee-dark);
+    width: 36px; height: 40px; border: none; background: transparent;
+    font-size: 1.1rem; cursor: pointer; color: var(--coffee-dark);
     display: flex; align-items: center; justify-content: center;
     transition: background 0.15s;
 }
 .pd-qty-btn:hover { background: #f4efe7; }
 #pd-qty-input {
-    width: 46px; height: 46px; border: none; border-left: 1.5px solid var(--coffee-dark);
+    width: 40px; height: 40px; border: none; border-left: 1.5px solid var(--coffee-dark);
     border-right: 1.5px solid var(--coffee-dark); text-align: center;
-    font-size: 1rem; font-weight: 600; font-family: inherit;
+    font-size: 0.95rem; font-weight: 600; font-family: inherit;
     color: var(--coffee-dark); background: #fff;
     -moz-appearance: textfield; appearance: textfield;
 }
 #pd-qty-input::-webkit-outer-spin-button, #pd-qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
 .pd-add-btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 13px 32px; border: none; border-radius: 12px;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 24px; border: none; border-radius: 10px;
     background: var(--coffee-dark); color: #fff;
-    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.95rem;
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.88rem;
     cursor: pointer; transition: background 0.2s, transform 0.15s;
 }
 .pd-add-btn:hover:not(:disabled) { background: var(--wood-warm); transform: translateY(-1px); }
