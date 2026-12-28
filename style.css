@@ -4371,19 +4371,6 @@ a:active {
 .pd-stock.out strong { color: #c0392b; }
 .pd-mid .product-rating { font-size: 0.88rem; margin-bottom: 8px; }
 
-.pd-desc-block {
-    background: #fdfdfd; border: 1px solid var(--border-light);
-    border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;
-}
-.pd-desc-block h4 {
-    display: flex; align-items: center; gap: 6px;
-    font-family: 'Montserrat', sans-serif; font-weight: 700;
-    font-size: 0.82rem; color: var(--coffee-dark);
-    text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px;
-}
-.pd-desc-block h4 svg { color: var(--wood-warm); width: 15px; height: 15px; }
-.pd-desc-block p { font-size: 0.88rem; line-height: 1.5; color: var(--text-main); }
-
 /* Taste Profile */
 .pd-taste {
     background: #fdf5e6; border: 1px solid #f0e6d0;
