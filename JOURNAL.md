@@ -1272,6 +1272,17 @@ Konteks: user minta animasi "di gambar statnya, area yang diarsir ngembang kayak
 - **Verifikasi CDP (semua ✓)**: race render ganda 800ms → `ANIMATES` (sebelumnya `STATIC`); reload EN ×3 & ID ×3 → animasi jalan tiap kali; toggle ID↔EN ×2 → re-animate. `node --check app.js` OK, `check:assets` OK (`v=1.0.195` di 12 halaman), brace `style.css` 1115/1115.
 - **Catatan UX**: di desktop radar ada di layar pertama (grid 3 kolom) jadi animasi jalan saat konten muncul — kalau mata masih di gambar/judul bisa kelewat; di HP jalan saat radar masuk layar. Commits: `4ee15a1` → `af7897d` → `dd60ddd` (semua sudah push).
 
+
+### **102. Catatan 30 Desember 2026 (tombol lanjut di cart ikut asal kedatangan + label jadi Continue Browsing)**
+
+Konteks: user minta tombol "← Continue Shopping" di `cart.html` tidak hardcode ke products — kalau masuk cart dari home, tombolnya harus balik ke home ("continue browsing"); dari products → products; plus ikut toggle bahasa. Lanjutan: label "Continue Shopping"-nya sendiri diganti jadi "Continue Browsing".
+
+- **Deteksi asal** (`initContinueShopping`, dipanggil di routing `page === 'cart'`): href diambil dari `document.referrer` (hanya same-origin, `pathname+search+hash` — query `product.html?id=…` ikut utuh); kalau kosong (buka langsung/refresh) fallback ke `sessionStorage['kg_cart_from']` yang diisi oleh listener click global (setiap klik `a[href]` yang menuju `cart.html` menyimpan `location.pathname+search`); kalau tetap kosong atau referrer = cart sendiri → default `products.html` (perilaku lama).
+- **Label per asal** via swap atribut `data-i18n` (jadi otomatis ikut toggle bahasa tanpa handler tambahan): index/products/product → `cart.continue`; halaman lain (checkout, contact, dll) → `cart.back` (`← Kembali` / `← Back`); fallback → `cart.continue`. Awalnya ada key kembar `cart.continueBrowse` untuk index — **disatukan** saat label diganti.
+- **Label diganti (commit `6696442`)**: `cart.continue` ID `← Lanjut Belanja` → `← Lanjut Jelajahi`, EN `← Continue Shopping` → `← Continue Browsing` (key `cart.continueBrowse` dihapus dari kedua kamus; teks statis di `cart.html:61` ikut). Tombol empty-state `cart.browse` ("Lihat Produk"/"Browse Products") tidak disentuh — itu CTA eksplisit ke products dan tombol lanjut memang tersembunyi saat keranjang kosong (`renderCart` line 2428).
+- **Visibilitas tidak berubah**: `btn-continue-shopping` tetap `display:none` saat cart kosong (aturan lama `renderCart`).
+- **Verifikasi CDP (semua ✓)**: home→cart = `/index.html` + "← Lanjut Jelajahi"; products→cart = `/products.html`; product detail→cart = URL dengan `?id=` utuh; direct load tanpa jejak = `products.html` default; storage fallback index = benar; toggle EN→ID→EN = "← Continue Browsing" ↔ "← Lanjut Jelajahi". `node --check` OK, `check:assets` OK (`v=1.0.196` → `v=1.0.197`), push `741e440` (fitur) + `6696442` (label).
+
 ### **Catatan buat besok (lanjut)**
 
 - **Cek burger menu di HP setelah deploy**: buka halaman mana pun → tap hamburger → pastikan drawer tampil (item full-width rata kiri, section Jelajahi/Pesanan & Akun, ikon, badge keranjang). Test close via X dan via klik item. ~~bg biji kopi~~ sudah diputuskan hapus permanen (#60). Label drawer + nav desktop kini sama-sama Bahasa Indonesia dan ikut toggle ID/EN (#95).
