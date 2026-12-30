@@ -6905,26 +6905,35 @@ window.renderProductDetail = async () => {
     pdSetupStatAnim();
 };
 
-/* Animasi radar: area arsiran mengembang dari tengah — sekali per kunjungan (re-render bahasa tidak mengulang) */
-let pdStatAnimated = false;
+/* Animasi radar: area arsiran mengembang dari tengah.
+   Disiapkan ulang di tiap render (render ganda/boot bahasa EN & toggle bahasa tetap animasi);
+   observer lama diputus dulu supaya tidak berebut. Replay saat back/forward (bfcache). */
+let pdStatIO = null;
 function pdSetupStatAnim() {
     const wrap = document.querySelector('.pd-radar-wrap');
     const shape = wrap && wrap.querySelector('.pd-radar-shape');
-    if (!wrap || !shape || pdStatAnimated) return;
+    if (!wrap || !shape) return;
+    if (pdStatIO) { pdStatIO.disconnect(); pdStatIO = null; }
+    shape.classList.remove('pd-shape-anim');
     shape.classList.add('pd-shape-prep');
-    const io = new IntersectionObserver((entries) => {
+    pdStatIO = new IntersectionObserver((entries) => {
         for (const e of entries) {
-            if (e.isIntersecting) {
-                pdStatAnimated = true;
-                shape.classList.remove('pd-shape-prep');
-                shape.classList.add('pd-shape-anim');
-                io.disconnect();
+            if (e.isIntersecting && e.target.isConnected) {
+                const s = e.target.querySelector('.pd-radar-shape');
+                if (s) {
+                    s.classList.remove('pd-shape-prep');
+                    s.classList.add('pd-shape-anim');
+                }
+                if (pdStatIO) { pdStatIO.disconnect(); pdStatIO = null; }
                 break;
             }
         }
     }, { threshold: 0.3 });
-    io.observe(wrap);
+    pdStatIO.observe(wrap);
 }
+window.addEventListener('pageshow', (e) => {
+    if (e.persisted) pdSetupStatAnim();
+});
 
 function pdRenderReviews(rating) {
     if (!rating || !rating.count) return `<p class="pm-empty">${t('prod.empty')}</p>`;
