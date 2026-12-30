@@ -6901,7 +6901,29 @@ window.renderProductDetail = async () => {
 
     // Judul halaman
     document.title = p.name + ' | KG — Smart Drip Coffee';
+
+    pdSetupStatAnim();
 };
+
+/* Animasi masuk Stat Kopi: sekali per kunjungan (re-render bahasa tidak mengulang) */
+let pdStatAnimated = false;
+function pdSetupStatAnim() {
+    const stat = document.querySelector('.pd-stat');
+    if (!stat || pdStatAnimated) return;
+    stat.classList.add('pd-stat-prep');
+    const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+            if (e.isIntersecting) {
+                pdStatAnimated = true;
+                e.target.classList.remove('pd-stat-prep');
+                e.target.classList.add('pd-stat-anim');
+                io.disconnect();
+                break;
+            }
+        }
+    }, { threshold: 0.2 });
+    io.observe(stat);
+}
 
 function pdRenderReviews(rating) {
     if (!rating || !rating.count) return `<p class="pm-empty">${t('prod.empty')}</p>`;
