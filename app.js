@@ -271,8 +271,7 @@ const I18N = {
         'stock.out': 'Stok produk ini habis.',
         'stock.max': 'Jumlah sudah mencapai batas stok.',
         'cart.browse': 'Lihat Produk',
-        'cart.continue': '&larr; Lanjut Belanja',
-        'cart.continueBrowse': '&larr; Lanjut Jelajahi',
+        'cart.continue': '&larr; Lanjut Jelajahi',
         'cart.back': '&larr; Kembali',
         'cart.quickadd': 'Tambah Produk Lain',
         'cart.hide': 'Sembunyikan',
@@ -909,8 +908,7 @@ const I18N = {
         'stock.out': 'This product is out of stock.',
         'stock.max': 'Quantity has reached the stock limit.',
         'cart.browse': 'Browse Products',
-        'cart.continue': '&larr; Continue Shopping',
-        'cart.continueBrowse': '&larr; Continue Browsing',
+        'cart.continue': '&larr; Continue Browsing',
         'cart.back': '&larr; Back',
         'cart.quickadd': 'Add More Products',
         'cart.hide': 'Hide',
@@ -2464,8 +2462,7 @@ function initContinueShopping() {
         link.innerHTML = t('cart.continue');
         return;
     }
-    const key = (page === 'index') ? 'cart.continueBrowse'
-        : (page === 'products' || page === 'product') ? 'cart.continue'
+    const key = (page === 'index' || page === 'products' || page === 'product') ? 'cart.continue'
         : 'cart.back';
     link.setAttribute('href', from);
     link.setAttribute('data-i18n', key);
