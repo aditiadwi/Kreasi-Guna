@@ -6905,24 +6905,25 @@ window.renderProductDetail = async () => {
     pdSetupStatAnim();
 };
 
-/* Animasi masuk Stat Kopi: sekali per kunjungan (re-render bahasa tidak mengulang) */
+/* Animasi radar: area arsiran mengembang dari tengah — sekali per kunjungan (re-render bahasa tidak mengulang) */
 let pdStatAnimated = false;
 function pdSetupStatAnim() {
-    const stat = document.querySelector('.pd-stat');
-    if (!stat || pdStatAnimated) return;
-    stat.classList.add('pd-stat-prep');
+    const wrap = document.querySelector('.pd-radar-wrap');
+    const shape = wrap && wrap.querySelector('.pd-radar-shape');
+    if (!wrap || !shape || pdStatAnimated) return;
+    shape.classList.add('pd-shape-prep');
     const io = new IntersectionObserver((entries) => {
         for (const e of entries) {
             if (e.isIntersecting) {
                 pdStatAnimated = true;
-                e.target.classList.remove('pd-stat-prep');
-                e.target.classList.add('pd-stat-anim');
+                shape.classList.remove('pd-shape-prep');
+                shape.classList.add('pd-shape-anim');
                 io.disconnect();
                 break;
             }
         }
-    }, { threshold: 0.2 });
-    io.observe(stat);
+    }, { threshold: 0.3 });
+    io.observe(wrap);
 }
 
 function pdRenderReviews(rating) {
@@ -7014,7 +7015,7 @@ function pdBuildRadar(stats) {
         labels += `<circle cx="${bx}" cy="${by}" r="10" fill="${s.grade === 'A' ? '#2e7d32' : s.grade === 'B' ? '#f5a623' : '#999'}"/><text x="${bx}" y="${by}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="700" fill="#fff">${s.grade}</text>`;
     });
 
-    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${grid}${axes}<polygon points="${dataPts}" fill="rgba(245,166,35,0.35)" stroke="#f5a623" stroke-width="2"/>${stats.map((s, i) => { const [dx, dy] = pt(i, R * gVal(s.grade)); return `<circle cx="${dx}" cy="${dy}" r="4" fill="#f5a623" stroke="#fff" stroke-width="1.5"/>`; }).join('')}${labels}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${grid}${axes}<g class="pd-radar-shape"><polygon points="${dataPts}" fill="rgba(245,166,35,0.35)" stroke="#f5a623" stroke-width="2"/>${stats.map((s, i) => { const [dx, dy] = pt(i, R * gVal(s.grade)); return `<circle cx="${dx}" cy="${dy}" r="4" fill="#f5a623" stroke="#fff" stroke-width="1.5"/>`; }).join('')}</g>${labels}</svg>`;
 }
 
 window.pdChangeQty = (delta) => {

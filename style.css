@@ -4485,16 +4485,23 @@ a:active {
 .pd-stat-grade.gC { background: #999; }
 .pd-stat-row .pd-stat-desc { color: var(--text-main); }
 
-/* Animasi masuk Stat Kopi — fade + scale, sekali per kunjungan */
-@keyframes pdStatIn {
-    from { opacity: 0; transform: scale(0.96) translateY(8px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
+/* Animasi radar: area arsiran mengembang dari tengah — sekali per kunjungan */
+@keyframes radarGrow {
+    from { transform: scale(0); opacity: 0; }
+    60% { opacity: 1; }
+    to { transform: scale(1); opacity: 1; }
 }
-.pd-stat.pd-stat-prep { opacity: 0; }
-.pd-stat.pd-stat-anim { animation: pdStatIn 0.55s ease both; }
+.pd-radar-shape {
+    transform-box: view-box;
+    transform-origin: 190px 144px;
+}
+.pd-radar-shape.pd-shape-prep { opacity: 0; }
+.pd-radar-shape.pd-shape-anim {
+    animation: radarGrow 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
 @media (prefers-reduced-motion: reduce) {
-    .pd-stat.pd-stat-prep { opacity: 1; }
-    .pd-stat.pd-stat-anim { animation: none; }
+    .pd-radar-shape.pd-shape-prep { opacity: 1; }
+    .pd-radar-shape.pd-shape-anim { animation: none; }
 }
 
 /* Responsive */
