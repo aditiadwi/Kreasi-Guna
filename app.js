@@ -272,6 +272,8 @@ const I18N = {
         'stock.max': 'Jumlah sudah mencapai batas stok.',
         'cart.browse': 'Lihat Produk',
         'cart.continue': '&larr; Lanjut Belanja',
+        'cart.continueBrowse': '&larr; Lanjut Jelajahi',
+        'cart.back': '&larr; Kembali',
         'cart.quickadd': 'Tambah Produk Lain',
         'cart.hide': 'Sembunyikan',
         'cart.show': 'Tampilkan',
@@ -908,6 +910,8 @@ const I18N = {
         'stock.max': 'Quantity has reached the stock limit.',
         'cart.browse': 'Browse Products',
         'cart.continue': '&larr; Continue Shopping',
+        'cart.continueBrowse': '&larr; Continue Browsing',
+        'cart.back': '&larr; Back',
         'cart.quickadd': 'Add More Products',
         'cart.hide': 'Hide',
         'cart.show': 'Show',
@@ -2436,6 +2440,49 @@ function renderCart() {
     if (paybar) paybar.style.display = showBar ? '' : 'none';
     document.body.classList.toggle('has-paybar', showBar && window.innerWidth <= 992);
 }
+
+/* Tombol lanjut di cart: href & label mengikuti halaman asal kedatangan.
+   Asal diambil dari document.referrer (same-origin); kalau kosong (langsung/refresh)
+   pakai sessionStorage yang diisi saat user mengklik link menuju cart. */
+function initContinueShopping() {
+    const link = document.getElementById('btn-continue-shopping');
+    if (!link) return;
+    let from = '';
+    try {
+        if (document.referrer) {
+            const u = new URL(document.referrer);
+            if (u.origin === location.origin) from = u.pathname + u.search + u.hash;
+        }
+    } catch (e) {}
+    if (!from) {
+        try { from = sessionStorage.getItem('kg_cart_from') || ''; } catch (e) {}
+    }
+    const page = (from.split('?')[0].split('/').pop() || 'index').replace(/\.html$/, '');
+    if (!from || page === 'cart') {
+        link.setAttribute('href', 'products.html');
+        link.setAttribute('data-i18n', 'cart.continue');
+        link.innerHTML = t('cart.continue');
+        return;
+    }
+    const key = (page === 'index') ? 'cart.continueBrowse'
+        : (page === 'products' || page === 'product') ? 'cart.continue'
+        : 'cart.back';
+    link.setAttribute('href', from);
+    link.setAttribute('data-i18n', key);
+    link.innerHTML = t(key);
+}
+
+/* Catat halaman asal setiap kali user mengklik link menuju cart */
+document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    try {
+        const u = new URL(a.href, location.href);
+        if (u.origin === location.origin && /\/cart(\.html)?$/.test(u.pathname)) {
+            sessionStorage.setItem('kg_cart_from', location.pathname + location.search);
+        }
+    } catch (e2) {}
+});
 
 window.toggleQuickAdd = () => {
     const sec = document.querySelector('.quick-add-section');
@@ -5622,6 +5669,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     else if (page === 'products') { initShop(); renderCart(); }
     else if (page === 'product') { fetchProducts().then(() => { renderProductDetail(); renderCart(); }); }
     else if (page === 'cart') {
+        initContinueShopping();
         const needsProducts = true;
         if (needsProducts && sb) {
             fetchProducts().then(() => { renderCart(); });
